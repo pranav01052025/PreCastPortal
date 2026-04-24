@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32.883" height="26.907" viewBox="0 0 32.883 26.907">
+  <g id="Group_2496" data-name="Group 2496" transform="translate(-5865.117 -2913)">
+    <g id="Group_2490" data-name="Group 2490" transform="translate(5865.107 2914.613)">
+      <g id="Group_2486" data-name="Group 2486" transform="translate(0.41 0.41)">
+        <path id="Path_9127" data-name="Path 9127" d="M32.413,18.825A6.413,6.413,0,1,0,26,12.413,6.431,6.431,0,0,0,32.413,18.825Zm0-11.659a5.247,5.247,0,1,1-5.247,5.247A5.262,5.262,0,0,1,32.413,7.166Z" transform="translate(-20.17 -6)" stroke="#000" stroke-width="0.8"/>
+        <path id="Path_9128" data-name="Path 9128" d="M25.034,48.222a.589.589,0,1,0-.175,1.166,5.3,5.3,0,0,1,4.46,5.218v4.022a.585.585,0,0,1-.583.583H7.749a.585.585,0,0,1-.583-.583V54.577a5.341,5.341,0,0,1,4.46-5.218.589.589,0,1,0-.175-1.166A6.5,6.5,0,0,0,6,54.577v4.052a1.754,1.754,0,0,0,1.749,1.749H28.736a1.754,1.754,0,0,0,1.749-1.749V54.577A6.451,6.451,0,0,0,25.034,48.222Z" transform="translate(-6 -35.893)" stroke="#000" stroke-width="0.8"/>
+      </g>
+    </g>
+    <!-- <circle id="Ellipse_125" data-name="Ellipse 125" cx="5" cy="5" r="5" transform="translate(5888 2913)" fill="#1dff00"/> -->
+  </g>
+</svg>

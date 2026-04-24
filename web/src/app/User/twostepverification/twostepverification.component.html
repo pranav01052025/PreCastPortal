@@ -1,0 +1,37 @@
+<div class="backgroundImg" >
+    <app-loader></app-loader>
+<button type="button" [routerLink]="['/signin']" class="btn btn-light m-5" style="position: fixed; background-color: rgba(255, 255, 255, 0); position: fixed; top: 0px; left: 0px;"> <i
+        class="bi bi-arrow-left"></i></button>
+
+    <div class="container-fluid ">
+        <div class="form-data px-5">
+            <form (ngSubmit)="submitotp()" [formGroup]="otpForm">
+                <div class="form-group text-center">
+                    <span style=" font-size: 23px"><b>Authenticate Your Account</b></span>
+                </div>
+                <div class="form-group mb-4 text-center fw-bold" style="font-size: medium;color: rgba(54, 53, 53, 0.377); margin-top: 20px;text-decoration-thickness: 44px;">Please
+                    confirm your account by entering the authorization code sent to *********{{email?.split("@")[0].substr(email?.split("@")[0].length - 3)}}@{{email?.split("@")[1]}}</div>
+                <div class="form-group mt-4 mb-3">
+                      <div class="otp-input ">
+                        
+                        <input type ="password" inputmode="numeric" #txt1 maxlength="1" (keyup)="move($event, '',txt1,txt2)"  (paste)="onPast($event,txt1,txt2,txt3,txt4,txt5,txt6)" formControlName="digit1">
+                        <input type ="password" inputmode="numeric" #txt2 maxlength="1" (keyup)="move($event, txt1,txt2,txt3)" (paste)="onPast($event,txt1,txt2,txt3,txt4,txt5,txt6)" formControlName="digit2">
+                        <input type ="password" inputmode="numeric" #txt3 maxlength="1" (keyup)="move($event, txt2,txt3,txt4)" (paste)="onPast($event,txt1,txt2,txt3,txt4,txt5,txt6)" formControlName="digit3">
+                        <input type="password" inputmode="numeric" #txt4 maxlength="1" (keyup)="move($event, txt3,txt4,txt5)" (paste)="onPast($event,txt1,txt2,txt3,txt4,txt5,txt6)" formControlName="digit4">
+                        <input type="password" inputmode="numeric" #txt5 maxlength="1" (keyup)="move($event, txt4,txt5,txt6)" (paste)="onPast($event,txt1,txt2,txt3,txt4,txt5,txt6)" formControlName="digit5">
+                        <input type="password" inputmode="numeric" #txt6 maxlength="1" (keyup)="move($event, txt5,txt6,'')" (paste)="onPast($event,txt1,txt2,txt3,txt4,txt5,txt6)" formControlName="digit6">
+                      </div>
+                </div>
+               
+                <div class="form-group  mb-3" style="margin-top: 60px; text-align: center;">
+                    <button type="submit" class="btn btn-outline-dark rounded-0 me-5 mb-4"
+                       >Submit</button>
+                </div>
+                <div class="form-group  mb-3 text-center " style="margin-top: 40px;">
+                    Haven't Received a code?  <b style="color: #00A0ED; " *ngIf="!flag"> {{time}}</b> <a *ngIf="flag" [routerLink]="['twostepverification']" (click)="resendOTP()" style="text-decoration: none; color:#00A0ED"><b> Resend it</b></a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>

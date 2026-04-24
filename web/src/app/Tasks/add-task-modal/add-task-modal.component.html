@@ -1,0 +1,248 @@
+<!-- <h1 mat-dialog-title class="form-title text-center">
+  <ng-container *ngIf="isTaskUpdate">Update Task</ng-container>
+  <ng-container *ngIf="!isTaskUpdate">Add Task</ng-container>
+</h1> -->
+<div class="main_container">
+  <div mat-dialog-title class="mb-2 border-1 custom-dialog-title">
+    <div class="row">
+      <div class="col-6">
+        <span class="Title">
+          {{ isTaskUpdate ? "Update Task" : "Add Task" }}
+        </span>
+      </div>
+      <div class="col-6">
+        <span mat-dialog-close style="float: right; font-weight: bold">
+          <mat-icon>close</mat-icon>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <mat-dialog-content class="mat-typography">
+    <form [formGroup]="taskForm">
+      <div class="row">
+        <div class="col">
+          <div class="form-group mb-2">
+            <label class="form-label">Title</label>
+            <input
+              class="form-control"
+              formControlName="task"
+              placeholder="Enter Title"
+              required
+              noWhiteSpace
+            />
+            <mat-error
+              *ngIf="
+                taskForm.get('task')?.touched &&
+                (taskForm.get('task')?.hasError('required') ||
+                  taskForm.get('task')?.hasError('whitespace'))
+              "
+            >
+              Title is required.
+            </mat-error>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="form-group mb-2">
+            <label class="form-label">Assigned To</label>
+            <mat-select
+              formControlName="assignedTo"
+              placeholder="Select Assigned User"
+              class="form-control"
+              required
+            >
+              <mat-option
+                *ngFor="let person of data.users"
+                [value]="person.userId"
+              >
+                {{ person.firstName + " " + person.lastName }}
+              </mat-option>
+            </mat-select>
+            <mat-error
+              *ngIf="
+                taskForm.get('assignedTo')?.hasError('required') &&
+                taskForm.get('assignedTo')?.touched
+              "
+              >Assigned To is required.</mat-error
+            >
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <div class="form-group">
+            <label class="form-label">Priority</label>
+
+            <mat-select
+              formControlName="priority"
+              placeholder="Select Priority"
+              class="form-control"
+              required
+            >
+              <mat-option value="Low">Low</mat-option>
+              <mat-option value="Medium">Medium</mat-option>
+              <mat-option value="High">High</mat-option>
+              <mat-option value="Urgent">Urgent</mat-option>
+            </mat-select>
+            <mat-error
+              *ngIf="
+                taskForm.get('priority')?.hasError('required') &&
+                taskForm.get('priority')?.touched
+              "
+              >Priority is required.</mat-error
+            >
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="form-group">
+            <label class="form-label">Status</label>
+
+            <mat-select
+              formControlName="status"
+              placeholder="Select Status"
+              class="form-control"
+              required
+            >
+              <mat-option value="Not started">Not Started</mat-option>
+              <mat-option value="In progress">In Progress</mat-option>
+              <mat-option value="Completed">Completed</mat-option>
+              <mat-option value="On hold">On Hold</mat-option>
+              <mat-option value="Cancelled">Cancelled</mat-option>
+            </mat-select>
+            <mat-error
+              *ngIf="
+                taskForm.get('status')?.hasError('required') &&
+                taskForm.get('status')?.touched
+              "
+              >Status is required.</mat-error
+            >
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <div class="form-group">
+            <label class="form-label">Start Date</label>
+
+            <mat-form-field appearance="outline" class="w-100">
+              <input
+                matInput
+                [matDatepicker]="startDatePicker"
+                formControlName="startDate"
+                [min]="minDate"
+                (dateChange)="onStartDateChange()"
+                placeholder="MM/DD/YYYY"
+                (keydown)="blockSpecialChars($event)"
+              />
+
+              <mat-datepicker-toggle
+                matSuffix
+                [for]="startDatePicker"
+              ></mat-datepicker-toggle>
+              <mat-datepicker #startDatePicker></mat-datepicker>
+              <mat-error
+                *ngIf="
+                  taskForm.get('startDate')?.touched &&
+                  taskForm.get('startDate')?.hasError('required')
+                "
+              >
+                Start Date is required.
+              </mat-error>
+
+              <mat-error
+                *ngIf="
+                  taskForm.get('startDate')?.touched &&
+                  taskForm.get('startDate')?.hasError('matDatepickerParse')
+                "
+              >
+                Enter valid Start Date.
+              </mat-error>
+            </mat-form-field>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="form-group">
+            <label class="form-label">End Date</label>
+            <mat-form-field appearance="outline" class="w-100">
+              <input
+                matInput
+                [matDatepicker]="endDatePicker"
+                formControlName="endDate"
+                required
+                [min]="endDateMin"
+                class="form-control"
+                placeholder="MM/DD/YYYY"
+                (keydown)="blockSpecialChars($event)"
+              />
+              <mat-datepicker-toggle
+                matSuffix
+                [for]="endDatePicker"
+              ></mat-datepicker-toggle>
+              <mat-datepicker #endDatePicker></mat-datepicker>
+              <mat-error
+                *ngIf="
+                  taskForm.get('endDate')?.hasError('required') &&
+                  !taskForm.get('endDate')?.hasError('matDatepickerParse') &&
+                  taskForm.get('endDate')?.touched
+                "
+                >End Date is required.</mat-error
+              >
+              <mat-error
+                *ngIf="
+                  taskForm.get('endDate')?.touched &&
+                  taskForm.get('endDate')?.hasError('matDatepickerParse')
+                "
+                >Enter valid End Date.</mat-error
+              >
+            </mat-form-field>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="form-group">
+          <label class="form-label">Task Description</label>
+          <textarea
+            class="form-control textArea"
+            formControlName="taskDesc"
+            rows="3"
+          ></textarea>
+          <mat-error
+            *ngIf="
+              (taskForm.get('taskDesc')?.hasError('required') ||
+                taskForm.get('taskDesc')?.hasError('whitespace')) &&
+              taskForm.get('taskDesc')?.touched
+            "
+          >
+            Task Description is required.
+          </mat-error>
+          &nbsp;
+        </div>
+      </div>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions>
+    <div class="container-fluid d-flex justify-content-end">
+      <button
+        *ngIf="isTaskUpdate"
+        class="btn btn-success rounded-0 me-2"
+        (click)="onUpdate()"
+      >
+        Update
+      </button>
+      <button
+        *ngIf="!isTaskUpdate"
+        (click)="addTask()"
+        class="btn btn-success rounded-0 me-2"
+      >
+        Save Task
+      </button>
+    </div>
+  </mat-dialog-actions>
+</div>

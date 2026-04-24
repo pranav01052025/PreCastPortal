@@ -1,0 +1,25 @@
+export interface ActiveUserListCompanyContactWiseForRetail {
+    id:string;
+    companyContactID:string;
+    companyID:string;
+    jobTitleID:string;
+    contactName:string;
+    address:string;
+    countryID:string;
+    cityID:string;
+    zipCode:string;
+    ccLandlineNo1:string;
+    landlineNo1:string;
+    ccLandlineNo2:string;
+    landlineNo2:string;
+    ccMobileNo1:string;
+    mobileNo1:string;
+    ccMobileNo2:string;
+    recEndDate:string;
+    mobileNo2:string;
+    emailID:string;
+    userId:string;
+    isActive:string;
+    recBy:string;
+    recStartDate:string;
+}

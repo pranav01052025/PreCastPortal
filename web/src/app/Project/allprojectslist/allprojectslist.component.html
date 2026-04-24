@@ -1,0 +1,125 @@
+<div class="container-fluid p-5">
+  <app-loader></app-loader>
+  <span class="fs-3"><b>All Projects </b></span>
+  <div class="row mt-4 mb-2">
+    <div class="col-md-3 mb-3">
+      <input class="form-control" type="text" placeholder="Search Project" aria-label="Search"
+        (keyup)="FilterProduct($event)">
+    </div>
+  </div>
+
+</div>
+<div class="grid-container">
+  <div class="table-responsive mt-0">
+    <div class="table-container">
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th style="width: 13rem; border: 1px solid #ddd;" (click)="sort('projectName')">Project Name <i
+                class="bi-arrow-down-up"
+                [ngClass]="{'bi-sort-up': sortKey === 'projectName' && sortReverse, 'bi-sort-down': sortKey === 'projectName' && !sortReverse}"></i>
+            </th>
+            <th style="border: 1px solid #ddd;" (click)="sort('companyName')">Company <i class="bi-arrow-down-up"
+                [ngClass]="{'bi-sort-up': sortKey === 'companyName' && sortReverse, 'bi-sort-down': sortKey === 'companyName' && !sortReverse}"></i>
+            </th>
+            <th style="border: 1px solid #ddd;" (click)="sort('country')">Country <i class="bi-arrow-down-up"
+                [ngClass]="{'bi-sort-up': sortKey === 'country' && sortReverse, 'bi-sort-down': sortKey === 'country' && !sortReverse}"></i>
+            </th>
+            <th (click)="sort('city')">City <i class="bi-arrow-down-up"
+                [ngClass]="{'bi-sort-up': sortKey === 'city' && sortReverse, 'bi-sort-down': sortKey === 'city' && !sortReverse}"></i>
+            </th>
+            <th style="border: 1px solid #ddd;" (click)="sort('projectStage')">Project Stage <i class="bi-arrow-down-up"
+                [ngClass]="{'bi-sort-up': sortKey === 'projectStage' && sortReverse, 'bi-sort-down': sortKey === 'projectStage' && !sortReverse}"></i>
+            </th>
+            <th style="border: 1px solid #ddd;" (click)="sort('buildingType')">Building Type <i class="bi-arrow-down-up"
+                [ngClass]="{'bi-sort-up': sortKey === 'buildingType' && sortReverse, 'bi-sort-down': sortKey === 'buildingType' && !sortReverse}"></i>
+            </th>
+            <th style="border: 1px solid #ddd;" (click)="sort('userName')">Created by<i class="bi-arrow-down-up"
+                [ngClass]="{'bi-sort-up': sortKey === 'userName' && sortReverse, 'bi-sort-down': sortKey === 'userName' && !sortReverse}"></i>
+            </th>
+            <th style="width: 13rem; border: 1px solid #ddd;" (click)="sort('userName')">Assign Company User <i
+                class="bi-arrow-down-up"
+                [ngClass]="{'bi-sort-up': sortKey === 'userName' && sortReverse, 'bi-sort-down': sortKey === 'userName' && !sortReverse}"></i>
+            </th>
+            <th style="border: 1px solid #ddd;" (click)="sort('userName')">Currency*<i class="bi-arrow-down-up"
+                [ngClass]="{'bi-sort-up': sortKey === 'userName' && sortReverse, 'bi-sort-down': sortKey === 'userName' && !sortReverse}"></i>
+            </th>
+            <th style="width: 14rem; border: 1px solid #ddd;" (click)="sort('userName')">Assign SSTC User*<i
+                class="bi-arrow-down-up"
+                [ngClass]="{'bi-sort-up': sortKey === 'userName' && sortReverse, 'bi-sort-down': sortKey === 'userName' && !sortReverse}"></i>
+            </th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <ng-container *ngIf="allProjectsList && allProjectsList.length > 0; else noDataTemplate">
+            <tr *ngFor="let project of allProjectsList">
+              <td class="custom_td">{{project.projectName}}</td>
+              <td>{{project.companyName}}</td>
+              <td>{{project.country}}</td>
+              <td>{{project.city}}</td>
+              <td>{{project.projectStage}}</td>
+              <td>{{project.buildingType}}</td>
+              <td>{{project.userName}}</td>
+              <td>
+                <div class="mb-4">
+                  <ng-select class="custom_select" [(ngModel)]="project.selectedUserIds" [appendTo]="'body'"
+                    [virtualScroll]="true" [multiple]="true" placeholder="Select Company Users"
+                    (open)="fetchUsersForProject(project.projectId)" (change)="onUserSelectionChange($event,project)">
+                    <ng-option value="" disabled selected>--Select Company Users--</ng-option>
+                    <ng-option *ngFor="let userList of userListForMappingUsers" [value]="userList.userId">
+                      {{userList.name}}</ng-option>
+                  </ng-select>
+                </div>
+              </td>
+              <td>
+                <div class="form-group">
+                  <ng-select class="custom_select" [(ngModel)]="project.selectedCurrency" [appendTo]="'body'"
+                    [virtualScroll]="true" placeholder="Select Currency" (change)="onCurrencyChange($event,project)"
+                    required>
+                    <ng-option value="" disabled selected>--Select Currency--</ng-option>
+                    <ng-option *ngFor="let currencyList of currencyList" [value]="currencyList">
+                      {{currencyList}}</ng-option>
+                  </ng-select>
+                </div>
+              </td>
+              <td>
+                <ng-select class="custom_select" [(ngModel)]="project.selectedInternalUserIds" [multiple]="true"
+                  [closeOnSelect]="false" placeholder="Select SSTC Users" [appendTo]="'body'" [virtualScroll]="true"
+                  (change)="onInternalUserChange($event,project)" required>
+                  <ng-option value="" disabled selected>--Select SSTC Users--</ng-option>
+                  <ng-option *ngFor="let internalUserList of internalUserListData" [value]="internalUserList.userId">
+                    {{internalUserList.name}}</ng-option>
+                </ng-select>
+              </td>
+              <td>
+                <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu">
+                  <mat-icon style="color: rgb(6, 150, 215);">more_vert</mat-icon>
+                </button>
+                <mat-menu #menu="matMenu">
+                  <button mat-menu-item (click)="onApproveButtonClick(project)">
+                    <mat-icon>check_circle</mat-icon>
+                    <span>Approve</span>
+                  </button>
+                  
+                  <hr>
+                  <button mat-menu-item (click)="goToProjectDetails(project)">
+                    <mat-icon>visibility</mat-icon>
+                    <span>View More Details</span>
+                  </button>
+                </mat-menu>
+              </td>
+            </tr>
+          </ng-container>
+        </tbody>
+        <ng-template #noDataTemplate>
+          <tr>
+            <td colspan="11" class="text-center rowData">
+              No Rows To Show
+            </td>
+          </tr>
+        </ng-template>
+      </table>
+    </div>
+  </div>

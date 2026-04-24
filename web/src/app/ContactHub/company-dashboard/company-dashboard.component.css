@@ -1,0 +1,211 @@
+.main_container {
+    margin: 2%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: rgb(255, 255, 255);
+}
+
+.top_Action_container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+}
+
+.search-field {
+    width: 30%;
+}
+
+.edit-company-info {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+table {
+    width: 100%;
+    table-layout: auto;
+    border-collapse: collapse;
+}
+
+.table td {
+    padding: 10px;
+    text-align: left;
+}
+
+.table-container {
+    max-height: 300px;
+    overflow: hidden;
+}
+
+.product-table {
+    max-height: 300px;
+    overflow: hidden;
+    /* overflow-x: auto; */
+}
+
+.company-container {
+    margin-top: 3rem;
+    height: calc(100vh - 45vh);
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.container-fluid {
+    padding: 0;
+    margin: 0;
+    height: 30vh;
+    max-width: 100%;
+}
+
+.container {
+    max-width: 100%;
+    padding: 0;
+}
+
+.custom-tab-group {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.custom-tab-group mat-tab-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.tab-content {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    max-height: calc(100vh - 500px);
+}
+
+.fixTableHead {
+    overflow-y: auto;
+    height: 110px;
+}
+
+.fixTableHead thead th {
+    position: sticky;
+    top: 0;
+}
+
+.custom-tab-group mat-tab-body {
+    min-height: 500px;
+    height: 100%;
+    position: static;
+}
+
+/* @media (max-width: 768px) {
+    .custom-tab-group {
+        flex-direction: column;
+    }
+
+    .tab-content {
+        padding: 10px;
+    }
+
+    table th,
+    table td {
+        font-size: 14px;
+        padding: 6px;
+    }
+} */
+
+.project-link {
+
+    color: #0080c5 !important;
+}
+
+a.project-link:hover,
+a.project-link:focus {
+
+    color: #0080c5 !important;
+    text-decoration: underline !important;
+    cursor: pointer;
+}
+@media (max-width: 1200px) {
+    .col-md-3 {
+        flex: 0 0 100%;
+        max-width: 100%;
+        border-right: none;
+        margin-bottom: 20px;
+    }
+
+    .col-md-9 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .top_Action_container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .search-field {
+        width: 100%;
+    }
+
+    .edit-company-info {
+        justify-content: center;
+    }
+
+    table th,
+    table td {
+        font-size: 14px;
+        padding: 6px;
+    }
+
+    .custom-tab-group mat-tab-header {
+        flex-wrap: wrap;
+    }
+
+    .tab-content {
+        padding: 10px;
+    }
+
+    .product-table {
+        max-height: 200px;
+        overflow: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .top_Action_container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .search-field {
+        margin-bottom: 10px;
+    }
+
+    .edit-company-info {
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .custom-tab-group mat-tab-header {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    table th,
+    table td {
+        font-size: 12px;
+        padding: 4px;
+    }
+
+    .company-container {
+        margin-top: 3rem;
+        height: calc(100vh - 60vh);
+    }
+}

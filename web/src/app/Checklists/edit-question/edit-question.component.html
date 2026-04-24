@@ -1,0 +1,172 @@
+<div class="main_container">
+  <div mat-dialog-title class="mb-1 border-1 custom-dialog-title">
+    <div class="row">
+      <div class="col-6">
+        <span class="Title">Edit Question</span>
+      </div>
+      <div class="col-6">
+        <span mat-dialog-close style="float: right; font-weight: bold;"><mat-icon>close</mat-icon></span>
+      </div>
+    </div>
+  </div>
+
+  <mat-dialog-content class="mat-typography">
+    <form [formGroup]="editChecklistForm">
+
+      <div class="form-group mt-3 mb-3 custom_select"  >
+        <label class="form-label">Checklists <span class="text-danger">*</span></label>
+        <ng-select class="custom_select" formControlName="checklistIds" [multiple]="true" [virtualScroll]="true"
+          placeholder="Select one or more checklists" [appendTo]="'body'"
+          [ngClass]="{ 'is-invalid': submitted && f['checklistIds'].errors }">
+          <ng-option *ngFor="let cl of allChecklists" [value]="cl.checklistId">
+            {{ cl.checklistName }}
+          </ng-option>
+        </ng-select>
+        <div *ngIf="submitted && f['checklistIds'].errors" class="invalid-feedback d-block">
+          <div *ngIf="f['checklistIds'].errors['required']">Please select at least one checklist</div>
+        </div>
+      </div>
+
+
+
+
+      <div class="form-group mb-3">
+        <label class="form-label">Question Name <span class="text-danger">*</span></label>
+        <textarea class="form-control" placeholder="Enter your question here" formControlName="question" rows="1"
+          [ngClass]="{ 'is-invalid': submitted && f['question'].errors }"></textarea>
+        <div *ngIf="submitted && f['question'].errors" class="invalid-feedback">
+          <div *ngIf="f['question'].errors?.['required']">Question name is required</div>
+        </div>
+      </div>
+
+      <div class="form-group mt-3 mb-3">
+        <label class="form-label">Category <span class="text-danger">*</span></label>
+        <ng-select class="custom_select" formControlName="categoryId" [virtualScroll]="true"
+          placeholder="Select one category" [appendTo]="'body'"
+          [ngClass]="{ 'is-invalid': submitted && f['categoryId'].errors }">
+          <ng-option *ngFor="let cy of allCategory" [value]="cy.categoryId">
+            {{ cy.categoryName }}
+          </ng-option>
+        </ng-select>
+        <div *ngIf="submitted && f['categoryId'].errors" class="invalid-feedback d-block">
+          <div *ngIf="f['categoryId'].errors['required']">Please select one category</div>
+        </div>
+      </div>
+
+
+      <div class="form-group mb-3">
+        <div class="d-flex align-items-start gap-3 ">
+          <div style="min-width: 150px;">
+            <label class="form-label">Specification</label>
+
+            <select class="form-control custom_select" formControlName="specificationType"
+              (change)="onSpecificationTypeChange()">
+
+              <option [ngValue]="null">Select type</option>
+              <option value="textbox">Textbox</option>
+              <option value="yesno">Yes / No</option>
+              <option value="fromto">From – To</option>
+            </select>
+          </div>
+
+
+          <div class="flex-grow-1" *ngIf="f['specificationType'].value === 'textbox'">
+            <label class="form-label">Value</label>
+            <textarea class="form-control" placeholder="Enter specification value" formControlName="specValue"
+              rows="1"></textarea>
+          </div>
+
+          <div class="flex-grow-1" *ngIf="f['specificationType'].value === 'yesno'">
+            <label class="form-label">Select</label>
+            <div class="d-flex gap-4 mt-1">
+              <div class="form-check">
+                <input class="form-check-input" type="radio" formControlName="specYesNo" [value]="true"
+                  id="edit_spec_yes">
+                <label class="form-check-label" for="edit_spec_yes">Yes</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" formControlName="specYesNo" [value]="false"
+                  id="edit_spec_no">
+                <label class="form-check-label" for="edit_spec_no">No</label>
+              </div>
+            </div>
+            <div *ngIf="submitted && f['specYesNo'].errors" class="invalid-feedback d-block">
+              <div *ngIf="f['specYesNo'].errors?.['required']">Please select Yes or No</div>
+            </div>
+          </div>
+
+
+          <div class="flex-grow-1 d-flex gap-3" *ngIf="f['specificationType'].value === 'fromto'">
+            <div class="flex-grow-1">
+              <label class="form-label">From</label>
+              <input type="number" class="form-control" placeholder="From" formControlName="specFrom"
+                [ngClass]="{ 'is-invalid': submitted && f['specFrom'].errors }">
+              <div *ngIf="submitted && f['specFrom'].errors" class="invalid-feedback">
+                <div *ngIf="f['specFrom'].errors?.['required']">From value required</div>
+              </div>
+            </div>
+            <div class="flex-grow-1">
+              <label class="form-label">To</label>
+              <input type="number" class="form-control" placeholder="To" formControlName="specTo"
+                [ngClass]="{ 'is-invalid': submitted && f['specTo'].errors }">
+              <div *ngIf="submitted && f['specTo'].errors" class="invalid-feedback">
+                <div *ngIf="f['specTo'].errors?.['required']">To value required</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+
+      <div class="form-group mb-3">
+        <label class="form-label">
+          Evaluation Method <span class="text-danger">*</span>
+        </label>
+
+        <input type="text" class="form-control" placeholder="Enter evaluation method"
+          formControlName="evaluationMethod">
+
+        <div *ngIf="submitted && f['evaluationMethod'].errors" class="invalid-feedback d-block">
+
+          <div *ngIf="f['evaluationMethod'].errors['required']">
+            Evaluation method is required
+          </div>
+
+          <div *ngIf="f['evaluationMethod'].errors['pattern']">
+            Cannot be empty or spaces only
+          </div>
+        </div>
+      </div>
+
+
+      <div class="form-group mb-3">
+        <label class="form-label">Image Upload</label>
+        <div class="d-flex align-items-center gap-3">
+          <input type="file" class="form-control" accept=".png,.jpg,.jpeg,.bmp" (change)="onImageChange($event)"
+            [ngClass]="{ 'is-invalid': submitted && itemImageErrors.length }">
+          <div class="ms-2" *ngFor="let img of itemPreviews; let j = index">
+            <div class="img-wrapper">
+              <img [src]="img" class="img-preview" alt="preview" />
+              <button type="button" class="img-remove-btn" (click)="removeItemImage(j)">
+                <mat-icon>close</mat-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div *ngIf="submitted && itemImageErrors.length" class="text-danger small mt-1">
+          <div *ngFor="let err of itemImageErrors">{{ err }}</div>
+        </div>
+      </div>
+
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions>
+    <div class="container-fluid d-flex justify-content-end mt-2">
+      <button type="button" class="btn btn-success rounded-0 me-2 mt-2" (click)="submit()">
+        Update Question
+      </button>
+    </div>
+  </mat-dialog-actions>
+</div>

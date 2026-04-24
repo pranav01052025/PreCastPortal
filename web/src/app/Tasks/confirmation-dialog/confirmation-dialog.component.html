@@ -1,0 +1,13 @@
+<h1 mat-dialog-title class="text-center">
+    <ng-container>Delete Task</ng-container>
+  </h1>
+  <mat-dialog-content>
+    <p>
+      {{message}}
+    </p>
+  </mat-dialog-content>
+  <mat-dialog-actions class="right-align">
+    <button mat-stroked-button mat-dialog-close tabindex="-1">{{cancelButtonText}}</button>
+    <button mat-flat-button color="primary" (click)="onConfirm()" tabindex="1">{{confirmButtonText}}</button>
+  </mat-dialog-actions>
+  

@@ -1,0 +1,189 @@
+<div class="main_container">
+  <app-pdfloader *ngIf="isConverting" [isVisible]="isConverting"></app-pdfloader>
+  <div mat-dialog-title class="d-flex flex-row justify-content-between mt-4 border-1">
+    <span class="fs-5"> Profile Details</span>
+    <span mat-dialog-close style="float: right"><mat-icon>close</mat-icon></span>
+  </div>
+
+  <mat-dialog-content>
+    <form [formGroup]="userProfileForm">
+      <div class="d-flex flex-column align-items-center text-center mb-4">
+        <div class="row justify-content-center">
+          <div id="avatar-container">
+            <img id="avatar-photo" #avatarImg class="avatar-photo"
+              [src]="photo && photo !== ''? photo: 'https://icon-library.net/images/no-image-available-icon/no-image-available-icon-6.jpg'"
+              (mouseenter)="showAddPhotoOverlay = true" />
+            <div *ngIf="showAddPhotoOverlay" id="add-photo-overlay" class="avatar-photo"
+              (mouseleave)="showAddPhotoOverlay = false">
+              <button id="add-avatar-photo-button" class="center-positon-absolute btn"
+                (click)="openFileInput(fileInput)">
+                <i class="bi bi-camera"></i>
+              </button>
+              <div id="remove-avatar-photo-button" *ngIf="photo && photo !== ''" (click)="removePhoto()">
+                <i class="bi bi-x"></i>
+              </div>
+            </div>
+            <input #fileInput type="file" (change)="addPhoto($event)" name="avatar"
+              accept="image/png, image/jpg, image/jpeg, image/bmp" style="display: none" />
+          </div>
+        </div>
+        <div *ngIf="fileTypeError" class="text-danger">
+          Only PNG, JPG, JPEG, and BMP files are allowed
+        </div>
+        <div *ngIf="fileSizeError" class="text-danger">
+          File size should not exceed 5 MB
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6">
+          <div class="mb-2">
+            <label for="firstName" class="form-label"><b>First Name*</b></label>
+            <div class="input-group">
+              <input formControlName="firstName" type="firstName" class="form-control" id="firstName"
+                aria-describedby="firstName" [(ngModel)]="firstName"
+                [ngClass]="{ 'is-invalid': submitted && f['firstName'].errors }" />
+
+              <div *ngIf="submitted && f['firstName'].errors" class="invalid-feedback">
+                <div *ngIf="
+                    f['firstName'].errors['required'] ||
+                    f['firstName'].errors['whitespace']">
+                  First Name is required
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="mb-2">
+            <label for="exampleInputEmail1" class="form-label"><b>Last Name*</b></label>
+            <div class="input-group">
+              <input formControlName="lastName" type="email" class="form-control" id="exampleInputEmail1"
+                aria-describedby="lastName" [(ngModel)]="lastName"
+                [ngClass]="{ 'is-invalid': submitted && f['lastName'].errors }" />
+
+              <div *ngIf="submitted && f['lastName'].errors" class="invalid-feedback">
+                <div *ngIf="
+                    f['lastName'].errors['required'] ||
+                    f['lastName'].errors['whitespace']">
+                  Last Name is required
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12">
+          <label for="exampleInputEmail1" class="form-label"><b>Email Address</b></label>
+          <div class="mb-2 input-group">
+            <input type="email" id="email" class="form-control" formControlName="email" [(ngModel)]="email" readonly />
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="mb-2">
+            <label for="lastName" class="form-label"><b>Company</b></label>
+            <div class="input-group">
+              <input type="lastName" formControlName="company" class="form-control" id="lastName"
+                aria-describedby="emailHelp" [(ngModel)]="company" readonly />
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="mb-2">
+            <label for="category" class="form-label"><b>Application Permission</b></label>
+            <div class="input-group">
+              <input class="form-control" aria-label="Default select example" formControlName="userRole"
+                [(ngModel)]="roleName" [value]="userRole" readonly />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="mb-2">
+            <label for="jobTitle" class="form-label"><b>Job Title</b></label>
+            <div class="input-group">
+              <input type="jobTitle" formControlName="jobTitle" class="form-control" id="jobTitle"
+                [(ngModel)]="jobTitle" readonly />
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="jobTitle" class="form-label"><b>Company Industry</b></label>
+            <div class="input-group">
+              <input class="form-control" aria-label="Default select example" formControlName="userType"
+                [(ngModel)]="userType" [value]="userType" readonly />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="mb-2 col-md-6">
+          <label for="mobileNumber" class="form-label"><b>Mobile Number*</b></label>
+          <div class="row">
+            <div class="col-md-3 countrycodeField">
+              <input type="text" class="form-control" formControlName="countryMobileCode" placeholder="Code"
+                [(ngModel)]="countryMobileCode" readonly />
+            </div>
+            <div class="col-md-9">
+              <input type="text" id="mobileNumber" class="form-control" formControlName="mobileNumber"
+                [(ngModel)]="MobileNumber" [ngClass]="{
+                  'is-invalid': submitted && f['mobileNumber'].errors
+                }" maxlength="15" />
+              <div *ngIf="submitted && f['mobileNumber'].errors" class="invalid-feedback">
+                <div *ngIf="
+                    f['mobileNumber'].errors['required'] ||
+                    f['mobileNumber'].errors['whitespace']
+                  ">
+                  Mobile number is required
+                </div>
+                <div *ngIf="f['mobileNumber'].errors['pattern']">
+                  Invalid mobile number format
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="mb-2 col-md-6">
+          <label for="userSignature" class="form-label"><b>User Signature</b></label>
+          <div id="signature-container">
+            <img id="signature-photo" #signatureImg class="signature-photo" [src]="
+                userSignature && userSignature !== ''
+                  ? userSignature
+                  : 'https://icon-library.net/images/no-image-available-icon/no-image-available-icon-6.jpg'
+              " (mouseenter)="showAddPhotoOverlayForSignature = true" />
+            <div *ngIf="showAddPhotoOverlayForSignature" id="add-signature-overlay" class="signature-photo"
+              (mouseleave)="showAddPhotoOverlayForSignature = false">
+              <button id="add-avatar-photo-button" class="center-positon-absolute btn"
+                (click)="openFileInputForSignature(fileInputForSignature)">
+                <i class="bi bi-camera"></i>
+              </button>
+            </div>
+            <input #fileInputForSignature type="file" (change)="addUserSignature($event)" name="userSignature"
+              accept="image/png, image/jpg, image/jpeg, image/bmp" style="display: none" />
+            <br />
+            <div *ngIf="fileTypeErrorForSignature" class="text-danger">
+              Only PNG, JPG, JPEG, and BMP files are allowed
+            </div>
+            <div *ngIf="fileSizeErrorForSignature" class="text-danger">
+              File size should not exceed 5 MB
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </mat-dialog-content>
+  <mat-dialog-actions>
+    <div class="container-fluid">
+      <button class="btn btn-success rounded-0 me-4" (click)="submit()">
+        Save Profile
+      </button>
+    </div>
+  </mat-dialog-actions>
+</div>

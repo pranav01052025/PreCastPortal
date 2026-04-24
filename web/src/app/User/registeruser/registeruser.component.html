@@ -1,0 +1,141 @@
+<div class="container-fluid p-5">
+  <app-loader></app-loader>
+ 
+<div class="header-container">
+  <span class="fs-3"> <b>User Approval</b></span>
+  <button type="button" class="btn btn-outline-dark rounded-0 " (click)="openNewCompanyDialog()">Add New Company</button>
+</div>
+
+  
+  <div class="table-responsive mt-4">
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th style="min-width: 18rem;"  (click)="sort('firstName' && 'lastName')"> Name <i class="bi-arrow-down-up"
+              [ngClass]="{'bi-sort-up': sortKey === 'firstName' && sortReverse, 'bi-sort-down': sortKey === 'firstName' && !sortReverse}"></i>
+          </th>
+          <th style="min-width: 19rem;" (click)="sort('email')"> Email <i class="bi-arrow-down-up"
+              [ngClass]="{'bi-sort-up': sortKey === 'email' && sortReverse, 'bi-sort-down': sortKey === 'email' && !sortReverse}"></i>
+          </th>
+          <th style="min-width: 8rem;" (click)="sort('mobileNumber')"> Mobile Number <i class="bi-arrow-down-up"
+              [ngClass]="{'bi-sort-up': sortKey === 'mobileNumber' && sortReverse, 'bi-sort-down': sortKey === 'mobileNumber' && !sortReverse}"></i>
+          </th>
+          <th style="min-width: 8rem;" (click)="sort('country')"> Country <i class="bi-arrow-down-up"
+              [ngClass]="{'bi-sort-up': sortKey === 'country' && sortReverse, 'bi-sort-down': sortKey === 'country' && !sortReverse}"></i>
+          </th>
+          <th style="min-width: 8rem;" (click)="sort('city')"> City <i class="bi-arrow-down-up"
+              [ngClass]="{'bi-sort-up': sortKey === 'city' && sortReverse, 'bi-sort-down': sortKey === 'city' && !sortReverse}"></i>
+          </th>
+          <th style="min-width: 8rem;" (click)="sort('jobTitle')"> Job Title <i class="bi-arrow-down-up"
+              [ngClass]="{'bi-sort-up': sortKey === 'jobTitle' && sortReverse, 'bi-sort-down': sortKey === 'jobTitle' && !sortReverse}"></i>
+          </th>
+          <th style="min-width: 12rem;" (click)="sort('userType')"> Company Industry <i class="bi-arrow-down-up"
+              [ngClass]="{'bi-sort-up': sortKey === 'userType' && sortReverse, 'bi-sort-down': sortKey === 'userType' && !sortReverse}"></i>
+          </th>
+          <th style="min-width: 12rem;" (click)="sort('recStartDate')">Registered Date<i class="bi-arrow-down-up"
+            [ngClass]="{'bi-sort-up': sortKey === 'recStartDate' && sortReverse, 'bi-sort-down': sortKey === 'recStartDate' && !sortReverse}"></i>
+        </th>
+
+          <th style="min-width: 8rem;" (click)="sort('userType')"> Company List* <i class="bi-arrow-down-up"
+              [ngClass]="{'bi-sort-up': sortKey === 'userType' && sortReverse, 'bi-sort-down': sortKey === 'userType' && !sortReverse}"></i>
+          </th>
+          <th style="min-width: 9rem;" (click)="sort('userType')"> Application Permission* <i class="bi-arrow-down-up"
+              [ngClass]="{'bi-sort-up': sortKey === 'userType' && sortReverse, 'bi-sort-down': sortKey === 'userType' && !sortReverse}"></i>
+          </th>
+
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngIf="userData && userData.length > 0; else noDataTemplate">
+        <tr *ngFor="let userdata of userData">
+          <td>{{userdata.firstName}} {{userdata.lastName}}</td>
+          <td>{{userdata.email}}</td>
+          <td>{{userdata.mobileNumber}}</td>
+          <td>{{userdata.country}}</td>
+          <td>{{userdata.city}}</td>
+          <td>{{userdata.jobTitle}}</td>
+          <td>{{userdata.userType}}</td>
+          <td>{{userdata.recStartDate | date: 'dd-MM-yyyy hh:mm a'}}</td>
+          <td>
+            <div class="mb-3">
+              <!-- <label for="lastName" class="form-label"><b>Company List* </b></label> -->
+              <div class="form-group">
+                <ng-select class="custom_select"  [(ngModel)]="userdata.selectedCompany"
+                  [appendTo]="'body'" [virtualScroll]="true"
+                  [ngClass]="{ 'is-invalid': submitted && f['company']?.errors }" placeholder="Select Company" (change)="onCompanyChange($event,userdata)">
+                  <ng-option value="" disabled selected  >--Select company--</ng-option>
+                  <ng-option *ngFor="let company of CompanyList" [value]="company">
+                    {{company}}
+                  </ng-option>
+                </ng-select>
+              </div>
+            </div>
+          </td>
+          <td>
+            <ng-select class="custom_select"  [(ngModel)]="userdata.selectedUser"[appendTo]="'body'" [virtualScroll]="true"
+              [ngClass]="{ 'is-invalid': submitted && f['userRole'].errors }" placeholder="Select Application Permission" (change)="onChangeUser($event,userdata)">
+              <ng-option value="" disabled selected>--Select UserRole--</ng-option>
+              <ng-option *ngFor="let UserRoleList of UserRoleList" [value]="UserRoleList.role">{{UserRoleList.roleName}}</ng-option>
+            </ng-select>
+            <div *ngIf="submitted && f['userRole'].errors" class="invalid-feedback">
+              <div *ngIf="f['userRole'].errors['required']">Application is required</div>
+
+            </div>
+           
+          <td>
+            <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu">
+              <mat-icon style="color: rgb(6, 150, 215);">more_vert</mat-icon>
+            </button>
+            <mat-menu #menu="matMenu">
+              <button mat-menu-item (click)="onUpdate(userdata)">
+                <mat-icon>check_circle</mat-icon>
+                <span>Approve</span>
+              </button>
+              <button mat-menu-item (click)="onRejectionClick(userdata)">
+                <mat-icon>cancel</mat-icon>
+                <span>Reject</span>
+              </button>
+              <hr>
+              <button mat-menu-item (click)="getAllUserData(userdata)">
+                <mat-icon>visibility</mat-icon>
+                <span>View More Details</span>
+              </button>
+            </mat-menu>
+          </td>
+          <!-- </td> -->
+          </ng-container>
+      </tbody>
+
+      <ng-template #noDataTemplate>
+        <tr>
+          <td colspan="11" class="text-center rowData">
+            No Rows To Show
+          </td>
+        </tr>
+      </ng-template>
+    </table>
+   
+  </div>
+
+</div>
+
+<mat-menu #menu="matMenu">
+  <button mat-menu-item>
+
+    <mat-icon>person</mat-icon>
+    <span style="font-family: Artifakt Element, sans-serif !important;">Profile</span>
+  </button>
+  <button mat-menu-item>
+
+    <mat-icon>lock</mat-icon>
+    <span style="font-family: Artifakt Element, sans-serif !important;">Change Password</span>
+  </button>
+  <hr>
+  <button mat-menu-item>
+
+    <mat-icon>logout</mat-icon>
+    <span style="font-family: Artifakt Element, sans-serif !important;">logout</span>
+  </button>
+</mat-menu>
+

@@ -1,0 +1,298 @@
+<div class="main_container">
+  <div mat-dialog-title class="mb-2 border-1 custom-dialog-title">
+    <div class="row">
+      <div class="col-6">
+        <span class="Title">
+          {{ isEdit ? "Edit Asset" : "Create Asset" }}
+        </span>
+      </div>
+      <div class="col-6">
+        <span mat-dialog-close style="float: right; font-weight: bold">
+          <mat-icon>close</mat-icon>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <mat-dialog-content class="mat-typography">
+    <form [formGroup]="assetForm" (ngSubmit)="submit()">
+      <!-- Asset Name -->
+      <div class="row">
+        <div class="col">
+          <div class="form-group mb-2">
+            <label for="assetName" class="form-label"
+              >Asset Name <span class="text-danger">*</span></label
+            >
+            <input
+              type="text"
+              id="assetName"
+              class="form-control"
+              placeholder="Enter Asset Name"
+              formControlName="assetName"
+              [ngClass]="{ 'is-invalid': submitted && f['assetName'].errors }"
+            />
+            <div
+              *ngIf="submitted && f['assetName'].errors"
+              class="invalid-feedback"
+            >
+              <div *ngIf="f['assetName'].errors['required']">
+                Asset Name is required
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category -->
+      <div class="row">
+        <div class="col">
+          <div class="form-group mb-2">
+            <label class="form-label" for="category"
+              >Category <span class="text-danger">*</span></label
+            >
+            <input
+              type="text"
+              class="form-control"
+              matInput
+              placeholder="Select Category"
+              formControlName="assetCategory"
+              [matAutocomplete]="autoCategory"
+              (keydown)="onlyText($event)"
+              [ngClass]="{
+                'is-invalid': submitted && f['assetCategory'].errors,
+              }"
+            />
+            <mat-autocomplete
+              #autoCategory="matAutocomplete"
+              [displayWith]="displayCategory"
+            >
+              <mat-option
+                *ngFor="let option of filteredCategories"
+                [value]="option"
+              >
+                {{ option.assetCategoryName }}
+              </mat-option>
+            </mat-autocomplete>
+
+            <div
+              *ngIf="
+                (submitted || f['assetCategory'].touched) &&
+                f['assetCategory'].errors
+              "
+              class="invalid-feedback"
+            >
+              <div *ngIf="f['assetCategory'].errors['required']">
+                Category is required
+              </div>
+              <div *ngIf="f['assetCategory'].errors['invalidOption']">
+                Select valid category
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <div class="form-group mb-2">
+            <label class="form-label"
+              >Subcategory <span class="text-danger">*</span></label
+            >
+
+            <input
+              matInput
+              formControlName="assetSubCategory"
+              [matAutocomplete]="autoSubCategory"
+              class="form-control"
+              placeholder="Select Subcategory"
+              (keydown)="onlyText($event)"
+              [ngClass]="{
+                'is-invalid': submitted && f['assetSubCategory'].errors,
+              }"
+            />
+
+            <mat-autocomplete
+              #autoSubCategory="matAutocomplete"
+              [displayWith]="displaySubCategory"
+            >
+              <mat-option
+                *ngFor="let option of filteredSubCategories"
+                [value]="option"
+              >
+                {{ option.assetSubCategoryName }}
+              </mat-option>
+            </mat-autocomplete>
+
+            <div
+              *ngIf="
+                (submitted || f['assetSubCategory'].touched) &&
+                f['assetSubCategory'].errors
+              "
+              class="invalid-feedback"
+            >
+              <div *ngIf="f['assetSubCategory'].errors['required']">
+                Subcategory is required
+              </div>
+              <div *ngIf="f['assetSubCategory'].errors['invalidOption']">
+                Select valid subcategory
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <div class="form-group mb-2">
+            <label class="form-label"> Asset Description </label>
+
+            <textarea
+              rows=""
+              class="form-control"
+              placeholder="Enter Asset Description"
+              formControlName="assetDescription"
+              maxlength="500"
+              [ngClass]="{
+                'is-invalid': submitted && f['assetDescription'].errors,
+              }"
+            >
+            </textarea>
+
+            <div
+              *ngIf="submitted && f['assetDescription'].errors"
+              class="invalid-feedback"
+            >
+              <div *ngIf="f['assetDescription'].errors['maxlength']">
+                Description cannot exceed 500 characters
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Status -->
+      <div class="row">
+        <div class="col">
+          <div class="form-group mb-2">
+            <label class="form-label"
+              >Status <span class="text-danger">*</span></label
+            >
+            <input
+              type="text"
+              class="form-control"
+              matInput
+              placeholder="Select Status"
+              (keydown)="onlyText($event)"
+              formControlName="status"
+              [matAutocomplete]="autoStatus"
+              [ngClass]="{ 'is-invalid': submitted && f['status'].invalid }"
+              (focus)="showAllStatus()"
+            />
+
+            <mat-autocomplete #autoStatus="matAutocomplete">
+              <mat-option
+                *ngFor="let option of filteredStatus"
+                [value]="option"
+              >
+                {{ option }}
+              </mat-option>
+            </mat-autocomplete>
+            <div
+              *ngIf="submitted && f['status'].errors"
+              class="invalid-feedback"
+            >
+              <div *ngIf="f['status'].errors['required']">
+                Status is required
+              </div>
+              <div *ngIf="f['status'].errors['invalidOption']">
+                Select valid status
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <div class="form-group mb-2">
+            <label class="form-label"
+              >Asset Type <span class="text-danger">*</span></label
+            >
+            <input
+              type="text"
+              matInput
+              formControlName="assetType"
+              [matAutocomplete]="auto"
+              [ngClass]="{ 'is-invalid': submitted && f['assetType'].invalid }"
+              placeholder="Select Asset Type"
+              class="form-control"
+              (keydown)="onlyText($event)"
+            />
+            <mat-autocomplete
+              #auto="matAutocomplete"
+              [displayWith]="displayAssetType"
+            >
+              <mat-option
+                *ngFor="let type of filteredAssetTypes"
+                [value]="type"
+              >
+                {{ type.assetTypeName }}
+              </mat-option>
+            </mat-autocomplete>
+            <div
+              *ngIf="
+                (submitted || f['assetType'].touched) && f['assetType'].errors
+              "
+              class="invalid-feedback"
+            >
+              <div *ngIf="f['assetType'].errors['required']">
+                Asset Type is required
+              </div>
+              <div *ngIf="f['assetType'].errors['invalidOption']">
+                Select valid asset type
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <div class="form-group mb-2">
+            <label class="form-label">Manufacturer </label>
+            <input
+              type="text"
+              id="manufacturer"
+              class="form-control"
+              placeholder="Enter Manufacturer"
+              formControlName="manufacturer"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col">
+          <div class="form-group mb-2">
+            <label class="form-label">Model Number </label>
+            <input
+              type="text"
+              id="modelNumber"
+              class="form-control"
+              placeholder="Enter Model Number"
+              formControlName="modelNumber"
+            />
+          </div>
+        </div>
+      </div>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions>
+    <div class="container-fluid d-flex justify-content-end">
+      <!-- <button class="btn btn-secondary rounded-0 me-2 mt-2" mat-dialog-close>Cancel</button> -->
+      <button class="btn btn-success rounded-0 me-2" (click)="submit()">
+        {{ isEdit ? "Update Asset" : "Create Asset" }}
+      </button>
+    </div>
+  </mat-dialog-actions>
+</div>

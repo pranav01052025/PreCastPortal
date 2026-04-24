@@ -1,0 +1,60 @@
+<div class="main_container">
+  <div mat-dialog-title class="mb-2 border-1 custom-dialog-title">
+    <div class="row">
+      <div class="col-6">
+        <span class="Title">Edit Checklist</span>
+      </div>
+      <div class="col-6">
+        <span mat-dialog-close style="float: right; font-weight: bold;"><mat-icon>close</mat-icon></span>
+      </div>
+    </div>
+  </div>
+
+  <mat-dialog-content class="mat-typography">
+    <form [formGroup]="editChecklistForm">
+
+
+      <div class="row">
+        <div class="col">
+          <div class="form-group mb-3">
+            <label class="form-label">Project <span class="text-danger">*</span></label>
+            <ng-select class="custom_select" formControlName="projectId" [virtualScroll]="true"
+              placeholder="Select project" [appendTo]="'body'"
+              [ngClass]="{ 'is-invalid': submitted && f['projectId'].errors }">
+              <ng-option *ngFor="let project of projectList" [value]="project.projectId">
+                {{ project.projectName }}
+              </ng-option>
+            </ng-select>
+            <div *ngIf="submitted && f['projectId'].errors" class="invalid-feedback">
+              <div *ngIf="f['projectId'].errors['required']">Project is required</div>
+            </div>
+          </div>
+        </div>
+      </div> 
+
+      <div class="row mt-3">
+        <div class="col">
+          <div class="form-group mb-3">
+            <label class="form-label">Checklist Name <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" placeholder="Please enter checklist name here"
+              formControlName="checklistName"
+              [ngClass]="{ 'is-invalid': submitted && f['checklistName'].errors }">
+            <div *ngIf="submitted && f['checklistName'].errors" class="invalid-feedback">
+              <div *ngIf="f['checklistName'].errors['required'] || f['checklistName'].errors['whitespace']">
+                Checklist name is required
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions>
+    <div class="container-fluid d-flex justify-content-end mt-2">
+      <button type="button" class="btn btn-success rounded-0 me-2 mt-2" (click)="submit()">
+        Update Checklist
+      </button>
+    </div>
+  </mat-dialog-actions>
+</div>

@@ -1,0 +1,368 @@
+<app-loader></app-loader>
+<div class="main_container">
+  <div>
+    <div class="top_Action_container container-fluid">
+      <span>
+        <button
+          type="button"
+          class="btn btn-outline-dark rounded-0 fs-4 me-2 bi-plus"
+          (click)="openCreateChecklistDialog()"
+        >
+          Create New Checklist
+        </button>
+        <button
+          type="button"
+          class="btn btn-outline-dark rounded-0 fs-4 me-2 bi-plus"
+          (click)="openCreateQuestionDialog()"
+        >
+          Create New Question
+        </button>
+        <button
+          type="button"
+          class="btn btn-outline-dark rounded-0 fs-4 me-2 bi-plus"
+          (click)="openCreateCategoryDialog()"
+        >
+          Create New Category
+        </button>
+      </span>
+    </div>
+  </div>
+
+  <div class="container-fluid mt-3">
+    <div class="card shadow mb-3">
+      <div class="card-body">
+        <h5 class="mb-3"><b>Global Search</b></h5>
+        <div class="row mb-2">
+          <div class="col-md-3">
+            <div class="form-group mb-2">
+              <label class="form-label"><b>Checklist Name</b></label>
+              <input
+                class="form-control"
+                type="text"
+                placeholder="Enter Checklist Name"
+                [(ngModel)]="selectedChecklistName"
+              />
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="form-group mb-2">
+              <label class="form-label"><b>Question Name</b></label>
+              <input
+                class="form-control"
+                type="text"
+                placeholder="Enter Question Name"
+                [(ngModel)]="selectedQuestionName"
+              />
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="form-group mb-2">
+              <label class="form-label"><b>Project Name</b></label>
+              <input
+                class="form-control"
+                type="text"
+                placeholder="Enter Project Name"
+                [(ngModel)]="selectedProjectName"
+              />
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="form-group mb-2">
+              <label class="form-label"><b>Created Date</b></label>
+              <input
+                type="date"
+                class="form-control"
+                [(ngModel)]="selectedDate"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col">
+            <button
+              type="button"
+              class="btn btn-outline-dark rounded-0 me-2"
+              (click)="applyFilters()"
+            >
+              Apply
+            </button>
+            <button
+              type="button"
+              class="btn btn-outline-dark rounded-0 me-2"
+              (click)="resetFilters()"
+            >
+              Reset
+            </button>
+            <button
+              type="button"
+              class="btn btn-outline-dark rounded-0 me-2"
+              (click)="exportToExcel()"
+              [disabled]="selectedChecklistIds.size === 0"
+            >
+              Export to Excel
+            </button>
+            <button
+              type="button"
+              class="btn btn-outline-dark rounded-0 me-2"
+              (click)="exportToPdf()"
+              [disabled]="selectedChecklistIds.size === 0"
+            >
+              Export to PDF
+            </button>
+            <button
+              type="button"
+              class="btn btn-outline-dark rounded-0 me-2"
+              (click)="fileInput.click()"
+            >
+              Import from Excel
+            </button>
+            <input
+              #fileInput
+              type="file"
+              accept=".xlsx,.xls"
+              style="display: none"
+              (change)="importFromExcel($event)"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow mb-4 mt-2">
+      <div class="card-header">
+        <b>Checklist Info</b>
+      </div>
+      <div class="table-responsive custom_table">
+        <table class="table table-hover main-table">
+          <thead>
+            <tr>
+              <th class="expand-col">
+                <div class="expand-col-inner">
+                  <input
+                    type="checkbox"
+                    class="checklist-checkbox"
+                    (change)="toggleSelectAll($event)"
+                    [checked]="isAllSelected()"
+                  />
+                  <span
+                    style="width: 18px; min-width: 18px; display: inline-block"
+                  ></span>
+                </div>
+              </th>
+              <th class="checklist-name-col" (click)="sort('checklistName')">
+                Checklist Name
+                <i
+                  class="bi-arrow-down-up"
+                  [ngClass]="{
+                    'bi-sort-up': sortKey === 'checklistName' && sortReverse,
+                    'bi-sort-down': sortKey === 'checklistName' && !sortReverse,
+                  }"
+                ></i>
+              </th>
+              <th (click)="sort('projectName')">
+                Project Name
+                <i
+                  class="bi-arrow-down-up"
+                  [ngClass]="{
+                    'bi-sort-up': sortKey === 'projectName' && sortReverse,
+                    'bi-sort-down': sortKey === 'projectName' && !sortReverse,
+                  }"
+                ></i>
+              </th>
+              <th (click)="sort('createdBy')">
+                Created By
+                <i
+                  class="bi-arrow-down-up"
+                  [ngClass]="{
+                    'bi-sort-up': sortKey === 'createdBy' && sortReverse,
+                    'bi-sort-down': sortKey === 'createdBy' && !sortReverse,
+                  }"
+                ></i>
+              </th>
+              <th (click)="sort('createdDate')">
+                Created Date
+                <i
+                  class="bi-arrow-down-up"
+                  [ngClass]="{
+                    'bi-sort-up': sortKey === 'createdDate' && sortReverse,
+                    'bi-sort-down': sortKey === 'createdDate' && !sortReverse,
+                  }"
+                ></i>
+              </th>
+              <th>Total Questions</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- <tr *ngIf="filteredChecklists.length === 0">
+              <td colspan="6" class="text-center mt-3">No checklists available...!</td>
+            </tr> -->
+            <tr *ngIf="filteredChecklists.length === 0">
+              <td colspan="7" class="text-center mt-3">
+                No checklists available...!
+              </td>
+            </tr>
+
+            <ng-container
+              *ngFor="
+                let checklist of filteredChecklists
+                  | paginate
+                    : {
+                        totalItems: totalRecords,
+                        itemsPerPage: itemsPerPage,
+                        currentPage: currentPage,
+                      }
+              "
+            >
+              <tr class="checklist-row">
+                <td class="expand-col">
+                  <div class="expand-col-inner">
+                    <input
+                      type="checkbox"
+                      class="checklist-checkbox"
+                      [checked]="
+                        selectedChecklistIds.has(checklist.checklistId)
+                      "
+                      (change)="
+                        toggleChecklistSelection(checklist.checklistId, $event)
+                      "
+                      (click)="$event.stopPropagation()"
+                    />
+                    <span class="expand-btn" (click)="toggleExpand(checklist)">
+                      {{
+                        expandedChecklists[checklist.checklistId] ? "−" : "+"
+                      }}
+                    </span>
+                  </div>
+                </td>
+                <td (click)="goToChecklistDetails(checklist)" class="tableData">
+                  <a class="checklist-link">{{ checklist.checklistName }}</a>
+                </td>
+                <td>{{ checklist.projectName || "-" }}</td>
+                <td>{{ checklist.createdBy }}</td>
+                <td>
+                  {{ checklist.createdDate | date: "dd-MM-yyyy hh:mm a" }}
+                </td>
+                <td class="text-center">{{ checklist.items?.length || 0 }}</td>
+                <td class="text-center">
+                  <button
+                    class="delete-btn"
+                    title="Delete Checklist"
+                    (click)="
+                      deleteChecklist(checklist); $event.stopPropagation()
+                    "
+                  >
+                    <i class="bi bi-trash3"></i>
+                  </button>
+                </td>
+              </tr>
+
+              <tr
+                *ngIf="expandedChecklists[checklist.checklistId]"
+                class="sub-table-row"
+              >
+                <td class="expand-col"></td>
+                <!-- <td colspan="5" class="sub-table-cell">
+                  <table class="table table-sm table-bordered sub-table mb-0">
+                    <thead>
+                      <tr>
+                        <th>Question Name</th>
+                        <th>Created By</th>
+                        <th>Created Date</th>
+                         <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngIf="!checklist.items || checklist.items.length === 0">
+                        <td colspan="3" class="text-center sub-empty">No questions found.</td>
+                      </tr>
+                      <tr *ngFor="let question of checklist.items" class="question-row"
+                        (click)="openEditQuestionDialog(question)">
+                        <td>
+                          <a class="checklist-link">{{ question.question }}</a>
+                        </td>
+                        
+                        <td>{{ question.createdBy || checklist.createdBy || '-' }}</td>
+                        <td>{{ (question.createdDate || checklist.createdDate) | date:'dd-MM-yyyy hh:mm a' }}</td>
+                         <td class="text-center">
+        <button class="delete-btn" title="Delete Question"
+          (click)="deleteQuestion(question, $event)">
+          <i class="bi bi-trash3"></i>
+        </button>
+      </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </td> -->
+
+                <td colspan="5" class="sub-table-cell">
+                  <div class="sub-table-wrapper">
+                    <table class="table table-sm table-bordered sub-table mb-0">
+                      <thead>
+                        <tr>
+                          <th>Question Name</th>
+                          <th>Category</th>
+                          <th>Created By</th>
+                          <th>Created Date</th>
+                          <th>Action</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr
+                          *ngIf="
+                            !checklist.items || checklist.items.length === 0
+                          "
+                        >
+                          <td colspan="4" class="text-center sub-empty">
+                            No questions found.
+                          </td>
+                        </tr>
+                        <tr
+                          *ngFor="let question of checklist.items"
+                          class="question-row"
+                          (click)="openEditQuestionDialog(question)"
+                        >
+                          <td>
+                            <a class="checklist-link">{{
+                              question.question
+                            }}</a>
+                          </td>
+                          <td>{{ question.categoryName }}</td>
+                          <td>
+                            {{
+                              question.createdBy || checklist.createdBy || "-"
+                            }}
+                          </td>
+                          <td>
+                            {{
+                              question.createdDate || checklist.createdDate
+                                | date: "dd-MM-yyyy hh:mm a"
+                            }}
+                          </td>
+                          <td class="text-center">
+                            <button
+                              class="delete-btn"
+                              title="Delete Question"
+                              (click)="deleteQuestion(question, $event)"
+                            >
+                              <i class="bi bi-trash3"></i>
+                            </button>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </td>
+              </tr>
+            </ng-container>
+          </tbody>
+        </table>
+        <div class="row mt-2">
+          <pagination-controls
+            (pageChange)="loadPaginationData($event)"
+          ></pagination-controls>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

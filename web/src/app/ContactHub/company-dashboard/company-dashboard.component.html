@@ -1,0 +1,196 @@
+<div class="main_container">
+    <app-loader></app-loader>
+    <div class="top_Action_container container-fluid">
+        <div class="col">
+            <button type="button" class="btn btn-outline-dark rounded-0 fs-2 me-2 bi-plus ms-3"
+                (click)="openNewCompanyDialog()">
+                Add New Company
+            </button>
+            <hr>
+            <div class="row">
+                <div class="col">
+                    <form [formGroup]="CompanyForm">
+                        <div class=" row form-group mb-2">
+                            <div class="col-4">
+                                <label for="companyName" class="form-label"><b>Company name</b></label>
+                                <input type="text" class="form-control" id="companyName"
+                                    formControlName="companyName" />
+                            </div>
+                            <div class="col-4">
+                                <label for="contactName" class="form-label"><b>Contact name</b></label>
+                                <input type="text" class="form-control" id="contactName"
+                                    formControlName="contactName" />
+                            </div>
+                            <div class="col-4">
+                                <label for="industryName" class="form-label"><b>Industry</b></label>
+                                <ng-select class="custom_select" [virtualScroll]="true" formControlName="industryName">
+                                    <!-- <ng-option *ngFor="let industry of IndustryOptions"
+                                        [value]="industry.industryName">{{industry.industryName}}</ng-option> -->
+                                        <ng-option *ngFor="let industry of IndustryOptions"
+                                        [value]="industry">{{industry}}</ng-option>
+                                </ng-select>
+                            </div>
+                        </div>
+                        <div class=" row form-group mb-2">
+                            <div class="col-4">
+                                <label for="projectName" class="form-label"><b>Project</b></label>
+                                <input type="text" class="form-control" id="projectName"
+                                    formControlName="projectName" />
+                            </div>
+                            <div class="col-4">
+                                <label for="countryName" class="form-label"><b>Country</b></label>
+                                <!-- <input type="text" class="form-control" id="countryName"
+                                    formControlName="countryName" /> -->
+                                <ng-select class="custom_select" [virtualScroll]="true" formControlName="countryName"
+                                    (change)="getCityList()">
+                                    <ng-option *ngFor="let country of countryList"
+                                        [value]="country.countryName">{{country.countryName}}</ng-option>
+                                </ng-select>
+                            </div>
+                            <div class="col-4">
+                                <label for="cityName" class="form-label"><b>City</b></label>
+                                <!-- <input type="text" class="form-control" id="cityName" formControlName="cityName" /> -->
+                                <ng-select class="custom_select" [virtualScroll]="true" formControlName="cityName">
+                                    <ng-option *ngFor="let city of cityList" [value]="city">{{city}}</ng-option>
+                                  </ng-select>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-outline-dark rounded-0 me-2" (click)="applyfilter(true)">
+                            Apply
+                        </button>
+                        <button type="button" class="btn btn-outline-dark rounded-0 me-2" (click)="resetdata()">
+                            Reset
+                        </button>
+                        <button type="button" class="btn btn-outline-dark rounded-0 me-2" (click)="ExportToPdf()">
+                            Export to PDF
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="company-container mb-3">
+        <mat-accordion class="m-3" *ngFor="let company of filteredCompanies">
+            <!-- Company Details Expansion Panel -->
+            <mat-expansion-panel (opened)="onPanelOpened(company.companyID)">
+                <mat-expansion-panel-header>
+                    <div class="row mb-2 mt-2" style="width: 100%;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <mat-panel-title> {{ company.companyName}} </mat-panel-title>
+                            <button class="btn btn-outline-dark rounded-0 me-2 " (click)="openNewContactDialog(company.companyID)">
+                                Add Contact
+                            </button>
+                        </div>
+                    </div>
+                </mat-expansion-panel-header>
+                <div class="container border p-2">
+                    <div class="row w-100">
+                        <div class="col-md-3 company-info" style="border-right: 1px solid #ccc;">
+                            <div class="edit-company-info">
+                                <i class="material-icons" style="cursor: pointer;"
+                                    (click)="openEditCompanyDialog(company.companyID)">
+                                    edit
+                                </i>
+                                <i class="material-icons" style="cursor: pointer;"
+                                    (click)="deleteCompany(company.companyID)">
+                                    delete
+                                </i>
+                            </div>
+
+                            <!-- Company Details Table -->
+                            <div class="container">
+                                <table class="table" style="border-collapse: collapse; border: none;">
+                                    <tbody>
+                                        <tr style="border: none;">
+                                            <td style="border: none; white-space: nowrap;"><strong>Company
+                                                    Name:</strong></td>
+                                            <td style="border: none;">{{ company.companyName}}</td>
+                                        </tr>
+                                        <tr style="border: none;">
+                                            <td style="border: none; white-space: nowrap;"><strong>Industry
+                                                    Name:</strong></td>
+                                            <td style="border: none;">{{ company.industryID}}</td>
+                                        </tr>
+                                        <tr style="border: none;">
+                                            <td style="border: none; white-space: nowrap;"><strong>Address:</strong></td>
+                                            <td style="border: none;">{{ company.address }}</td>
+                                        </tr>
+                                        <tr style="border: none;">
+                                            <td style="border: none; white-space: nowrap;"><strong>Country:</strong>
+                                            </td>
+                                            <td style="border: none;">{{ company.countryID }}</td>
+                                        </tr>
+                                        <tr style="border: none;">
+                                            <td style="border: none; white-space: nowrap;"><strong>City:</strong></td>
+                                            <td style="border: none;">{{ company.cityID }}</td>
+                                        </tr>
+                                        <tr style="border: none;">
+                                            <td style="border: none; white-space: nowrap;"><strong>Landline
+                                                    No.1:</strong></td>
+                                            <td style="border: none;"> {{ company.ccLandlineNo1}} {{ company.landlineNo1
+                                                }}</td>
+                                        </tr>
+                                        <tr style="border: none;">
+                                            <td style="border: none; white-space: nowrap;"><strong>Mobile No.1:</strong>
+                                            </td>
+                                            <td style="border: none;"> {{company.ccMobileNo1}} {{ company.mobileNo1 }}
+                                            </td>
+                                        </tr>
+                                        <tr style="border: none;">
+                                            <td style="border: none; white-space: nowrap;"><strong>Owner Name:</strong>
+                                            </td>
+                                            <td style="border: none;">{{ company.owner }}</td>
+                                        </tr>
+                                        <tr style="border: none;">
+                                            <td style="border: none; white-space: nowrap;"><strong>Website URL:</strong>
+                                            </td>
+                                            <td style="border: none;"><a [href]="company.url" target="_blank">{{
+                                                    company.url
+                                                    }}</a></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="col-md-9">
+                            <div class="row">
+                                <div class="col-md d-flex justify-content-start align-items-center ms-3">
+                                    <mat-tab-group class="custom-tab-group">
+                                        <mat-tab label="Company Contacts">
+                                            <div #ContactListTable class="table-responsive mt-2 product-table">
+                                                <ag-grid-angular [rowData]="companyContacts[company.companyID]"
+                                                    [columnDefs]="columnDefsCont" [defaultColDef]="defaultColDef"
+                                                    class="ag-theme-quartz" [rowHeight]="rowHeight" [headerHeight]="50"
+                                                    [style.height]="getContactTableHeight()"
+                                                    style="min-width: 10vh; overflow: auto;" domLayout='autoHeight'>
+                                                </ag-grid-angular>
+                                            </div>
+                                        </mat-tab>
+
+                                        <mat-tab label="Company Projects">
+                                            <div #ProductListTable class="table-responsive mt-2 product-table">
+                                                <ag-grid-angular [rowData]="companyProjects[company.companyID]"
+                                                    [columnDefs]="columnDefs" [defaultColDef]="defaultColDef"
+                                                    class="ag-theme-quartz" [rowHeight]="rowHeight" [headerHeight]="50"
+                                                    [style.height]="getProjectTableHeight()"
+                                                    style="width: 100%;overflow: auto;" domLayout='autoHeight'>
+                                                </ag-grid-angular>
+                                            </div>
+                                        </mat-tab>
+                                    </mat-tab-group>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </mat-expansion-panel>
+        </mat-accordion>
+        <mat-paginator
+  [length]="totalCompanies"
+  [pageSize]="pageSize"
+  [pageIndex]="pageIndex"
+  [pageSizeOptions]="[20]"
+  (page)="onPageChanged($event)">
+</mat-paginator>
+</div>

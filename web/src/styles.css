@@ -1,0 +1,664 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300&family=Tinos&display=swap');
+
+@import "~@ng-select/ng-select/themes/default.theme.css";
+
+@import 'ag-grid-community/styles/ag-grid.css';
+
+@import 'ag-grid-community/styles/ag-theme-quartz.css';
+
+.ag-theme-quartz .border-right {
+  border-right: 1px solid #f2f2f2 !important;
+  box-shadow: 2px 0px 4px rgba(238, 238, 238, 0.5);
+
+}
+.ag-theme-quartz .border-left {
+  border-left: 1px solid #f2f2f2 !important;
+  box-shadow: -2px 0px 4px rgba(238, 238, 238, 0.5);
+
+}
+
+.ag-theme-quartz .ag-header-cell {
+  border-bottom: 1px solid rgb(238, 238, 238); /* Border below header */
+}
+
+.ag-theme-quartz .ag-row {
+  border-bottom: 1px solid rgb(238, 238, 238); /* Optional: border between rows */
+}
+
+.ag-theme-quartz .ag-filter-toolpanel-header, .ag-theme-quartz .ag-filter-toolpanel-search, .ag-theme-quartz .ag-status-bar, .ag-theme-quartz .ag-header-row, .ag-theme-quartz .ag-panel-title-bar-title, .ag-theme-quartz .ag-multi-filter-group-title-bar, .ag-theme-quartz-dark .ag-filter-toolpanel-header, .ag-theme-quartz-dark .ag-filter-toolpanel-search, .ag-theme-quartz-dark .ag-status-bar, .ag-theme-quartz-dark .ag-header-row, .ag-theme-quartz-dark .ag-panel-title-bar-title, .ag-theme-quartz-dark .ag-multi-filter-group-title-bar, .ag-theme-quartz-auto-dark .ag-filter-toolpanel-header, .ag-theme-quartz-auto-dark .ag-filter-toolpanel-search, .ag-theme-quartz-auto-dark .ag-status-bar, .ag-theme-quartz-auto-dark .ag-header-row, .ag-theme-quartz-auto-dark .ag-panel-title-bar-title, .ag-theme-quartz-auto-dark .ag-multi-filter-group-title-bar {
+  font-weight: 700 !important;
+  color: #000000 !important;
+  font: 16px "Artifakt Element", sans-serif !important;
+}
+.ag-theme-quartz {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow: auto;
+}
+
+.ag-ltr .ag-header-cell-resize:hover {
+    border-left: 3px solid #f0f0f0 !important;
+}
+
+.ag-theme-quartz .ag-cell {
+  font-weight: bold !important;
+  font: 14px "Artifakt Element", sans-serif !important;
+
+  overflow: hidden;
+}
+/* .ag-theme-quartz .ag-row:last-child .ag-cell {
+  border-bottom: 0px solid rgb(0, 0, 0);
+} */
+
+.ag-theme-quartz .ag-cell-resize {
+  cursor: col-resize  !important;
+}
+
+
+.ag-theme-quartz .ag-header {
+  background-color: rgb(255, 255, 255);
+  color: rgb(0, 0, 0);
+}
+/* .ag-theme-quartz .ag-row .ag-cell:first-child {
+  border-left: 1px solid rgb(0, 0, 0);
+}
+  */
+.ag-theme-quartz .ag-header-cell-resize::after {
+  background-color: white !important;
+  border-color: white !important;
+}
+.ag-body{
+  min-height: 63vh !important;
+}
+
+.mat-badge-warn .mat-badge-content {
+  color: #fff;
+  background: #f44336;
+  position: static;
+}
+/* mat-icon  */
+mat-icon img {
+  font-size: 16px !important;
+  background-color: #198754;
+  object-fit: fill;
+}
+
+html,
+body {
+  height: 100%;
+  /* font-family: "Artifakt Element", sans-serif  !important; */
+  font-family: "Artifakt Element", sans-serif !important;
+  color: black;
+
+}
+
+label {
+  font-family: "Artifakt Element", sans-serif  !important;
+  color: black!important;
+  font-weight: normal!important;
+}
+
+body {
+  margin: 0;
+  /* font-family: Roboto, "Helvetica Neue", sans-serif; */
+  /* overflow: hidden; */
+}
+
+.table thead tr th {
+  background-color: white !important;
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  cursor: pointer;
+  margin: 0% !important;
+  font-weight: 700 !important;
+  font: 16px "Artifakt Element", sans-serif !important;
+}
+.table td{
+  font: 14px "Artifakt Element", sans-serif !important;
+}
+.table {
+padding: 0% !important;
+margin: 0% !important;
+}
+
+/* bootstrapm Select  */
+.form-select {
+  height: 40px;
+  width: 100%;
+  padding: 0.375rem 0.75rem;
+  font-size: 25px;
+  border-radius: 0% !important;
+  font-family: "Artifakt Element", sans-serif !important;
+}
+
+
+/* Modal pop up  */
+/* .modal-backdrop.show {
+  opacity: 0 !important;
+  z-index: -1;
+
+} */
+.modal-backdrop.show {
+  opacity: 0;
+  z-index: 0;
+  display: none;
+}
+
+.modal-content {
+  -webkit-border-radius: 0px !important;
+  -moz-border-radius: 0px !important;
+  border-radius: 0px !important;
+}
+
+/* Mat dialog  */
+.mat-mdc-dialog-container .mdc-dialog__surface {
+  border-radius: 0px !important;
+}
+
+.full-screen-modal .mat-dialog-container {
+  padding: 1em;
+  width: 100%;
+  height: 100%;
+}
+
+/* //////////////////  */
+
+/* ng select  custom*/
+.ng-select .ng-select-container {
+  border: none;
+  height: 40px;
+  /* font-size: 25px; */
+
+}
+
+.ng-select .ng-select-container:after {
+  border: none;
+  height: 40px;
+  /* font-size: 25px; */
+
+}
+
+.ng-select.ng-select-single .ng-select-container {
+  height: 36px;
+  border-radius: 0;
+
+}
+
+
+.ng-select {
+  border: 1px solid rgba(192, 192, 192, 0.4);
+  border-radius: 0%;
+  font-weight: 400;
+  /* height: 40px; */
+  /* font-size: 25px; */
+
+}
+
+.ng-select.ng-select-single .ng-select-container .ng-clear-wrapper {
+  align-self: flex-end;
+  bottom: 7px;
+  display: none;
+
+}
+.ng-select.ng-select-single .ng-select-container .ng-value-container, .ng-select.ng-select-single .ng-select-container .ng-value-container .ng-value {
+
+  padding: 5px;
+}
+
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option {
+  box-sizing: border-box;
+  cursor: pointer;
+  display: block;
+  white-space: nowrap;
+  overflow: auto;
+  text-overflow: ellipsis;
+  /* font-size: 25px; */
+
+}
+
+/*Custom Form Fields  */
+input {
+  border: 1px solid white;
+  font-size: 25px;
+  font-family: "Artifakt Element", sans-serif !important;
+}
+
+input[readonly] {
+  background-color: #f6f6f6;
+  font-family: "Artifakt Element", sans-serif !important;
+}
+
+textarea[readonly] {
+  background-color: #f6f6f6;
+  font-family: "Artifakt Element", sans-serif !important;
+}
+
+.custom_form_control {
+  width: 100%;
+  padding: 0.375rem 0.75rem;
+  font-weight: 400;
+  line-height: 1.5;
+  border-color: rgb(192, 192, 192);
+  border-radius: 0% !important;
+  height: 60px;
+  font-size: 25px;
+  font-family: "Artifakt Element", sans-serif !important;
+}
+
+.form-control {
+  /* height: 40px; */
+  width: 100%;
+  padding: 0.375rem 0.75rem;
+  /* font-size: 25px; */
+  font-weight: 400;
+  line-height: 1.5;
+  border-color: rgb(192, 192, 192);
+  border-radius: 0% !important;
+  font-family: "Artifakt Element", sans-serif !important;
+}
+
+/* .custom_selected_option {
+  color: gray !important;
+} */
+
+
+/* Custom Buttons  */
+.custom_btn_success {
+  background-color: #198754;
+  color: white;
+  border: 1px solid #198754 !important;
+  border-radius: 0% !important;
+  padding: 0.5rem 2rem 0.5rem 2rem;
+  font-family: "Artifakt Element", sans-serif  !important;
+}
+
+.custom_btn_success:hover {
+  background-color: white;
+  color: #198754;
+  border: 1px solid #198754 !important;
+  border-radius: 0% !important;
+  padding: 0.5rem 2rem 0.5rem 2rem;
+  font-family: "Artifakt Element", sans-serif  !important;
+}
+
+.custom_btn_danger {
+  background-color: #ec3030;
+  color: white;
+  border-radius: 0% !important;
+  border: 1px solid #ec3030 !important;
+  padding: 0.5rem 2rem 0.5rem 2rem;
+  font-family:"Artifakt Element", sans-serif !important;
+}
+
+.custom_btn_danger:hover {
+  background-color: white;
+  color: #ec3030;
+  border-radius: 0% !important;
+  border: 1px solid #ec3030 !important;
+  padding: 0.5rem 2rem 0.5rem 2rem;
+  font-family: "Artifakt Element", sans-serif  !important;
+}
+
+.custom_btn_dark {
+  background-color: black;
+  color: white;
+  border-radius: 0% !important;
+  border: 1px solid black !important;
+  padding: 0.5rem 2rem 0.5rem 2rem;
+  font-family: "Artifakt Element", sans-serif  !important;
+}
+
+.custom_btn_dark:hover {
+  background-color: white;
+  color: black;
+  border-radius: 0% !important;
+  border: 1px solid black !important;
+  padding: 0.5rem 2rem 0.5rem 2rem;
+  font-family: "Artifakt Element", sans-serif  !important;
+}
+
+.custom_btn_password {
+  background-color: #ffffff;
+  color: rgb(0, 0, 0);
+  border-radius: 0% !important;
+  border: none;
+  padding: 0.5rem 2rem 0.5rem 2rem;
+  font-family: "Artifakt Element", sans-serif  !important;
+}
+
+.custom_btn_password_dark {
+  background-color: #212529;
+  color: rgb(255, 255, 255);
+  border-radius: 0% !important;
+  border: 1px solid white;
+  padding: 0.5rem 2rem 0.5rem 2rem;
+  font-family: "Artifakt Element", sans-serif  !important;
+}
+
+
+/* Outline btns  */
+.custom_btn_outline_dark[disabled]{
+  border: 1px solid rgb(255, 255, 255);
+  color: rgb(255, 255, 255);
+  background-color: rgb(0, 0, 0);
+  padding: 0.5rem 2rem 0.5rem 2rem;
+  border-radius: 0% !important;
+  font-family: "Artifakt Element", sans-serif  !important;
+
+
+}
+
+.custom_btn_outline_dark {
+  border: 1px solid black !important;
+  color: black;
+  background-color: white;
+  padding: 0.5rem 2rem 0.5rem 2rem;
+  border-radius: 0% !important;
+  font-family: "Artifakt Element", sans-serif  !important;
+
+
+}
+
+.custom_btn_outline_dark:hover {
+  border: 1px solid rgb(255, 255, 255);
+  color: rgb(255, 255, 255);
+  background-color: rgb(0, 0, 0);
+  padding: 0.5rem 2rem 0.5rem 2rem;
+  border-radius: 0% !important;
+  font-family: "Artifakt Element", sans-serif  !important;
+}
+
+.custom_btn_outline_info {
+  border: 1px solid rgb(255, 255, 255);
+  color: rgb(255, 255, 255);
+  background-color: #0dcaf0;
+  padding: 0.5rem 2rem 0.5rem 2rem;
+  font-family: "Artifakt Element", sans-serif  !important;
+}
+
+.custom_btn_outline_info:hover {
+  border: 1px solid #0dcaf0 !important;
+  color: black;
+  background-color: white;
+  padding: 0.5rem 2rem 0.5rem 2rem;
+  font-family: "Artifakt Element", sans-serif  !important;
+}
+
+
+.custom_btn_outline_success[disabled] {
+  background-color: #198754;
+  color: white;
+  border: 1px solid #198754 !important;
+  border-radius: 0% !important;
+  padding: 0.5rem 2rem 0.5rem 2rem;
+  font-family: "Artifakt Element", sans-serif  !important;
+}
+.custom_btn_outline_success {
+  background-color: white;
+  color: #198754;
+  border: 1px solid #198754 !important;
+  border-radius: 0% !important;
+  padding: 0.5rem 2rem 0.5rem 2rem;
+  font-family: "Artifakt Element", sans-serif  !important;
+}
+
+.custom_btn_outline_success:hover {
+  background-color: #198754;
+  color: white;
+  border: 1px solid #198754 !important;
+  border-radius: 0% !important;
+  padding: 0.5rem 2rem 0.5rem 2rem;
+  font-family: "Artifakt Element", sans-serif  !important;
+}
+
+.custom_btn_outline_danger {
+  background-color: white;
+  color: #ec3030;
+  border: 1px solid #ec3030 !important;
+  border-radius: 0% !important;
+  padding: 0.5rem 2rem 0.5rem 2rem;
+  font-family: "Artifakt Element", sans-serif  !important;
+}
+
+.custom_btn_outline_danger:hover {
+  background-color: #ec3030;
+  color: white;
+  border: 1px solid #ec3030 !important;
+  border-radius: 0% !important;
+  padding: 0.5rem 2rem 0.5rem 2rem;
+  font-family: "Artifakt Element", sans-serif  !important;
+}
+
+
+
+/* card  */
+.card {
+  border-radius: 0% !important;
+  font-family: "Artifakt Element", sans-serif  !important;
+}
+
+
+
+
+
+/* Alerts Customization  */
+
+body.swal2-no-backdrop .swal2-container .swal2-modal {
+  border-radius: 0 !important;
+}
+
+
+
+.custom-swal-theme .swal2-styled.swal2-confirm
+{
+  background-color: #198754;
+  color: white;
+  border: 1px solid #198754 !important;
+  border-radius: 0% !important;
+  padding: 0.5rem 2rem 0.5rem 2rem;
+  font-family: "Artifakt Element", sans-serif  !important;
+}
+.custom-swal-theme .swal2-confirm {
+  background-color: #198754;
+  color: white;
+  border: 1px solid #198754 !important;
+  border-radius: 0% !important;
+  padding: 0.5rem 2rem 0.5rem 2rem;
+  font-family: "Artifakt Element", sans-serif  !important;
+}
+
+.custom-swal-theme .swal2-confirm:hover {
+  background-color: white;
+  color: #198754;
+  border: 1px solid #198754 !important;
+  border-radius: 0% !important;
+  padding: 0.5rem 2rem 0.5rem 2rem;
+  font-family: "Artifakt Element", sans-serif  !important;
+}
+
+
+
+.custom-swal-theme .swal2-styled.swal2-cancel
+{
+
+  border: 1px solid rgb(255, 255, 255);
+  color: rgb(255, 255, 255);
+  background-color: rgb(0, 0, 0);
+  padding: 0.5rem 2rem 0.5rem 2rem;
+  border-radius: 0% !important;
+  font-family: "Artifakt Element", sans-serif  !important;
+}
+.custom-swal-theme .swal2-cancel {
+
+
+  border: 1px solid rgb(255, 255, 255);
+  color: rgb(255, 255, 255);
+  background-color: rgb(0, 0, 0);
+  padding: 0.5rem 2rem 0.5rem 2rem;
+  border-radius: 0% !important;
+  font-family: "Artifakt Element", sans-serif  !important;
+}
+
+.custom-swal-theme .swal2-cancel:hover {
+  border: 1px solid black !important;
+  color: black;
+  background-color: white;
+  padding: 0.5rem 2rem 0.5rem 2rem;
+  border-radius: 0% !important;
+  font-family: "Artifakt Element", sans-serif  !important;
+}
+
+
+
+/* @font-face {
+  font-family: "Artifakt Element", sans-serif ;
+  src: url(../src/assets/alliance_regular.otf);
+  font-weight: unset;
+} */
+
+
+
+/* mat Tab  */
+.mat-mdc-tab.mdc-tab--active .mdc-tab__text-label {
+  color: white !important;
+  font-family: "Artifakt Element", sans-serif  !important;
+}
+
+.mat-mdc-tab.mdc-tab--active {
+  background-color: black !important;
+
+}
+
+.mat-mdc-tab-group.mat-mdc-tab-group-stretch-tabs>.mat-mdc-tab-header {
+  background-color: rgba(173, 173, 173, 0.2) !important;
+  color: black !important;
+
+}
+
+.mat-mdc-tab .mdc-tab-indicator__content--underline {
+  border-color: white !important;
+  display: none;
+}
+
+.mat-mdc-tab-group.mat-mdc-tab-group-stretch-tabs>.mat-mdc-tab-header .mat-mdc-tab {
+  border-left: 1px solid rgba(173, 173, 173, 0.5) !important;
+  font-family: "Artifakt Element", sans-serif  !important;
+}
+
+/* Change the color of the sort icons in the ag-Grid header */
+.ag-theme-balham .ag-header-cell-label .ag-header-icon {
+  color: #333; /* Set this to a color that contrasts with your background */
+}
+
+.ag-theme-balham .ag-header-cell-label .ag-header-icon.ag-sort-asc-icon,
+.ag-theme-balham .ag-header-cell-label .ag-header-icon.ag-sort-desc-icon {
+  font-size: 1rem; /* Adjust size if needed */
+  color: #007bff; /* Example color */
+}
+.grid-container{
+  max-height: calc(100vh - 100px); /* Adjust as needed */
+  overflow: auto;
+  padding: 10px;
+}
+@media screen and (max-width: 768px) {
+  .ag-header-cell-label {
+    font-size: 0.9rem;
+  }
+
+  .grid-container {
+    padding: 5px;
+  }
+}
+
+
+.highlight-green
+{
+  /* background-color: rgba(255, 0, 0, 0.473); */
+  background-color: rgba(67, 221, 67, 0.61);
+}
+.highlight-red
+{
+  background-color: rgba(255, 0, 0, 0.473);
+  /* background-color: rgba(67, 221, 67, 0.61); */
+}
+
+.highlight-different
+{
+  background-color: rgba(255, 255, 0, 0.603);
+
+}
+.highlight-differentprice
+{
+  background-color: rgba(255, 166, 0, 0.877);
+
+}
+
+.ag-cell .selected-img:hover {
+  transform: scale(2.5) !important;
+  z-index: 100 !important;
+  height: auto !important;
+  width: auto !important;
+  max-height: 50vh !important;
+  margin-left: 10rem !important;
+  border: 2px solid rgba(195, 195, 195, 0.2) !important;
+  overflow: visible !important;
+}
+
+.image-wrapper {
+  overflow: visible; /* Prevents the grid from cutting off the scaled image */
+}
+.selected-img-data:hover {
+  transform: scale(2.5);
+  z-index: 100;
+  height: auto;
+  width: auto;
+  max-height: 50vh;
+   margin-left:100px
+
+}
+.mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-floating-label, .mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-floating-label--float-above {
+  color: var(--mdc-outlined-text-field-label-text-color);
+  margin-top: -15px;
+  font-weight: normal !important;
+}
+input[type="password"]::-ms-reveal {
+  display: none;
+}
+/* .mat-mdc-raised-button.mat-primary {
+  --mdc-protected-button-container-color: #0696d7;
+  --mdc-protected-button-label-text-color: #fff;
+}
+.mat-mdc-button.mat-primary {
+  --mdc-text-button-label-text-color: #0696d7;
+} */
+
+/* .mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-text-field__input {
+  caret-color: #ff4081 !important;
+}
+
+.mat-mdc-dialog-container .mdc-dialog__content {
+    color: #0d6efd !important;
+} */
+
+/* .mdc-text-field--outlined:not(.mdc-text-field--disabled).mdc-text-field--focused
+.mdc-floating-label, .mdc-text-field--outlined:not(.mdc-text-field--disabled).mdc-text-
+field--focused .mdc-floating-label--float-above {
+color: #0696d7 !important;
+} */
+/* .mat-mdc-form-field-flex {
+  display: inline-flex;
+  align-items: baseline;
+  box-sizing: border-box;
+  width: 100%;
+  height: 42px;
+} */
+
+.my-swal-popup {
+  width: 80%;
+  max-width: 1000px;
+}

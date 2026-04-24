@@ -1,0 +1,73 @@
+<div class="login_container">
+  <app-loader></app-loader>
+
+  <nav class="navbar navbar-expand-lg p-xxl-5 p-xl-5 p-lg-5 p-md-0 p-sm-0">
+    <div class="container-fluid">
+      <a class="navbar-brand" [routerLink]="['/landing']" routerLinkActive="router-link-active">
+        <img src="../../assets/img/landingpage/old/neilsoft.png" alt="neilsoft Logo" />
+      </a>
+      <button class="navbar-toggler" (click)="toggleMenu()">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div [class.show]="isMenuOpen" class="navbar-collapse justify-content-end" id="navbarSupportedContent">
+        <ul class="navbar-nav " role="button">
+          <li class="nav-item ms-4">
+            <a class="nav-link active fs-5" [routerLink]="['/about']">About <span class="trademark">Neilsoft</span></a>
+          </li>
+          <li class="nav-item Contact_text_field ms-4" (click)="openWhatsApp()">
+            <img src="../../../../assets/img/landingpage/whasapp.svg" height="20" width="20" />
+            <a class="nav-link fs-5 ms-1">{{ contactDetails.phoneNumber }}</a>
+          </li>
+          <li class="nav-item Contact_text_field ms-4" (click)="openMail()">
+            <img src="../../../../assets/img/landingpage/email.svg" height="30" width="20" />
+            <a class="nav-link fs-5 ms-1 mb-1">{{ contactDetails.email }}</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-5 ">
+    <h1 class="fw-bold fs-1">Terms and Conditions</h1>
+    <p><span class='fw-bold'>1. Introduction</span><br>Welcome to neilsoft.ae, Neilsoft’s website. By accessing or
+      using our website, you agree to be bound by these Terms and Conditions and our Privacy Policy. If you do not agree
+      to these terms, please do not use the website.</p>
+    <p><span class='fw-bold'>2. Use of the Website</span><br>You agree to use this website for lawful purposes only. You
+      must not use this website in any way that violates applicable laws or regulations.</p>
+    <p><span class='fw-bold'>3. Intellectual Property</span><br>All content, trademarks, logos, and intellectual
+      property on this website are owned by Neilsoft or its partners. You may not reproduce, distribute, or display
+      any of this content without our prior written consent.</p>
+    <p><span class='fw-bold'>4. Product Availability</span><br>We make every effort to ensure that products and services
+      listed on this website are available. However, availability may change, and we reserve the right to modify or
+      discontinue any product or service at our discretion.</p>
+    <p><span class='fw-bold'>5. User Accounts</span><br>To access certain features of our website, you may need to
+      create an account. You agree to provide accurate and complete information when registering and to keep your
+      account information up to date.</p>
+    <p><span class='fw-bold'>6. Privacy Policy</span><br>Your use of this website is also governed by our Privacy
+      Policy. Please review the policy to understand how we collect, use, and protect your personal data.</p>
+    <p><span class='fw-bold'>7. Liability</span><br>Neilsoft makes no warranties or representations about the
+      accuracy or completeness of the content on this website. We are not liable for any damages or losses arising from
+      the use or inability to use the website.</p>
+    <p><span class='fw-bold'>8. Links to Third-Party Websites</span><br>Our website may contain links to third-party
+      websites. We are not responsible for the content or practices of these sites and do not endorse them.</p>
+    <p><span class='fw-bold'>9. Modifications</span><br>Neilsoft reserves the right to change these Terms and
+      Conditions at any time. Any changes will be posted on this page, and your continued use of the website after such
+      changes will constitute your acceptance of the updated terms.</p>
+    <p><span class='fw-bold'>10. Governing Law</span><br>These Terms and Conditions are governed by the laws of the UAE.
+      Any disputes will be resolved in the appropriate courts of the UAE.</p>
+  </div>
+
+  <footer>
+    <nav class="navbar container mt-4">
+      <span>{{contactDetails.rightsReservedLine}}</span>
+      <ul class="nav justify-content-end " role="button">
+        <li class="nav-item">
+          <a class="nav-link text-dark">{{contactDetails.termsConditionsBtnLabel}}</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-dark" [routerLink]="['/privacypolicy']">{{contactDetails.privacyPolicyBtnLabel}}</a>
+        </li>
+      </ul>
+    </nav>
+  </footer>
+</div>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="1080" height="1080" viewBox="0 0 1080 1080" xml:space="preserve">
+<desc>Created with Fabric.js 5.2.4</desc>
+<defs>
+</defs>
+<rect x="0" y="0" width="100%" height="100%" fill="transparent"></rect>
+<g transform="matrix(1 0 0 1 540 540)" id="c0b7ca24-b1cd-4a0d-b1f6-7c13ddd3d5e6"  >
+<rect style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(255,255,255); fill-rule: nonzero; opacity: 1; visibility: hidden;" vector-effect="non-scaling-stroke"  x="-540" y="-540" rx="0" ry="0" width="1080" height="1080" />
+</g>
+<g transform="matrix(1 0 0 1 540 540)" id="9a587067-9ed8-456c-b355-4915dacab16b"  >
+</g>
+<g transform="matrix(1 0 0 1 540 540)"  >
+<g style="" vector-effect="non-scaling-stroke"   >
+		<g transform="matrix(1 0.09 -0.09 1 0.88 1.87)" id="Path_9129"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 2; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: none; fill-rule: nonzero; opacity: 1;" vector-effect="non-scaling-stroke"  transform=" translate(-5.6, -4.04)" d="M 0 4.952 L 3.127 8.08 L 11.207 0" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 0 0)" id="Path_9130"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 0.6; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;" vector-effect="non-scaling-stroke"  transform=" translate(-20.29, -17.24)" d="M 30.063 3.1 L 15.774 3.1 C 15.729015914685883 3.1044625417319165 15.684712089037149 3.1141959579729264 15.642 3.129 L 15.593 3.129 C 15.538301131113101 3.1530708208680838 15.488477816521549 3.1869642321548546 15.446 3.2290000000000005 L 9.153 9.9 C 9.117404861725486 9.94315375819126 9.087803751875681 9.9909191854489 9.065000000000001 10.042 L 9.065000000000001 10.091 C 9.052249368508734 10.128872840846961 9.044189263473648 10.168165852893013 9.041000000000002 10.208 C 9.041000000000002 10.208 9.041000000000002 10.208 9.041000000000002 10.237 L 9.041000000000002 29.917 C 9.041000000000002 30.727754012751607 9.698245987248397 31.385 10.509000000000002 31.385 L 30.063 31.385 C 30.873754012751604 31.385 31.531 30.727754012751607 31.531 29.917 L 31.531 4.568 C 31.531 3.7572459872483948 30.873754012751604 3.0999999999999996 30.063 3.0999999999999996 Z M 15.314 4.818 L 15.314 9.256 C 15.314 9.385690863531538 15.26248050506131 9.510069926939133 15.170775216000221 9.601775216000222 C 15.079069926939132 9.693480505061311 14.954690863531537 9.745000000000001 14.825 9.745000000000001 L 10.645 9.745000000000001 Z M 30.553 29.918 C 30.553 30.047690863531535 30.501480505061313 30.172069926939134 30.409775216000224 30.263775216000223 C 30.318069926939135 30.355480505061312 30.193690863531536 30.407 30.064 30.407 L 10.488 30.407 C 10.358309052779521 30.40673505452283 10.234035188471713 30.35496129243338 10.142517377124205 30.263068408088547 C 10.0509995657767 30.171175523743713 9.999734512157474 30.046690946111347 10 29.917 L 10 10.724 L 14.825 10.724 C 15.635754012751605 10.724 16.293 10.066754012751606 16.293 9.256 L 16.293 4.079 L 30.063 4.079 C 30.192690863531535 4.079 30.317069926939133 4.130519494938689 30.408775216000222 4.222224783999778 C 30.50048050506131 4.313930073060867 30.552 4.438309136468463 30.552 4.568 Z" stroke-linecap="round" />
+</g>
+</g>
+</g>
+<g transform="matrix(-0.12 0 0 -0.13 524.96 524.27)" id="67540910-ad3c-48f9-b902-0ca4a4896062"  >
+<circle style="stroke: rgb(0,0,0); stroke-width: 0; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(29,255,0); fill-rule: nonzero; opacity: 1;" vector-effect="non-scaling-stroke"  cx="0" cy="0" r="35" />
+</g>
+<g transform="matrix(NaN NaN NaN NaN 0 0)"  >
+<g style=""   >
+</g>
+</g>
+<g transform="matrix(NaN NaN NaN NaN 0 0)"  >
+<g style=""   >
+</g>
+</g>
+</svg>

@@ -1,0 +1,294 @@
+.Assistance_text_field,
+.Contact_text_field {
+  display: flex;
+  align-items: center;
+}
+.logo_name {
+    width: 100px;
+    height: 100px;
+}
+.login_container {
+  overflow: auto;
+  height: 100%;
+}
+
+.main_container {
+  margin: 2rem;
+}
+
+.img-fluid {
+  height: 65vh !important;
+  width: 100% !important;
+}
+
+.img_text {
+  display: flex;
+  flex-direction: column;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.form_container {
+  padding-left: 6%;
+  padding-right: 4%;
+  padding-top: 2%;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100% !important;
+}
+
+.signIn_text_container {
+  display: flex;
+  justify-content: space-between;
+}
+.g-recaptcha {
+  filter: invert(100%);
+}
+
+.Action_container {
+  display: flex;
+  align-items: flex-end;
+  cursor: pointer !important;
+}
+
+.SignUp_btn {
+  font-size: 1.2rem!important;             
+  padding: 0.4rem 1.8rem;        
+  cursor: pointer !important;
+  background-color: #0696d7;
+  display: flex;               
+  justify-content: center;    
+  align-items: center;         
+  text-align: center;
+}
+.rememberme_text {
+  display: flex;
+}
+
+.ng-select.custom_select {
+  border-radius: 0;
+  height: 44px;
+  font-size: 1rem;
+}
+.ng-select.custom_select ::ng-deep .ng-select-container {
+  cursor: default;
+  display: flex;
+  outline: none;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  border-radius: 0% !important;
+  height: 44px;
+  font-size: 1rem;
+}
+.ng-select.custom_select
+  ::ng-deep.ng-select-container
+  .ng-value-container
+  .ng-input
+  > input {
+  font-size: 1rem;
+}
+::ng-deep.ng-dropdown-panel .ng-dropdown-panel-items .ng-option {
+  box-sizing: border-box;
+  cursor: pointer;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+footer {
+  font-size: 12px;
+}
+
+.navbar-brand {
+  position: relative;
+}
+.trademark-img {
+  position: absolute;
+  top: -8px;
+  right: -12px;
+  font-size: 0.9em;
+}
+.trademark {
+  position: relative;
+}
+
+.trademark::after {
+  content: "®";
+  font-size: 0.7em;
+  position: absolute;
+  top: -0.4em;
+  right: -0.6em;
+}
+@media only screen and (max-width: 600px) {
+  .container-fluid {
+    padding: 10px !important;
+  }
+  .container {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+
+  .image_container {
+    display: none;
+  }
+
+  .form_data {
+    margin-top: 10px;
+    width: 100%;
+  }
+  footer {
+    margin-top: 10px;
+  }
+  .row {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .col-6 {
+    width: 100%;
+  }
+  .fs-6 {
+    font-size: 12px !important;
+  }
+  ul {
+    margin-top: 2vh;
+  }
+}
+.register_form_control {
+  width: 100%;
+  padding: 0.3rem 0.65rem;
+  font-weight: 400;
+  line-height: 1.5;
+  border-color: rgb(192, 192, 192);
+  border-radius: 0% !important;
+  height: 44px;
+  font-size: 1rem;
+  font-family: "Artifakt Element", sans-serif !important;
+}
+.register_form_control_password {
+  width: 100%;
+  padding: 0.3rem 0.65rem;
+  font-weight: 400;
+  line-height: 1.5;
+  border-color: rgb(192, 192, 192);
+  border-radius: 0% !important;
+  border-right: 1px solid rgb(192, 192, 192) !important;
+  height: 44px;
+  font-size: 1rem;
+  font-family: "Artifakt Element", sans-serif !important;
+}
+@media (max-width: 992px) {
+  .navbar-collapse {
+    position: relative;
+    left: 0;
+    width: 100%;
+    display: none;
+  }
+
+  .navbar-collapse.show {
+    display: block;
+  }
+}
+.main-container {
+  padding-left: 4rem;
+}
+.password-toggle {
+  position: absolute;
+  right: 50px;
+  top: 37%;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+.input-group {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.input-group .register_form_control_password {
+  flex: 1;
+  border-right: 0;
+}
+
+.input-group .input-group-text.custom {
+  background: transparent;
+  border: 1px solid rgb(192, 192, 192) !important;
+  border-radius: 0% !important;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+}
+
+.input-group .custom i {
+  font-size: 1.2rem;
+  color: rgb(192, 192, 192);
+}
+
+.input-group .custom i:hover {
+  color: #6c757d;
+}
+
+.btn {
+  height: 44px;
+  font-size: 1rem;
+  font-family: "Artifakt Element", sans-serif !important;
+  background-color: #0696d7;
+}
+.sendOtp-btn {
+  float: right;
+  margin-bottom: 8px;
+  width: 100%;
+  flex-wrap: nowrap;
+}
+.verification-icon {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  color: green;
+  font-size: 20px;
+}
+.register-btn-container {
+  display: flex;
+  justify-content: flex-end; 
+}
+
+.small-otp-btn {
+  height: 36px !important;
+  font-size: 0.85rem !important;
+  padding: 0.2rem 0.8rem;
+  white-space: nowrap;
+}
+.ng-select.custom_select {
+  border-radius: 0;
+  height: 44px;         
+  font-size: 1rem;
+  display: block;        
+}
+
+.ng-select.custom_select ::ng-deep .ng-select-container {
+  height: 44px;         
+  display: flex;
+  align-items: center;   
+  padding: 0 0.65rem;     
+  border: 1px solid rgb(192, 192, 192);
+  border-radius: 0;
+}
+
+.ng-select.custom_select ::ng-deep .ng-value-container {
+  padding: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;     
+}
+
+.ng-select.custom_select ::ng-deep .ng-placeholder {
+  line-height: 1.5;       
+  font-size: 1rem;
+}

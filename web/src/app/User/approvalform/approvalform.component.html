@@ -1,0 +1,37 @@
+
+<div class="main_container">
+    <app-loader></app-loader>
+    <div mat-dialog-title class="d-flex flex-row justify-content-between mt-4 ">
+      <span  class="fs-5 ">
+        User Details</span>
+        <span mat-dialog-close style="float: right;"><mat-icon>close</mat-icon></span>
+    </div>
+    <mat-dialog-content >
+      <form [formGroup]="signupForm">
+        <div class="row">
+           
+            <div class="col-md-12">
+              <div class="mb-3">
+                <label for="lastName" class="form-label"><b>Company List*</b></label>
+                <div class="form-group">
+                  <ng-select class="custom_select" formControlName="company" [(ngModel)]="company" [appendTo]="'body'" [virtualScroll]="true"
+                    [ngClass]="{ 'is-invalid': submitted && f['company'].errors }" >
+                    <ng-option value="" disabled selected>--Select company--</ng-option>
+                    <ng-option *ngFor="let CompanyList of CompanyList" [value]="CompanyList">
+                      {{CompanyList}}</ng-option>
+                  </ng-select>
+
+                </div>
+              </div>
+            </div>
+          </div>
+      </form>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+      <div class="container-fluid">
+        <button type="button" class="btn btn-success rounded-0 action_btn me-2"
+        (click)="onApprove()">Approve</button>
+       
+      </div>
+    </mat-dialog-actions>
+  </div>

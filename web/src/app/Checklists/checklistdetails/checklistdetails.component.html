@@ -1,0 +1,125 @@
+<div class="container-fluid reduced-padding">
+  <app-loader></app-loader>
+  <form [formGroup]="checklistDetailForm">
+
+    <div class="row">
+      <div class="col">
+        <div class="form-group mb-4">
+          <label class="form-label">Checklist Name</label>
+          <input type="text" class="form-control" formControlName="checklistName"
+            [(ngModel)]="checklistName" readonly>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <div class="form-group mb-4">
+          <label class="form-label">Description</label>
+          <textarea rows="3" class="form-control" formControlName="checklistDescription"
+            [(ngModel)]="checklistDescription" readonly></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <div class="form-group mb-4">
+          <label class="form-label">Project</label>
+          <input type="text" class="form-control" formControlName="projectName"
+            [(ngModel)]="projectName" readonly>
+        </div>
+      </div>
+      <div class="col">
+        <div class="form-group mb-4">
+          <label class="form-label">Status</label>
+          <input type="text" class="form-control" formControlName="status"
+            [(ngModel)]="checklistStatus" readonly>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <div class="form-group mb-4">
+          <label class="form-label">Created By</label>
+          <input type="text" class="form-control" formControlName="createdBy"
+            [(ngModel)]="createdBy" readonly>
+        </div>
+      </div>
+      <div class="col">
+        <div class="form-group mb-4">
+          <label class="form-label">Created Date</label>
+          <input type="text" class="form-control" formControlName="createdDate"
+            [ngModel]="createdDate | date:'dd-MM-yyyy hh:mm a'" readonly>
+        </div>
+      </div>
+    </div>
+
+  </form>
+
+  <hr />
+
+  <div class="row mb-2">
+    <div class="col">
+      <h6><b>Checklist Questions ({{ checklistItems.length }})</b></h6>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover">
+      <thead class="table-dark">
+        <tr>
+          <th>#</th>
+          <th>Question</th>
+          <th>Options</th>
+          <th>Yes / No</th>
+          <th>Value</th>
+          <th>Image</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngIf="checklistItems.length === 0">
+          <td colspan="6" class="text-center">No questions added yet.</td>
+        </tr>
+        <tr *ngFor="let item of checklistItems; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ item.question }}</td>
+          <td>
+            <span *ngFor="let opt of item.options" class="badge bg-secondary me-1">{{ opt }}</span>
+          </td>
+          <td>
+            <span class="badge" [ngClass]="item.yesNo ? 'bg-success' : 'bg-danger'">
+              {{ item.yesNo ? 'Yes' : 'No' }}
+            </span>
+          </td>
+          <td>{{ item.value || '-' }}</td>
+          <td>
+            <img *ngIf="item.imageUrl" [src]="item.imageUrl" alt="item image"
+              class="item-thumb" (click)="openImagePreview(item.imageUrl)">
+            <span *ngIf="!item.imageUrl" class="text-muted">-</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+ 
+  <div class="row mt-3">
+    <div class="col">
+      <button type="button" class="btn btn-outline-dark rounded-0 me-2"
+        (click)="goToEditChecklistDialog()">
+        Edit Checklist
+      </button>
+    </div>
+  </div>
+
+</div>
+
+
+<div class="image-modal-overlay" *ngIf="previewImageUrl" (click)="closeImagePreview()">
+  <div class="image-modal-content" (click)="$event.stopPropagation()">
+    <span class="image-modal-close" (click)="closeImagePreview()">&times;</span>
+    <img [src]="previewImageUrl" alt="Full Preview" class="image-modal-img">
+  </div>
+</div>

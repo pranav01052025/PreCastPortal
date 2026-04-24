@@ -1,0 +1,200 @@
+* {
+  font-family: "Artifakt Element", sans-serif !important;
+  color: black;
+}
+
+.main_container {
+  margin-right: 2%;
+  margin-left: 2%;
+  margin-bottom: 2%;
+  margin-top: 1%;
+}
+
+.form-label {
+  font-family: "Artifakt Element", sans-serif !important;
+  font-weight: normal !important;
+}
+
+.top_Action_container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.custom_table {
+  padding-left: 20px;
+  padding-right: 20px;
+  padding-bottom: 20px;
+}
+
+
+.checklist-link {
+  color: #0080c5 !important;
+  display: block;
+  padding-left: 0 !important;
+}
+a.checklist-link:hover,
+a.checklist-link:focus {
+  color: #0080c5 !important;
+  text-decoration: underline !important;
+  cursor: pointer;
+}
+
+.tableData {
+  cursor: pointer;
+}
+
+.custom_select {
+  color: grey !important;
+  font-size: 14px !important;
+  font-family: "Artifakt Element", sans-serif !important;
+  border: 1px solid rgb(192, 192, 192) !important;
+}
+.text-center {
+    text-align: left!important;
+}
+
+
+.expand-col {
+  width: 80px;
+  min-width: 80px;
+  text-align: center;
+  vertical-align: middle !important;
+  padding: 0 8px !important;
+}
+
+.expand-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid #999;
+  border-radius: 2px;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  color: #333;
+  user-select: none;
+  background: #fff;
+  font-weight: 400;
+}
+
+.expand-btn:hover {
+  background-color: #e9ecef;
+}
+
+
+.sub-table-row > td {
+  padding: 0 !important;
+  border-top: none !important;
+}
+
+.sub-table-cell {
+  padding: 0 !important;
+}
+
+
+.sub-table {
+  border-collapse: collapse !important;
+  border: 1px solid #dee2e6 !important;
+  margin: 0;
+  border-top: none;
+  background-color: #fafafa;
+}
+
+.sub-table thead tr {
+  background-color: #f0f0f0;
+}
+
+.sub-table thead th {
+  font-size: 12px;
+  color: #555;
+  font-weight: 600;
+  border: 1px solid #dee2e6 !important;
+  padding: 6px 12px;
+}
+
+.sub-table tbody td {
+  border: 1px solid #dee2e6 !important;
+  font-size: 13px;
+  padding: 6px 12px;
+  vertical-align: middle;
+}
+
+.question-row {
+  cursor: pointer;
+}
+
+.question-row:hover td {
+  background-color: #e8f4fb !important;
+}
+
+.sub-empty {
+  font-size: 13px;
+  color: #888;
+  padding: 10px !important;
+}
+
+
+.checklist-checkbox {
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  cursor: pointer;
+  accent-color: #0080c5;
+  margin: 0;
+  display: block;
+}
+
+.expand-col {
+  width: 70px !important;
+  min-width: 70px !important;
+}
+
+
+.expand-col-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+ gap: 16px;
+}
+
+.delete-btn {
+  color: #dc3545;
+  cursor: pointer;
+  font-size: 16px;
+  background: none;
+  border: none;
+  padding: 0;
+  line-height: 1;
+}
+
+.delete-btn:hover {
+  color: #a71d2a;
+}
+.checklist-name-col {
+  padding-left: 30px !important;
+}
+table>:not(caption)>*>* {
+    padding: .5rem .5rem;
+    color: var(--bs-table-color-state, var(--bs-table-color-type, var(--bs-table-color)));
+    background-color: var(--bs-table-bg);
+    border-bottom-width: var(--bs-border-width);
+    box-shadow: inset 0 0 0 9999px var(--bs-table-bg-state, var(--bs-table-bg-type, var(--bs-table-accent-bg)));
+    padding-left: 28px;
+}
+
+.sub-table-wrapper {
+  max-height: 240px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+
+.sub-table-wrapper .sub-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background-color: #f0f0f0;
+}

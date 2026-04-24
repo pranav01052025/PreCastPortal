@@ -1,0 +1,89 @@
+<div class="container-fluid p-5">
+  <app-loader></app-loader>
+  <span class="fs-3 me-4"> <b>All Users</b> </span><br><br>
+  <button type="button" class="btn btn-outline-dark rounded-0 mb-2 fs-4 me-2" (click)="goToExternalUserRegistration()">Register New User</button>
+  <button class=" btn btn-outline-success rounded-0 mb-2 fs-4 me-2" (click)="exportToExcel()">Export To Excel</button>
+  <button type="button" class="btn btn-outline-success rounded-0 text-nowrap mb-2 fs-4" (click)="exportPdf('All_User_List.pdf')">
+    Export To Pdf
+  </button>
+  <div class="row mt-2 mb-2">
+    <div class="col-md-3 mb-3">
+      <input class="form-control" type="text" placeholder="Search User"
+        aria-label="Search" (keyup)="FilterProduct($event)" >
+    </div>
+  </div>
+  <div class="table-rsponsive  mt-2 " #UserTable>
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th (click)="sort('firstName')">Name <i class="bi-arrow-down-up"
+            [ngClass]="{'bi-sort-up': sortKey === 'firstName' && sortReverse, 'bi-sort-down': sortKey === 'firstName' && !sortReverse}"></i>
+        </th>
+          <th (click)="sort('email')">Email<i class="bi-arrow-down-up"
+            [ngClass]="{'bi-sort-up': sortKey === 'email' && sortReverse, 'bi-sort-down': sortKey === 'email' && !sortReverse}"></i>
+        </th>
+          <th (click)="sort('mobileNumber')"> Mobile Number <i class="bi-arrow-down-up"
+            [ngClass]="{'bi-sort-up': sortKey === 'mobileNumber' && sortReverse, 'bi-sort-down': sortKey === 'mobileNumber' && !sortReverse}"></i>
+        </th>
+        <th (click)="sort('country')">Country<i class="bi-arrow-down-up"
+          [ngClass]="{'bi-sort-up': sortKey === 'country' && sortReverse, 'bi-sort-down': sortKey === 'country' && !sortReverse}"></i>
+      </th>
+      <th (click)="sort('city')">City<i class="bi-arrow-down-up"
+        [ngClass]="{'bi-sort-up': sortKey === 'city' && sortReverse, 'bi-sort-down': sortKey === 'city' && !sortReverse}"></i>
+    </th>
+    <th (click)="sort('company')"> Company <i class="bi-arrow-down-up"
+      [ngClass]="{'bi-sort-up': sortKey === 'company' && sortReverse, 'bi-sort-down': sortKey === 'company' && !sortReverse}"></i>
+  </th>
+
+      <th (click)="sort('jobTitle')">Job Title<i class="bi-arrow-down-up"
+        [ngClass]="{'bi-sort-up': sortKey === 'jobTitle' && sortReverse, 'bi-sort-down': sortKey === 'jobTitle' && !sortReverse}"></i>
+    </th>
+          <th (click)="sort('userRole')"> Company Industry <i class="bi-arrow-down-up"
+            [ngClass]="{'bi-sort-up': sortKey === 'userRole' && sortReverse, 'bi-sort-down': sortKey === 'userRole' && !sortReverse}"></i>
+        </th>
+        <th (click)="sort('userType')"> Application Permission<i class="bi-arrow-down-up"
+          [ngClass]="{'bi-sort-up': sortKey === 'userType' && sortReverse, 'bi-sort-down': sortKey === 'userType' && !sortReverse}"></i>
+      </th>
+        <th>Active Status</th>
+
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of allUsersList">
+          <td>{{user.firstName}} {{user.lastName}}</td>
+
+          <td>{{user.email}}</td>
+          <td>{{user.mobileNumber}}</td>
+          <td>{{user.country}}</td>
+          <td>{{user.city}}</td>
+          <td>{{user.company}}</td>
+
+          <td>{{user.jobTitle}}</td>
+          <td>{{user.userType}}</td>
+          <td>{{user.userRole}}</td>
+
+          <td *ngIf="user.isActive"><span class="badge text-bg-success">Active</span></td>
+          <td *ngIf="!user.isActive"><span class="badge text-bg-danger">Inactive</span></td>
+          <td><button mat-icon-button data-bs-toggle="modal" (click)="getUserData(user)" data-bs-target="#staticBackdrop"><mat-icon>visibility</mat-icon></button></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ag-grid-angular
+              [rowData]="allUsersList"
+              [columnDefs]="columnDefs"
+              [defaultColDef]="defaultColDef"
+
+              class="ag-theme-quartz"
+              [rowHeight]="rowHeight"
+              [headerHeight]="50"
+              [style.height]="getTableHeight()"
+              style="width: 100%;">
+
+            </ag-grid-angular>
+  </div>
+
+</div>
+
+

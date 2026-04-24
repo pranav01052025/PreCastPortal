@@ -1,0 +1,24 @@
+.contact-details-form {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  
+  .row mb-2 mt-2 {
+    display: flex; 
+    justify-content: space-between; 
+  }
+  .form-group:last-child {
+  margin-right: 0; 
+  }
+  .form-group {
+    flex: 1; 
+    margin-right: 16px; 
+  }
+  .full-width {
+  width: 100%; 
+  }
+  
+  .mat-form-field {
+  width: 100%; 
+  }

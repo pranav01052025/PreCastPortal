@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="261" height="84" viewBox="0 0 261 84">
+  <g id="Group_2483" data-name="Group 2483" transform="translate(-1386 -869)">
+    <g id="Group_2293" data-name="Group 2293" transform="translate(1093 732)">
+      <g id="Rectangle_784" data-name="Rectangle 784" transform="translate(293 137)" fill="none" stroke="#000" stroke-width="1">
+        <rect width="261" height="84" stroke="none"/>
+        <rect x="0.5" y="0.5" width="260" height="83" fill="none"/>
+      </g>
+      <g id="Group_2292" data-name="Group 2292">
+        <text id="Create" transform="translate(399.434 191)" font-size="30" font-family="Hauora-Bold, Hauora" font-weight="700"><tspan x="0" y="0">Create</tspan></text>
+        <g id="Group_2302" data-name="Group 2302" transform="translate(-22.352 47.148)">
+          <line id="Line_934" data-name="Line 934" y2="46.705" transform="translate(365.852 108.5)" fill="none" stroke="#000" stroke-width="3"/>
+          <line id="Line_935" data-name="Line 935" y2="46.705" transform="translate(389.205 131.852) rotate(90)" fill="none" stroke="#000" stroke-width="3"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

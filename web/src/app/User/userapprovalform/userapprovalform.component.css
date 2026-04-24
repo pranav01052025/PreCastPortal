@@ -1,0 +1,42 @@
+.countrycodeField
+{ 
+   padding-right: 0;
+}
+.password{
+   border-right: 1px solid rgba(192, 192, 192, 0.4) !important;
+}
+.input-group {
+   display: flex; 
+   align-items: center; 
+   position: relative;
+ }
+ 
+ .input-group .user_form_control {
+   flex: 1; 
+   border-right: 0; 
+ }
+ 
+ .input-group .input-group-text.custom {
+   background: transparent;
+   border: 1px solid rgba(192, 192, 192, 0.4) !important; 
+   border-radius: 0% !important;
+   cursor: pointer;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+ }
+ 
+ .input-group .custom i {
+   font-size: 1.5rem; 
+   color: rgb(192, 192, 192); 
+ }
+ 
+ .input-group .custom i:hover {
+   color: #6c757d; 
+ }
+ 
+ 
+ 
+ 
+ 
+ 

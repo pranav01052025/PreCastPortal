@@ -1,0 +1,86 @@
+<div class="login_container">
+  <app-loader></app-loader>
+
+  <nav class="navbar navbar-expand-lg p-xxl-5 p-xl-5 p-lg-5 p-md-0 p-sm-0">
+    <div class="container-fluid">
+      <a class="navbar-brand" [routerLink]="['/landing']" routerLinkActive="router-link-active">
+        <img src="../../assets/img/landingpage/old/neilsoft.png" alt="neilsoft Logo" class="logo_name" />
+      </a>
+
+      <button class="navbar-toggler" (click)="toggleMenu()">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div [class.show]="isMenuOpen" class="navbar-collapse justify-content-end" id="navbarSupportedContent">
+        <ul class="navbar-nav" role="button">
+          <li class="nav-item ms-4">
+            <a class="nav-link active fs-5" [routerLink]="['/about']">About Neilsoft
+            </a>
+          </li>
+          <li class="nav-item Contact_text_field ms-4" (click)="openWhatsApp()">
+            <img src="../../../../assets/img/landingpage/whasapp.svg" height="20" width="20" />
+            <a class="nav-link fs-5 ms-1">{{ contactDetails.phoneNumber }}</a>
+          </li>
+          <li class="nav-item Contact_text_field ms-4" (click)="openMail()">
+            <img src="../../../../assets/img/landingpage/email.svg" height="30" width="20" />
+            <a class="nav-link fs-5 ms-1 mb-1">{{ contactDetails.email }}</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-5">
+    <h1 class="fw-bold fs-1">About Neilsoft</h1>
+    <p>
+      Neilsoft is an architectural hardware collaboration platform
+      designed to connect architects, contractors, and developers to foster
+      integrative collaboration processes and optimize efficiency like never
+      before. Leveraging the power of BIM (Building Information Modeling),
+      Neilsoft provides a cutting-edge approach to the architectural
+      industry, enhancing communication and coordination among stakeholders.
+    </p>
+    <p>
+      The integration of BIM within Neilsoft streamlines the
+      collaboration workflow by offering real-time data sharing and updates.
+      This ensures that all parties involved are working with the most
+      up-to-date information, minimizing errors and conflicts during the design
+      and construction phases.
+    </p>
+    <p>
+      Moreover, Neilsoft's BIM capabilities enhance transparency,
+      allowing project stakeholders to track progress, identify potential
+      clashes, and anticipate challenges in advance. This proactive approach to
+      project management results in optimized efficiency and reduced costs, as
+      issues can be addressed before they escalate into costly problems.
+    </p>
+    <p>
+      Neilsoft's commitment to incorporating BIM aligns with the
+      industry's growing trend towards digitalization and advanced technology
+      adoption. By leveraging the power of BIM, Neilsoft empowers
+      architects, contractors, and developers to collaborate seamlessly, deliver
+      high-quality projects, and stay competitive in a rapidly evolving
+      architectural landscape.
+    </p>
+    <button class="btn btn-outline-dark rounded-0 request_btn" (click)="gotoContactusPage()">
+      Request Access
+    </button>
+  </div>
+
+  <footer>
+    <nav class="navbar container mt-4">
+      <span>{{ contactDetails.rightsReservedLine }}</span>
+      <ul class="nav justify-content-end" role="button">
+        <li class="nav-item">
+          <a class="nav-link text-dark" [routerLink]="['/termsconditions']">{{
+            contactDetails.termsConditionsBtnLabel
+            }}</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-dark" [routerLink]="['/privacypolicy']">{{
+            contactDetails.privacyPolicyBtnLabel
+            }}</a>
+        </li>
+      </ul>
+    </nav>
+  </footer>
+</div>

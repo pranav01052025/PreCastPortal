@@ -1,0 +1,103 @@
+<div class="conrainer-fluid reduced-padding">
+  <app-loader></app-loader>
+  <form [formGroup]="projectDetailForm">
+    <div class="row">
+      <div class="col">
+        <div class="form-group mb-4">
+          <label for="projectName" class="form-label">Project Name</label>
+          <input type="text" class="form-control" id="projectName" placeholder="Please enter project name here"
+            formControlName="projectName" [(ngModel)]="projectName" readonly>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <div class="form-group mb-4">
+          <label for="buildupArea" class="form-label"> Project Description</label>
+          <textarea type="text" rows="4" class="form-control" id="project Description "
+            placeholder="Please Enter Project Description Here" [(ngModel)]="projectDescription"
+            formControlName="projectDescription" readonly></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <div class="form-group mb-4">
+          <label for="Country" class="form-label">Country</label><br>
+          <input type="text" class="form-control" aria-label="Default select example" [(ngModel)]="country"
+            formControlName="country" readonly>
+        </div>
+      </div>
+      <div class="col">
+        <div class="form-group mb-4">
+          <label for="city" class="form-label">City</label><br>
+          <input type="text" class="form-control" aria-label="Default select example" [(ngModel)]="city"
+            formControlName="city" readonly>
+        </div>
+      </div>
+    </div>
+      <div class="row" *ngIf="!retailFlag" >
+      <div class="col">
+        <div class="form-group mb-4">
+          <label for="noOfBuilding" class="form-label">Project Stage</label><br>
+          <input type="text" class="form-control" aria-label="Default select example" [(ngModel)]="projectStage"
+            formControlName="projectStage" readonly>
+        </div>
+      </div>
+      <div class="col">
+        <div class="form-group mb-4">
+          <label for="noOfBuilding" class="form-label"> Building Type</label><br>
+          <input type="text" class="form-control" aria-label="Default select example" [(ngModel)]="buildingType"
+            formControlName="buildingType" readonly>
+        </div>
+      </div>
+    </div>
+    <div class="row" *ngIf="(userRole === 'Admin' || userRole === 'Lead') && IsApproved">
+      <div class="col">
+        <div class="form-group mb-4">
+          <label for="currency" class="form-label">Currency</label><br>
+          <input type="text" class="form-control" aria-label="Default select example" formControlName="currency"
+            readonly [(ngModel)]="currency">
+        </div>
+      </div>
+      <div class="col">
+        <div class="form-group mb-4">
+          <label for="projectValue" class="form-label">Project Value</label><br>
+          <input type="text" class="form-control" style="margin-left: 0px;" aria-label="Default select example"
+            formControlName="projectValue" readonly [ngModel]="projectValue">
+        </div>
+      </div>
+      <div class="row" *ngIf="(userRole === 'Admin' || userRole === 'Lead') && IsApproved">
+        <div class="col-5">
+          <!-- <div class="form-group mb-4">
+            <label for="noOfBuilding" class="form-label">Quotations</label><br>
+            <ng-select class="custom_select" formControlName="quotation" [appendTo]="'body'" [virtualScroll]="true"
+              [(ngModel)]="quotation" placeholder="--Select Quotation Number--" required>
+              <ng-option value="" disabled selected>--Select Quotation Number--</ng-option>
+              <ng-option *ngFor="let quotation of projectwiseQuotations" [value]="quotation">
+                {{quotation.quotationNo}}</ng-option>
+            </ng-select>
+          </div> -->
+        </div>
+        <!-- <div class="col-1 mt-4">
+          <button mat-icon-button (click)="DownloadPdfFromServer()"><mat-icon>download</mat-icon>
+          </button>
+        </div> -->
+      </div>
+    </div>
+  </form>
+  <div class="row">
+    <div class="col">
+      <button type="button" class="btn btn-outline-dark rounded-0 me-2" (click)="goToEditProjectDialog()"
+        *ngIf="(userRole === 'Admin' || userRole === 'Lead') && !retailFlag">
+        Edit Project
+      </button>
+
+      <button type="button" class="btn btn-outline-dark rounded-0 me-2" (click)="goToUserEditProjectDialog()"
+        *ngIf="userRole !== 'Lead' && userRole !== 'Admin' ">
+        Edit Project
+      </button>
+    </div>
+  </div>
+
+</div>

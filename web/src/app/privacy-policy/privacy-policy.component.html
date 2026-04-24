@@ -1,0 +1,73 @@
+<div class="login_container">
+  <app-loader></app-loader>
+
+  <nav class="navbar navbar-expand-lg p-xxl-5 p-xl-5 p-lg-5 p-md-0 p-sm-0">
+    <div class="container-fluid">
+      <a class="navbar-brand" [routerLink]="['/landing']" routerLinkActive="router-link-active">
+        <img src="../../assets/img/landingpage/old/neilsoft.png" alt="neilsoft Logo" />
+      </a>
+      <button class="navbar-toggler" (click)="toggleMenu()">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div [class.show]="isMenuOpen" class="navbar-collapse justify-content-end" id="navbarSupportedContent">
+        <ul class="navbar-nav " role="button">
+          <li class="nav-item ms-4">
+            <a class="nav-link active fs-5" [routerLink]="['/about']">About <span class="trademark">Neilsoft</span></a>
+          </li>
+          <li class="nav-item Contact_text_field ms-4" (click)="openWhatsApp()">
+            <img src="../../../../assets/img/landingpage/whasapp.svg" height="20" width="20" />
+            <a class="nav-link fs-5 ms-1">{{ contactDetails.phoneNumber }}</a>
+          </li>
+          <li class="nav-item Contact_text_field ms-4" (click)="openMail()">
+            <img src="../../../../assets/img/landingpage/email.svg" height="30" width="20" />
+            <a class="nav-link fs-5 ms-1 mb-1">{{ contactDetails.email }}</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-5 ">
+    <h1 class="fw-bold fs-1">Privacy Policy</h1>
+    <p><span class='fw-bold'>1. Introduction</span><br>Neilsoft respects your privacy and is committed to protecting
+      your personal data. This Privacy Policy explains how we collect, use, and protect your personal information when
+      you visit our website at neilsoft.ae.</p>
+    <p><span class='fw-bold'>2. Information We Collect</span><br>We may collect personal information such as your name,
+      email address, phone number, and business details when you use our website or create an account.</p>
+    <p><span class='fw-bold'>3. How We Use Your Information</span><br>We use your personal information to provide
+      services, respond to inquiries, process transactions, and improve our website. We may also use it for marketing
+      purposes, such as sending promotional emails or updates about our services.</p>
+    <p><span class='fw-bold'>4. Data Sharing</span><br>We do not sell, trade, or otherwise share your personal
+      information with third parties, except when required by law or as part of our business operations, such as with
+      service providers who assist us with website management and marketing.</p>
+    <p><span class='fw-bold'>5. Cookies</span><br>Our website uses cookies to enhance your user experience. Cookies are
+      small files stored on your device that allow us to track usage patterns. You can adjust your browser settings to
+      block or delete cookies, but doing so may affect the functionality of the website.</p>
+    <p><span class='fw-bold'>6. Data Security</span><br>We implement reasonable measures to protect your personal data
+      from unauthorized access, disclosure, or alteration. However, no security system is entirely secure, and we cannot
+      guarantee the absolute security of your data.</p>
+    <p><span class='fw-bold'>7. Your Rights</span><br>You have the right to access, update, or delete your personal
+      information. If you would like to exercise these rights, please contact us using the information below.</p>
+    <p><span class='fw-bold'>8. Links to Other Websites</span><br>Our website may contain links to third-party websites.
+      This Privacy Policy applies only to neilsoft.ae. We are not responsible for the privacy practices of other sites.
+    </p>
+    <p><span class='fw-bold'>9. Changes to this Policy</span><br>We reserve the right to update this Privacy Policy at
+      any time. Any changes will be posted on this page, and the date of the most recent update will be indicated at the
+      top.</p>
+  </div>
+
+  <footer>
+    <nav class="navbar container mt-4">
+      <span>{{contactDetails.rightsReservedLine}}</span>
+      <ul class="nav justify-content-end " role="button">
+        <li class="nav-item">
+          <a class="nav-link text-dark"
+            [routerLink]="['/termsconditions']">{{contactDetails.termsConditionsBtnLabel}}</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-dark">{{contactDetails.privacyPolicyBtnLabel}}</a>
+        </li>
+      </ul>
+    </nav>
+  </footer>
+</div>

@@ -1,0 +1,81 @@
+<div class="login_container">
+  <app-loader></app-loader>
+
+  <nav class="navbar navbar-expand-lg p-xxl-5 p-xl-5 p-lg-5 p-md-0 p-sm-0">
+    <div class="container-fluid">
+      <a class="navbar-brand">
+             <img src="../../assets/img/landingpage/old/neilsoft.png" alt="neilsoft Logo" class="logo_name" />
+
+      </a>
+      <button class="navbar-toggler" (click)="toggleMenu()">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div [class.show]="isMenuOpen" class="navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav" role="button">
+          <li class="nav-item ms-4">
+            <a class="nav-link active fs-5" [routerLink]="['/about']">About Neilsoft</a>
+          </li>
+          <li class="nav-item Contact_text_field ms-4" (click)="openWhatsApp()">
+            <img src="../../../../assets/img/landingpage/whasapp.svg" height="20" width="20" />
+            <a class="nav-link fs-5 ms-1">{{ contactDetails.phoneNumber }}</a>
+          </li>
+          <li class="nav-item Contact_text_field ms-4" (click)="openMail()">
+
+            <img src="../../../../assets/img/landingpage/email.svg" height="30" width="20" />
+            <a class="nav-link fs-5 ms-1 mb-1">{{ contactDetails.email }}</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="main_body_container">
+    <div class="row">
+      <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12 img-container">
+
+
+        <div class="wistia_responsive_padding">
+          <div class="wistia_responsive_wrapper">
+            <!-- <div class="wistia_embed wistia_async_1u8yz8w9ah videoFoam=true"></div> -->
+            <img src="../../assets/img/landingpage/old/neilsoftbg.png" alt="bgimg" class="img-fluid" />
+          </div>
+        </div>
+
+      </div>
+      <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12 main_text_container">
+        <div class="text_container">
+          <p class="text_container_subText">
+            A new space for <br>
+            <span>
+              collaboration.
+            </span>
+          </p>
+
+          <div class="btn_container ">
+            <button class="btn btn-success rounded-0 enter_btn  " (click)="goToSignIn()">Enter
+             </button>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+  </div>
+
+
+
+  <footer>
+    <nav class="navbar container mt-4">
+      <span>{{contactDetails.rightsReservedLine}}</span>
+      <ul class="nav d-flex justify-content-end" role="button">
+        <li class="nav-item">
+          <a class="nav-link text-dark"
+            [routerLink]="['/termsconditions']">{{contactDetails.termsConditionsBtnLabel}}</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-dark" [routerLink]="['/privacypolicy']">{{contactDetails.privacyPolicyBtnLabel}}</a>
+        </li>
+      </ul>
+    </nav>
+  </footer>
+</div>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="33.882" height="27.906" viewBox="0 0 33.882 27.906">
+  <g id="Group_2492" data-name="Group 2492" transform="translate(-5865.117 -2854.001)">
+    <g id="Group_2488" data-name="Group 2488" transform="translate(5865.107 2856.613)">
+      <g id="Group_2486" data-name="Group 2486" transform="translate(0.41 0.41)">
+        <path id="Path_9127" data-name="Path 9127" d="M32.413,18.825A6.413,6.413,0,1,0,26,12.413,6.431,6.431,0,0,0,32.413,18.825Zm0-11.659a5.247,5.247,0,1,1-5.247,5.247A5.262,5.262,0,0,1,32.413,7.166Z" transform="translate(-20.17 -6)" stroke="#000" stroke-width="0.8"/>
+        <path id="Path_9128" data-name="Path 9128" d="M25.034,48.222a.589.589,0,1,0-.175,1.166,5.3,5.3,0,0,1,4.46,5.218v4.022a.585.585,0,0,1-.583.583H7.749a.585.585,0,0,1-.583-.583V54.577a5.341,5.341,0,0,1,4.46-5.218.589.589,0,1,0-.175-1.166A6.5,6.5,0,0,0,6,54.577v4.052a1.754,1.754,0,0,0,1.749,1.749H28.736a1.754,1.754,0,0,0,1.749-1.749V54.577A6.451,6.451,0,0,0,25.034,48.222Z" transform="translate(-6 -35.893)" stroke="#000" stroke-width="0.8"/>
+      </g>
+    </g>
+    <g id="Group_2489" data-name="Group 2489" transform="translate(0.501 1.501)">
+      <line id="Line_937" data-name="Line 937" x2="8.998" transform="translate(5888.5 2857.999)" fill="none" stroke="#000" stroke-linecap="round" stroke-width="2"/>
+      <line id="Line_938" data-name="Line 938" x2="8.998" transform="translate(5892.999 2853.5) rotate(90)" fill="none" stroke="#000" stroke-linecap="round" stroke-width="2"/>
+    </g>
+  </g>
+</svg>

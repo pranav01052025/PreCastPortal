@@ -1,0 +1,76 @@
+.login_container {
+  overflow: auto;
+  height: 100%;
+}
+
+.navbar {
+  background-color: white;
+}
+
+.Assistance_text_field,
+.Contact_text_field {
+  display: flex;
+  align-items: center;
+}
+
+.container p {
+  font-size: 30px;
+  line-height: 1.5;
+  margin-top: 3%;
+}
+
+footer {
+  font-size: 12px;
+}
+
+.navbar-brand {
+  position: relative;
+}
+
+.trademark-img {
+  position: absolute;
+  top: -8px;
+  right: -12px;
+  font-size: 0.9em;
+}
+
+.trademark {
+  position: relative;
+}
+
+.trademark::after {
+  content: "®";
+  font-size: 0.7em;
+  position: absolute;
+  top: -0.4em;
+  right: -0.7em;
+}
+@media only screen and (max-width: 600px) {
+  .container {
+    width: 100% !important;
+    padding: 10px !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  p {
+    font-size: large !important;
+  }
+  .mt-5 {
+    margin-top: 2px !important;
+  }
+  ul {
+    margin-top: 2vh;
+  }
+}
+
+@media (max-width: 992px) {
+  .navbar-collapse {
+    position: relative;
+    left: 0;
+    width: 100%;
+    display: none;
+  }
+  .navbar-collapse.show {
+    display: block;
+  }
+}

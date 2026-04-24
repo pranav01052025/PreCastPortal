@@ -1,0 +1,183 @@
+.main-container {
+    max-height: 80vh;
+}
+
+.task-container {
+    margin: 1.25rem; 
+    background-color: white;
+    border-radius: 0.5rem; 
+    padding: 1.25rem; 
+    box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1); 
+}
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 0.125rem solid #e0e0e0; 
+    margin-bottom: 1.25rem; 
+}
+
+.task-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.task-title {
+    font-size: 1.5rem; 
+    color: #2c3e50;
+    font-weight: 600;
+    margin-bottom: 0.3125rem;
+}
+
+.project-name {
+    font-size: 1rem;
+    color: #7f8c8d;
+}
+
+.task-id {
+    font-size: 0.875rem; 
+    color: #7f8c8d;
+}
+
+.task-section {
+    margin-bottom: 1.25rem; 
+}
+
+.task-section h2 {
+    font-size: 1.125rem;
+    color: #34495e;
+    font-weight: 500;
+    margin-bottom: 0.625rem; 
+}
+
+.task-section p {
+    font-size: 1rem; 
+    color: #7f8c8d;
+    margin: 0.3125rem 0; 
+}
+
+.priority-badge, .status-badge {
+    padding: 0.375rem 0.75rem;
+    border-radius: 1.25rem; 
+    font-weight: 600;
+    text-transform: uppercase;
+    color: white;
+    display: inline-block;
+    margin-top: 0.3125rem;
+    font-size: 0.875rem; 
+}
+
+/* Priority Badge Styles */
+.priority-badge.high {
+    background-color: #e74c3c; /* Red for High */
+}
+
+.priority-badge.medium {
+    background-color: #f39c12; /* Orange for Medium */
+}
+
+.priority-badge.low {
+    background-color: #2ecc71; /* Green for Low */
+}
+
+.priority-badge.urgent {
+    background-color: #9b59b6; /* Purple for Urgent */
+}
+
+/* Status Badge Styles */
+.status-badge.not-started {
+    background-color: #f39c12; /* Yellow for Not Started */
+}
+
+.status-badge.in-progress {
+    background-color: #3498db; /* Blue for In Progress */
+}
+
+.status-badge.on-hold {
+    background-color: #95a5a6; /* Grey for On Hold */
+}
+
+.status-badge.completed {
+    background-color: #2ecc71; /* Green for Completed */
+}
+
+.status-badge.cancelled {
+    background-color: #e74c3c; /* Red for Cancelled */
+}
+
+@media (max-width: 48rem) { /* max-width: 768px */
+    .task-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.625rem; 
+    }
+
+    .task-title {
+        font-size: 1.375rem; 
+    }
+
+    .task-section {
+        flex-direction: column;
+        margin-bottom: 0.9375rem; 
+    }
+
+    .task-section h2 {
+        font-size: 1rem; 
+    }
+
+    .priority-badge, .status-badge {
+        font-size: 0.8125rem; 
+        padding: 0.3125rem 0.625rem; 
+    }
+
+    .task-container {
+        padding: 0.9375rem;
+    }
+}
+
+@media (max-width: 37.5rem) { /* max-width: 600px */
+    .task-title {
+        font-size: 1.125rem; 
+    }
+
+    .task-id, .task-section p {
+        font-size: 0.875rem; 
+    }
+
+    .task-section {
+        margin-bottom: 0.625rem; 
+    }
+
+    .priority-badge, .status-badge {
+        font-size: 0.75rem; 
+        padding: 0.25rem 0.5rem;
+    }
+
+    .task-header {
+        width: 100%;
+        padding-bottom: 0.625rem; 
+    }
+
+    .task-left {
+        width: 100%;
+        margin-bottom: 0.625rem; 
+    }
+}
+
+.overdue-badge {
+    background-color: #e74c3c;
+    color: white;
+    border-radius: 1.25rem; 
+    font-weight: 600;
+    text-transform: uppercase;
+    color: white;
+    display: inline-block;
+    margin-top: 0.3125rem;
+    font-size: 0.875rem; 
+}
+
+.overdue-badge:hover {
+    background-color: #c0392b;
+}

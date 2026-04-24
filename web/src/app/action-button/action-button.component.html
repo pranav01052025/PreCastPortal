@@ -1,0 +1,137 @@
+<!--<button mat-icon-button (click)="actionClicked()"><mat-icon>visibility</mat-icon></button>-->
+<button *ngIf="params.addIconName" mat-icon-button (click)="addClicked()">
+  <mat-icon>{{addIconName }}</mat-icon>
+</button>
+
+<button *ngIf="params.iconName" mat-icon-button (click)="actionClicked()">
+  <mat-icon [ngStyle]="{'color':'#0696D7'}">{{iconName}}</mat-icon>
+</button>
+<button *ngIf="params.editContactHub" mat-icon-button (click)="contactHubClicked()">
+  <mat-icon [ngStyle]="{'color':'#0696D7'}">{{editContactHub}}</mat-icon>
+</button>
+<button *ngIf="params.deleteContactHub" mat-icon-button (click)="contactHubDelete()">
+  <mat-icon [ngStyle]="{'color':'#0696D7'}">{{deleteContactHub}}</mat-icon>
+</button>
+<button *ngIf="params.deleteProducts" mat-icon-button (click)="deleteProducts()">
+  <mat-icon>{{deleteProduct}}</mat-icon>
+</button>
+<button *ngIf="params.matMenuIconName" mat-icon-button [matMenuTriggerFor]="menu">
+  <mat-icon [ngStyle]="{'color':'#0696D7'}">{{params.matMenuIconName}}</mat-icon>
+</button>
+<button *ngIf="params.exportExcelBtn" class="btn btn-outline-success rounded-0 me-2 mt-1"
+  (click)="exportExcelClicked()">
+  Export To Excel
+</button>
+
+
+<mat-menu #menu="matMenu">
+  <button mat-menu-item (click)="approvalClicked()">
+    <!-- (click)="goToUserProfileModal()" -->
+    <mat-icon>check_circle</mat-icon>
+    <span style="font-family: Artifakt Element, sans-serif !important;">Approve</span>
+  </button>
+  <button mat-menu-item (click)="rejectionClicked()">
+    <!-- (click)="goToChangePasswordModal()" -->
+    <mat-icon>cancel</mat-icon>
+    <span style="font-family: Artifakt Element, sans-serif !important;">Reject</span>
+  </button>
+  <hr>
+  <button mat-menu-item (click)="actionClicked()">
+    <!-- (click)="logout()" -->
+    <mat-icon>visibility</mat-icon>
+    <span style="font-family: Artifakt Element, sans-serif !important;">View More Details</span>
+  </button>
+</mat-menu>
+
+<button *ngIf="params.deleteIconName" mat-icon-button (click)="deleteClicked()">
+  <mat-icon>{{deleteIconName }}</mat-icon>
+</button>
+
+<button *ngIf="params.deleteIconNameForProduct" mat-icon-button (click)="deleteClickedProductFinish()">
+  <mat-icon>{{deleteIconNameForProduct }}</mat-icon>
+</button>
+
+<div *ngIf="type === 'image'" class="image-wrapper">
+  <img [src]="imageUrl" [alt]="params.data.productCode" style="max-height: 40px; object-fit: contain;">
+</div>
+
+<button *ngIf="params.downloadIcon" mat-icon-button (click)="downloadClicked()">
+  <mat-icon>{{downloadIcon}}</mat-icon>
+</button>
+
+<button *ngIf="params.downloadQuotationIcon" mat-icon-button (click)="downloadQuotationClicked()">
+  <mat-icon>{{downloadQuotationIcon}}</mat-icon>
+</button>
+
+<button *ngIf="params.downloadISOIcon" mat-icon-button (click)="downloadISOClicked()">
+  <mat-icon>{{downloadISOIcon}}</mat-icon>
+</button>
+
+<button *ngIf="params.downloadSubmittalsIcon" mat-icon-button (click)="downloadSubmittals()">
+  <mat-icon>{{downloadSubmittalsIcon}}</mat-icon>
+</button>
+<button *ngIf="params.editJobOrderIcon" mat-icon-button (click)="editJobOrders()">
+  <mat-icon [ngStyle]="{'color':'#0696D7'}">{{editJobOrderIcon}}</mat-icon>
+</button>
+<button *ngIf="params.downloadJobOrdersIcon" mat-icon-button (click)="downloadJobOrders()">
+  <mat-icon>{{downloadJobOrdersIcon}}</mat-icon>
+</button>
+<button *ngIf="params.deleteJobOrdersIcon" mat-icon-button (click)="deleteJobOrder()">
+  <mat-icon>{{deleteJobOrdersIcon}}</mat-icon>
+</button>
+
+<!--<button *ngIf="params.statusButton && params.data.releaseStatus == 'Created'" mat-button (click)="statusClicked()">
+    {{params.statusButton}}
+  </button>
+
+  <p *ngIf="params.statusButton && params.data.releaseStatus == 'Released'">{{params.data.releaseDate | date:'dd-MM-yyyy HH:mm'}}</p>-->
+<div *ngIf="params.statusButton=='Release'">
+  <div *ngIf="params.latestRevision == true; else previousRevision">
+    <div *ngIf="params.statusButton == 'Release' && params.data.releaseStatus == 'Released'; else createdStatus">
+      <!-- Released Status Display -->
+      <span>
+        Released on {{ params.data.releaseDate | date:'dd-MM-yyyy' }} at {{ params.data.releaseDate | date:'HH:mm' }}
+        By {{ params.data.releasedBy }}
+      </span>
+    </div>
+    <div>
+      <ng-template #createdStatus>
+        <!-- Button for Created Status -->
+        <button class="status-btn" *ngIf="params.statusButton && params.data.releaseStatus == 'Created'" mat-button
+          (click)="statusClicked()">
+          {{ params.statusButton }}
+        </button>
+      </ng-template>
+    </div>
+  </div>
+  <ng-template #previousRevision>
+    <div *ngIf="params.statusButton == 'Release' && params.data.releaseStatus == 'Released'; else createdStatus">
+      <!-- Released Status Display -->
+      <span>
+        Released on {{ params.data.releaseDate | date:'dd-MM-yyyy' }} at {{ params.data.releaseDate | date:'HH:mm' }}
+        By {{ params.data.releasedBy }}
+      </span>
+    </div>
+    <div>
+      <ng-template #createdStatus>
+        <!-- Button for Created Status -->
+        <span>Not Released</span>
+      </ng-template>
+    </div>
+  </ng-template>
+</div>
+<div *ngIf="params.statusButton=='Approve'">
+  <div *ngIf="params.statusButton == 'Approve' && params.data.quotationApprovalStatus == true; else notApprovedStatus">
+    <!-- Released Status Display -->
+    <span>Approved on {{ params.data.approvalDate| date:'dd-MM-yyyy' }} by {{ params.data.approvedBy }} </span>
+  </div>
+  <div>
+    <ng-template #notApprovedStatus>
+      <!-- Button for Created Status -->
+      <button class="status-btn" *ngIf="params.statusButton && params.data.quotationApprovalStatus == false" mat-button
+        (click)="statusClicked()">
+        {{ params.statusButton }}
+      </button>
+    </ng-template>
+  </div>
+</div>

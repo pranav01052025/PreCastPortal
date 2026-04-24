@@ -1,0 +1,102 @@
+<app-loader></app-loader>
+<div class="container-fluid reduced-padding">
+  <div class="row mb-2">
+    <div class="project-title-container">
+      <div class="project-title">
+        <h2 style="line-height: 0.4">{{ assetName }}</h2>
+        <h3>{{ assetId }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="container-fluid tab-container mb-3">
+    <mat-tab-group>
+      <mat-tab label="Asset Details"></mat-tab>
+    </mat-tab-group>
+  </div>
+
+  <form [formGroup]="assetDetailForm">
+    <div class="row">
+      <div class="col">
+        <div class="form-group mb-4">
+          <label class="form-label">Asset Name</label>
+          <input class="form-control" formControlName="assetName" readonly />
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <div class="form-group mb-4">
+          <label class="form-label">Description</label>
+          <textarea
+            class="form-control"
+            rows="3"
+            formControlName="assetDescription"
+            readonly
+          ></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <div class="form-group mb-4">
+          <label class="form-label">Category</label>
+          <input
+            class="form-control"
+            formControlName="assetCategory"
+            readonly
+          />
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="form-group mb-4">
+          <label class="form-label">Sub Category</label>
+          <input
+            class="form-control"
+            formControlName="assetSubCategory"
+            readonly
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <div class="form-group mb-4">
+          <label class="form-label">Type</label>
+          <input class="form-control" formControlName="assetType" readonly />
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="form-group mb-4">
+          <label class="form-label">Status</label>
+          <input class="form-control" formControlName="status" readonly />
+        </div>
+      </div>
+    </div>
+
+    <!-- <div class="row">
+      <div class="col">
+        <div class="form-group mb-4">
+          <label class="form-label">Location</label>
+          <input class="form-control" formControlName="location" readonly>
+        </div>
+      </div>
+    </div> -->
+  </form>
+  <!-- Actions -->
+  <div class="row">
+    <div class="col">
+      <button
+        type="button"
+        class="btn btn-outline-dark rounded-0 me-2"
+        (click)="goToEditAssetDialog()"
+      >
+        Edit Asset
+      </button>
+    </div>
+  </div>
+</div>

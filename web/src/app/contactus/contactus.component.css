@@ -1,0 +1,51 @@
+.login_container {
+  overflow: auto;
+    height: 100%;
+}
+.navbar
+{
+  background-color: white;
+}
+.logo_name {
+    width: 100px;
+    height: 100px;
+}
+.Assistance_text_field,
+.Contact_text_field {
+  display: flex;
+  align-items: center;
+}
+.container
+{
+  width:40%
+}
+.request_btn {
+  font-size: xx-large;
+  cursor: pointer !important;
+  margin-top: 5%;
+  padding: 20px;
+}
+footer
+{
+  font-size: 12px;
+}
+.trademark {
+  position: relative;
+}
+.trademark::after {
+  content: '®';
+  font-size: 0.7em;
+  position: absolute;
+  top: -0.4em;
+  right: -0.6em;
+}
+.navbar-brand
+{
+  position: relative;
+}
+.trademark-img {
+  position: absolute;
+  top: -8px;
+  right: -12px;
+  font-size: 0.9em;
+}

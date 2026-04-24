@@ -1,0 +1,278 @@
+<div class="main_container">
+  <div mat-dialog-title class="d-flex flex-row justify-content-between mt-4 ">
+    <span class="fs-5 ">
+      User Details</span>
+    <span mat-dialog-close style="float: right;"><mat-icon>close</mat-icon></span>
+  </div>
+
+  <mat-dialog-content class="mat-typography">
+
+    <form [formGroup]="signupForm">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="mb-3">
+            <div class="form-group mb-4">
+              <label for="firstName" class="form-label"><b>First Name</b></label>
+              <div class="form-group">
+                <input formControlName="firstName" type="firstName" class="form-control" id="firstName"
+                  aria-describedby="firstName" [(ngModel)]="firstName"
+                  [ngClass]="{ 'is-invalid': submitted && f['firstName'].errors }" readonly>
+                <div *ngIf="submitted && f['firstName'].errors" class="invalid-feedback">
+                  <div *ngIf="f['firstName'].errors['required']">First Name is required</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="exampleInputEmail1" class="form-label"><b>Last Name</b></label>
+            <div class="input-group">
+              <input formControlName="lastName" [(ngModel)]="lastName" type="email" class="form-control"
+                id="exampleInputEmail1" aria-describedby="lastName"
+                [ngClass]="{ 'is-invalid': submitted && f['lastName'].errors }" readonly>
+              <div *ngIf="submitted && f['lastName'].errors" class="invalid-feedback">
+                <div *ngIf="f['lastName'].errors['required']">Last Name is required</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12">
+          <label for="exampleInputEmail1" class="form-label"><b>Email Address</b></label>
+          <div class="mb-3 input-group">
+            <input type="email" id="email" [(ngModel)]="email" class="form-control" formControlName="email"
+              [ngClass]="{ 'is-invalid': submitted && f['email'].errors }" readonly>
+            <div *ngIf="submitted && f['email'].errors" class="invalid-feedback">
+              <div *ngIf="f['email'].errors['required']">Email is required</div>
+              <div *ngIf="f['email'].errors['email']">Invalid email format</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-6">
+          <label for="country" class="form-label"><b>Country</b></label>
+          <div class="mb-3 input-group">
+            <input type="country" id="country" [(ngModel)]="country" class="form-control" formControlName="country"
+           readonly>
+
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label for="city" class="form-label"><b>City</b></label>
+          <div class="mb-3 input-group">
+            <input type="city" id="city" [(ngModel)]="city" class="form-control" formControlName="city"
+           readonly>
+
+          </div>
+        </div>
+
+      </div>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="mobileNumber" class="form-label"><b>Mobile Number</b></label>
+            <div class="row">
+              <div class="col-md-3 countrycodeField">
+                <input type="text" class="form-control" formControlName="countryMobileCode" placeholder="Code" [(ngModel)]="countryMobileCode" readonly>
+              </div>
+              <div class="col-md-9">
+                <input type="text" class="form-control" formControlName="mobileNumber" [(ngModel)]="mobileNumber"
+                       [ngClass]="{ 'is-invalid': submitted && f['mobileNumber'].errors }"
+                       maxlength="20" placeholder="Mobile Number" readonly>
+                <div *ngIf="submitted && f['mobileNumber'].errors" class="invalid-feedback">
+                  <div *ngIf="f['mobileNumber'].errors['required'] || f['mobileNumber'].errors['whitespace']">Mobile number is required</div>
+                  <div *ngIf="f['mobileNumber'].errors['pattern']">Invalid mobile number format</div>
+                </div>
+              </div>
+            </div>
+            <!-- <div class="input-group">
+              <input type="text" id="mobileNumber" [(ngModel)]="mobileNumber" class="form-control"
+                formControlName="mobileNumber" [ngClass]="{ 'is-invalid': submitted && f['mobileNumber'].errors }" readonly>
+              <div *ngIf="submitted && f['mobileNumber'].errors" class="invalid-feedback">
+                <div *ngIf="f['mobileNumber'].errors['required']">Mobile number is required</div>
+                <div *ngIf="f['mobileNumber'].errors['pattern']">Invalid mobile number format</div>
+              </div>
+            </div> -->
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="jobTitle" class="form-label"><b>Job Title</b></label>
+            <div class="input-group">
+              <input type="jobTitle" [(ngModel)]="jobTitle" formControlName="jobTitle" class="form-control"
+                id="jobTitle" [ngClass]="{ 'is-invalid': submitted && f['jobTitle'].errors }" readonly>
+              <div *ngIf="submitted && f['jobTitle'].errors" class="invalid-feedback">
+                <div *ngIf="f['jobTitle'].errors['required']">Job Title is required</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <!-- <div class="col-md-6">
+          <div class="mb-3">
+            <label for="exampleInputEmail1" class="form-label"><b>Company Name*</b></label>
+            <div class="input-group">
+              <input type="lastName" [(ngModel)]="company" formControlName="company" class="form-control" id="lastName"
+                aria-describedby="emailHelp" [ngClass]="{ 'is-invalid': submitted && f['company'].errors }" maxlength="250">
+              <div *ngIf="submitted && f['company'].errors" class="invalid-feedback">
+                <div *ngIf="f['company'].errors['required']  || f['company'].errors['whitespace'] ">Company Name is required</div>
+              </div>
+            </div>
+          </div>
+        </div> -->
+        <div class="col-md-12">
+          <div class="mb-3">
+            <label for="lastName" class="form-label"><b>Company List*</b></label>
+            <div class="form-group">
+              <ng-select class="custom_select" formControlName="company" [(ngModel)]="company" [virtualScroll]="true"
+                [ngClass]="{ 'is-invalid': submitted && f['company'].errors }" >
+                <ng-option value="" disabled selected>--Select company--</ng-option>
+                <ng-option *ngFor="let CompanyList of CompanyList" [value]="CompanyList">
+                  {{CompanyList}}</ng-option>
+              </ng-select>
+
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="phoneNumber" class="form-label"><b>Application Permission*</b></label>
+            <div class="form-group">
+              <ng-select class="custom_select" formControlName="userRole" [(ngModel)]="userRole" [virtualScroll]="true"
+                [ngClass]="{ 'is-invalid': submitted && f['userRole'].errors }" >
+                <ng-option value="" disabled selected>--Select Permission--</ng-option>
+                <ng-option *ngFor="let UserRoleList of UserRoleList" [value]="UserRoleList.role">{{UserRoleList.roleName}}</ng-option>
+              </ng-select>
+              <div *ngIf="submitted && f['userRole'].errors" class="invalid-feedback">
+                <div *ngIf="f['userRole'].errors['required']">Application is required</div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="jobTitle" class="form-label"><b>Company Industry*</b></label>
+            <div class="form-group">
+              <ng-select class="custom_select" [(ngModel)]='userType' formControlName="userType" [virtualScroll]="true"
+                [ngClass]="{ 'is-invalid': submitted && f['userType'].errors }">
+                <ng-option value="" disabled selected>--Select Industry--</ng-option>
+                <ng-option *ngFor="let UserTypeList of UserTypeList" [value]="UserTypeList">{{UserTypeList}}</ng-option>
+              </ng-select>
+              <div *ngIf="submitted && f['userType'].errors" class="invalid-feedback">
+                <div *ngIf="f['userType'].errors['required']">Company Industry is required</div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row" *ngIf="isUserUpdateFlag">
+        <div class="col-md" >
+          <div class="form-check form-switch mb-4" >
+            <label class="form-check-label" for="flexSwitchCheckChecked">Active Status</label>
+            <input class="form-check-input" [formControl]="isActive" formControlName="isActive" type="checkbox"
+              [(ngModel)]="IsActive" (change)="activeUser($event);" role="switch" id="flexSwitchCheckChecked"
+               >
+          </div>
+        </div>
+        <div class="col-md" >
+          <div class="form-check form-switch mb-4" >
+            <label class="form-check-label" for="flexSwitchCheckChecked">Change Password</label>
+            <input class="form-check-input" [formControl]="changePassword" formControlName="changePassword" type="checkbox"
+              [(ngModel)]="ChangePassword" (change)="changePasswordClick($event);" role="switch" id="flexSwitchCheckChecked"
+               >
+          </div>
+        </div>
+      </div>
+      <div class="row" *ngIf="isChangePasswordFlag">
+        <div class="col">
+          <div class="mb-3">
+            <label for="newPassword" class="form-label">New Password*</label><br>
+              <div class="position-relative input-group mb-1 form-group">
+
+                <input 
+                maxlength="100"
+                [type]="showPassword ? 'text' : 'password'"
+                id="newPassword" class="form-control user_form_control password"
+                  formControlName="newPassword" [ngClass]="{ 'is-invalid': submitted && f['newPassword'].errors && f['newPassword'] }"
+                  placeholder="New Password"  maxlength="15">
+                  <span class="input-group-text custom">
+                    <i class="bx" [ngClass]="showPassword ? 'bx-show' : 'bx-hide'"
+                                      (click)="showPassword = !showPassword">
+                    </i>
+                    </span>
+                <div *ngIf="submitted && f['newPassword'].errors" class="invalid-feedback">
+
+                  <div *ngIf="f['newPassword'].errors['required'] || f['newPassword'].value===''"> New password is required</div>
+                  <div *ngIf="f['newPassword'].errors['minlength']">Password should be at least 8 characters long</div>
+                  <div *ngIf="f['newPassword'].errors['pattern']">Password should contain at least one uppercase letter,
+                    one lowercase letter, one symbol, and one number</div>
+                  <div *ngIf="f['newPassword'].errors['passwordMatch'] && f['newPassword'].value!==''">New Password cannot be the same as the old password.</div>
+
+                </div>
+
+              </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="mb-3">
+            <label for="confirmPassword" class="form-label">Confirm New Password*</label><br>
+              <div class="position-relative input-group mb-1 form-group">
+
+                <input 
+                maxlength="15"
+                [type]="showConfirmPassword ? 'text' : 'password'"
+                id="confirmPassword" class="form-control"
+                formControlName="confirmPassword"
+
+                  [ngClass]="{ 'is-invalid': submitted && f['confirmPassword'].errors }" placeholder="Confirm New Password">
+                  <span class="input-group-text custom">
+                    <i class="bx" [ngClass]="showConfirmPassword ? 'bx-show' : 'bx-hide'"
+                                      (click)="showConfirmPassword = !showConfirmPassword">
+                    </i>
+                  </span>
+                <div *ngIf="submitted && f['confirmPassword'].errors" class="invalid-feedback">
+
+                  <div *ngIf="f['confirmPassword'].errors['required']">Confirm Password is required</div>
+
+                  <div *ngIf="f['confirmPassword'].errors['passwordMismatch']">Password do not match</div>
+
+                </div>
+
+              </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+      </div>
+    </form>
+
+
+  </mat-dialog-content>
+
+  <mat-dialog-actions>
+    <div class="container-fluid">
+
+      <button type="button" class="btn btn-success rounded-0 action_btn me-2" *ngIf="!isUserUpdateFlag"
+        (click)="onApprove()">Approve</button>
+      <button type="button" class=" btn btn-danger rounded-0 action_btn me-2" *ngIf="!isUserUpdateFlag"
+        (click)="onRejectionClick()">Reject</button>
+
+      <button type="button" *ngIf="isUserUpdateFlag" class=" btn btn-info rounded-0 action_btn me-2"
+        (click)="submit()">Update</button>
+      <!-- <button type="button" *ngIf="isUserUpdateFlag" class="btn btn-dark rounded-0 action_btn me-2"
+        mat-dialog-close="">Cancel</button> -->
+
+    </div>
+
+  </mat-dialog-actions>
+
+
+</div>

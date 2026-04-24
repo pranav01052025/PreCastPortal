@@ -1,0 +1,253 @@
+::ng-deep html {
+  overflow: hidden;
+}
+
+mat-sidenav {
+  border-right: 1px solid black;
+  font-family: "Artifakt Element", sans-serif !important;
+
+  z-index: 0 !important;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  height: 100vh;
+}
+
+.example-container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+mat-sidenav-content {
+  height: 100vh;
+  background-color: #fff;
+
+}
+.version_text
+{
+  font-size: 12px;
+}
+.menu-button {
+  transition: 300ms ease-in-out;
+  transform: rotate(0deg);
+}
+
+.menu-button.rotated {
+  transform: rotate(180deg);
+}
+
+.submenu {
+  overflow-y: hidden;
+  transition: transform 300ms ease;
+  transform: scaleY(0);
+  transform-origin: top;
+  padding-left: 30px;
+
+}
+
+.submenu.expanded {
+  transform: scaleY(1);
+}
+
+.profile_container {
+  position: fixed;
+  bottom: 0%;
+  width: -webkit-fill-available;
+}
+
+.example-container .profile_container img {
+  height: 30px;
+  width: 30px;
+  border-radius: 50%;
+}
+
+.img_name {
+  max-height: 5rem;
+}
+
+.action_btn button {
+  font-size: 20px;
+  top: 613px;
+  left: 438px;
+  width: 200px;
+  height: 50px;
+  margin-left: 20px;
+}
+
+.notification-menu li {
+  margin-bottom: 10px;
+  width: 100%;
+}
+
+.avatar-info {
+  display: flex;
+  width: 100%;
+}
+
+.noti_text {
+  width: 100%;
+}
+
+.avatar {
+  border: 1px solid gray;
+  height: 60px;
+  width: 60px;
+  padding: auto;
+  text-align: center;
+}
+
+.avatar-img {
+  height: 60px;
+  width: 60px;
+
+
+}
+
+h3 {
+  margin: 0px;
+}
+
+.comment-box {
+  width: 85%;
+  resize: vertical;
+  padding: 5px;
+  height: 30px;
+}
+
+
+.comments {
+  border: 1px solid gray;
+  width: 80%;
+  padding: 5px;
+
+}
+
+.comment-container {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.send-button {
+  margin-left: 10px;
+  border: none;
+  background-color: #fff;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+  background-color: #fff;
+  margin: 10% auto;
+  padding: 20px;
+  border: 1px solid #888;
+  width: 100%;
+  max-width: 800px;
+}
+
+.notification-menu {
+  list-style-type: none;
+  padding: 0;
+}
+
+.button-border {
+  border: solid 1px rgb(53, 50, 50);
+  border-radius: 20px;
+  width: 150px
+}
+
+.attachment-data {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+
+.example-container .example-sidenav mat-nav-list mat-list-item img {
+  height: 24px;
+  width: 24px;
+
+}
+
+.example-container .example-sidenav mat-nav-list mat-list-item span {
+  font-family: "Artifakt Element", sans-serif !important;
+
+}
+
+
+#version{
+  position: fixed;
+  margin-bottom: 10px;
+  margin-left: 5px;
+  bottom: 0;
+}
+.trademark
+{
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  font-size: 0.8em;
+}
+.trademark-img {
+  position: absolute;
+  top: -8px;
+  right: -13px;
+  font-size: 0.9em;
+
+}
+.logo-container
+{
+    position: relative;
+}
+
+.logo_name {
+    width: 100px;
+    height: 100px;
+}
+
+@media only screen and (max-width: 600px) {
+
+*{
+  margin: 0;
+  padding: 0;
+}
+}
+@media only screen and (max-width: 600px) {
+  mat-sidenav {
+    height: 100%;
+    width: 70%;
+    position: fixed;
+    z-index: 1000;
+    background-color: #fff;
+  }
+
+  mat-sidenav-content {
+    margin-left: 70%;
+  }
+}
+mat-nav-list {
+  overflow-y: auto;
+  flex-grow: 1;
+  max-height: calc(100vh - 100px);
+}
+
+@media only screen and (max-height: 600px) {
+  mat-nav-list {
+    max-height: calc(100vh - 100px);
+  }
+}
+
+.matlistdata{
+  padding: 0.7rem;
+}

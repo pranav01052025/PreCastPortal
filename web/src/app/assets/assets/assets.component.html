@@ -1,0 +1,252 @@
+<app-loader></app-loader>
+<div class="main_container">
+  <div class="top_Action_container container-fluid">
+    <span>
+      <button
+        type="button"
+        class="btn btn-outline-dark rounded-0 fs-4 me-2 bi-plus"
+        (click)="openDialog()"
+        *ngIf="userRole !== 'User'"
+      >
+        Create New Asset
+      </button>
+    </span>
+  </div>
+  <hr />
+
+  <div class="container-fluid">
+    <div class="card shadow mb-3">
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-3">
+            <div class="form-group mb-4 cursor-pointer">
+              <span class="fs-4 bi bi-list" (click)="toggleGlobalSearch()"
+                ><b> Global Search </b></span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="isGlobalSearch">
+          <div class="row">
+            <div class="col-md-3">
+              <div class="form-group mb-2">
+                <label for="assetname" class="form-label"
+                  ><b>Asset Name</b></label
+                >
+                <input
+                  class="form-control"
+                  type="text"
+                  id="assetName"
+                  [(ngModel)]="filter.assetName"
+                  placeholder="Enter Asset Name"
+                />
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="form-group mb-2">
+                <label for="category" class="form-label"
+                  ><b>Asset Category</b></label
+                >
+                <ng-select
+                  class="custom_select"
+                  [virtualScroll]="true"
+                  [(ngModel)]="filter.category"
+                  (change)="onCategoryChange($event)"
+                >
+                  <ng-option value="" disabled selected
+                    >Select Category</ng-option
+                  >
+                  <ng-option
+                    *ngFor="let category of categoryList"
+                    [value]="category.assetCategoryId"
+                    >{{ category.assetCategoryName }}</ng-option
+                  >
+                </ng-select>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="form-group mb-2">
+                <label for="subcategory" class="form-label"
+                  ><b>Subcategory</b></label
+                >
+                <ng-select
+                  class="custom_select"
+                  [virtualScroll]="true"
+                  [(ngModel)]="filter.subCategory"
+                >
+                  <ng-option value="" disabled selected
+                    >Select Subcategory</ng-option
+                  >
+                  <ng-option
+                    *ngFor="let subcat of subCategoryList"
+                    [value]="subcat.assetSubCategoryId"
+                    >{{ subcat.assetSubCategoryName }}</ng-option
+                  >
+                </ng-select>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="form-group mb-2">
+                <label class="form-label"><b>Asset Type</b></label>
+                <ng-select
+                  class="custom_select"
+                  [virtualScroll]="true"
+                  [(ngModel)]="filter.assetType"
+                >
+                  <ng-option value="" disabled selected
+                    >Select Asset Type</ng-option
+                  >
+                  <ng-option
+                    *ngFor="let type of assetTypeList"
+                    [value]="type.assetTypeId"
+                  >
+                    {{ type.assetTypeName }}
+                  </ng-option>
+                </ng-select>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col">
+              <button
+                type="button"
+                class="btn btn-outline-dark rounded-0 me-2"
+                (click)="getAllAssetFilters(true)"
+              >
+                Apply
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-dark rounded-0 me-2"
+                (click)="ResetData()"
+              >
+                Reset
+              </button>
+              <button
+                class="btn btn-outline-success rounded-0 me-2"
+                (click)="exportExcel()"
+              >
+                Export To Excel
+              </button>
+              <button
+                class="btn btn-outline-success rounded-0 text-nowrap"
+                (click)="exportPdf()"
+              >
+                Export To PDF
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card shadow mb-4 mt-4">
+      <div class="card-header">
+        <b>Assets List</b>
+      </div>
+      <div class="table-responsive mt-0">
+        <div class="table-container">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <!-- <th (click)="sort('id')">Sr. No.</th> -->
+                <th (click)="sort('assetName')">
+                  Asset Name
+                  <i
+                    class="bi-arrow-down-up"
+                    [ngClass]="getSortClass('assetName')"
+                  ></i>
+                </th>
+
+                <th (click)="sort('assetCategoryName')">
+                  Category
+                  <i
+                    class="bi-arrow-down-up"
+                    [ngClass]="getSortClass('assetCategoryName')"
+                  ></i>
+                </th>
+                <th (click)="sort('assetSubCategoryName')">
+                  Subcategory
+                  <i
+                    class="bi-arrow-down-up"
+                    [ngClass]="getSortClass('assetSubCategoryName')"
+                  ></i>
+                </th>
+                <th (click)="sort('assetDescription')">
+                  Description
+                  <i
+                    class="bi-arrow-down-up"
+                    [ngClass]="getSortClass('assetDescription')"
+                  ></i>
+                </th>
+                <th (click)="sort('assetTypeName')">
+                  Asset Type
+                  <i
+                    class="bi-arrow-down-up"
+                    [ngClass]="getSortClass('assetTypeName')"
+                  ></i>
+                </th>
+
+                <!-- <th (click)="sort('status')">Status
+                  <i class="bi-arrow-down-up" [ngClass]="getSortClass('status')"></i>
+                </th> -->
+              </tr>
+            </thead>
+
+            <tbody>
+              <ng-container
+                *ngIf="assetData && assetData.length > 0; else noDataTemplate"
+              >
+                <tr
+                  *ngFor="
+                    let asset of filteredAssets
+                      | paginate
+                        : {
+                            itemsPerPage: pageSize,
+                            currentPage: page,
+                            totalItems: totalItems,
+                          };
+                    trackBy: trackById
+                  "
+                >
+                  <td class="cursor-pointer">
+                    <a class="asset-link" (click)="goToDetails(asset)">{{
+                      asset.assetName
+                    }}</a>
+                  </td>
+                  <td>{{ asset.assetCategoryName }}</td>
+                  <td>{{ asset.assetSubCategoryName }}</td>
+                  <td>{{ asset.assetDescription }}</td>
+                  <td>{{ asset.assetTypeName }}</td>
+                  <!-- <td>
+                    <span [ngClass]="{
+                  'text-success': asset.status === 'Active',
+                  'text-danger': asset.status === 'Inactive'
+                }">
+                      {{ asset.status }}
+                    </span>
+                  </td> -->
+                </tr>
+              </ng-container>
+            </tbody>
+            <ng-template #noDataTemplate>
+              <tr>
+                <td colspan="11" class="text-center rowData">
+                  No Records To Show
+                </td>
+              </tr>
+            </ng-template>
+          </table>
+          <div class="mt-2">
+            <pagination-controls
+              (pageChange)="onPageChange($event)"
+              totalItems="totalItems"
+              itemsPerPage="pageSize"
+            ></pagination-controls>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

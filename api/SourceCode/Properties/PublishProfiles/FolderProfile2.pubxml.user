@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+https://go.microsoft.com/fwlink/?LinkID=208121.
+-->
+<Project>
+  <PropertyGroup>
+    <_PublishTargetUrl>D:\Project_Data\silvershore\silvershore\Publish\API1</_PublishTargetUrl>
+    <History>True|2025-07-14T10:34:32.3243649Z||;True|2025-07-14T15:25:55.7443595+05:30||;True|2025-07-09T23:18:44.4045041+05:30||;True|2025-07-09T09:47:27.4829544+05:30||;True|2025-07-07T11:47:55.5887511+05:30||;False|2025-07-07T11:47:36.7370052+05:30||;True|2023-09-05T15:05:02.1492446+05:30||;False|2023-09-05T15:04:49.9638711+05:30||;True|2023-09-03T22:39:03.0588915+05:30||;</History>
+    <LastFailureDetails />
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,561 @@
+<app-loader></app-loader>
+<div class="main_container">
+  <div class="top_Action_container container-fluid">
+    <span>
+      <button
+        type="button"
+        class="btn btn-outline-dark rounded-0 fs-4 me-2 bi-plus"
+        (click)="openTaskModal()"
+      >
+        Create New Task
+      </button>
+    </span>
+    <span>
+      <mat-form-field appearance="outline" class="mx-4">
+        <mat-select
+          placeholder="Select Project"
+          required
+          (selectionChange)="onStatusChange($event)"
+          [(ngModel)]="selectedProjectId"
+        >
+          <mat-option value="" disabled>Select Project</mat-option>
+          <mat-option
+            *ngFor="let project of projects"
+            [value]="project.projectId"
+          >
+            {{ project.projectName }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </span>
+  </div>
+  <hr />
+
+  <div class="container-fluid global-search-container">
+    <div class="card shadow mb-3">
+      <div class="card-body">
+        <div class="row">
+          <div class="col">
+            <div class="form-group mb-4 cursor-pointer">
+              <span class="fs-4 bi bi-list" (click)="toggleFilter()"
+                ><b> Global Search </b></span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="showFilterDiv">
+          <div class="row">
+            <div class="col-md-3">
+              <div class="form-group mb-2">
+                <label class="form-label">Title</label>
+                <input class="form-control" [(ngModel)]="filterData.task" />
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="form-group mb-2">
+                <label class="form-label">Task Description</label>
+                <input
+                  class="form-control"
+                  [(ngModel)]="filterData.taskDescription"
+                />
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="form-group mb-2">
+                <label class="form-label">Assigned User</label>
+                <ng-select
+                  class="custom_select"
+                  [(ngModel)]="filterData.assignedTo"
+                  placeholder="Select Assigned User"
+                  required
+                >
+                  <ng-option value="" selected>Select Assigned User</ng-option>
+                  <ng-option
+                    *ngFor="let person of users"
+                    [value]="person.userId"
+                  >
+                    {{ person.firstName + " " + person.lastName }}
+                  </ng-option>
+                </ng-select>
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="form-group mb-2">
+                <label class="form-label">Assigned User</label>
+                <ng-select
+                  [(ngModel)]="filterData.priority"
+                  placeholder="Select Priority"
+                  required
+                >
+                  <ng-option value="" selected>Select Priority</ng-option>
+                  <ng-option value="Low">Low</ng-option>
+                  <ng-option value="Medium">Medium</ng-option>
+                  <ng-option value="High">High</ng-option>
+                  <ng-option value="Urgent">Urgent</ng-option>
+                </ng-select>
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="form-group mb-2">
+                <label class="form-label">Start Date</label>
+                <input
+                  type="date"
+                  class="form-control"
+                  [(ngModel)]="filterData.startDate"
+                  name="startDate"
+                  #startDate="ngModel"
+                  required
+                />
+                <div
+                  class="text-danger"
+                  *ngIf="startDate.invalid && startDate.touched"
+                >
+                  Please enter a valid date.
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="form-group mb-2">
+                <label class="form-label">End Date</label>
+                <input
+                  type="date"
+                  class="form-control"
+                  [(ngModel)]="filterData.endDate"
+                  name="endDate"
+                  #endDate="ngModel"
+                  required
+                />
+                <div
+                  class="text-danger"
+                  *ngIf="endDate.invalid && endDate.touched"
+                >
+                  Please enter a valid date.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col">
+              <button
+                type="button"
+                class="btn btn-outline-dark rounded-0 me-2"
+                (click)="getFilterData()"
+              >
+                Apply
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-dark rounded-0 me-2"
+                (click)="resetFilter()"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="main_container mt-2">
+  <!-- <mat-toolbar class="toolbar mat-elevation-z2">
+    <span>
+      <span class="title">Tasks</span>
+      <mat-form-field appearance="outline" class="mx-4">
+        <mat-select
+          placeholder="Select Project"
+          required
+          (selectionChange)="onStatusChange($event)"
+          [(ngModel)]="selectedProjectId"
+        >
+          <mat-option value="" disabled>Select Project</mat-option>
+          <mat-option
+            *ngFor="let project of projects"
+            [value]="project.projectId"
+          >
+            {{ project.projectName }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </span>
+    <span class="action-container">
+      <button
+        mat-stroked-button
+        class="btn-margin-right"
+        (click)="toggleFilter()"
+      >
+        <mat-icon>filter_list</mat-icon>Filter
+      </button>
+      <button
+        mat-stroked-button
+        class="btn-margin-right"
+        (click)="openTaskModal()"
+      >
+        <mat-icon>add</mat-icon>Add Task
+      </button>
+    
+    </span>
+  </mat-toolbar> -->
+
+  <!-- <div class="filter-div">
+    <div *ngIf="showFilterDiv"> -->
+  <!-- Filter Inputs -->
+  <!-- <div class="filter-fields">
+        <mat-form-field appearance="outline" class="mb-2">
+          <mat-label>Title</mat-label>
+          <input matInput [(ngModel)]="filterData.task" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="mb-2">
+          <mat-label>Task Description</mat-label>
+          <input matInput [(ngModel)]="filterData.taskDescription" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="mb-2">
+          <mat-select
+            [(ngModel)]="filterData.assignedTo"
+            placeholder="Select Assigned User"
+            required
+          >
+            <mat-option value="" selected>Select Assigned User</mat-option>
+            <mat-option *ngFor="let person of users" [value]="person.userId">
+              {{ person.firstName + " " + person.lastName }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field> -->
+
+  <!-- <mat-form-field appearance="outline" class="mb-2">
+          <mat-select [(ngModel)]="filterData.status" placeholder="Select Status" required>
+            <mat-option value="" selected>Select Status</mat-option>
+            <mat-option value="Not started">Not Started</mat-option>
+            <mat-option value="In progress">In Progress</mat-option>
+            <mat-option value="Completed">Completed</mat-option>
+            <mat-option value="On hold">On Hold</mat-option>
+            <mat-option value="Canceled">Canceled</mat-option>
+          </mat-select>
+        </mat-form-field> -->
+
+  <!-- <mat-form-field appearance="outline" class="mb-2">
+          <mat-select
+            [(ngModel)]="filterData.priority"
+            placeholder="Select Priority"
+            required
+          >
+            <mat-option value="" selected>Select Priority</mat-option>
+            <mat-option value="Low">Low</mat-option>
+            <mat-option value="Medium">Medium</mat-option>
+            <mat-option value="High">High</mat-option>
+            <mat-option value="Urgent">Urgent</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="mb-2">
+          <mat-label>Start Date</mat-label>
+          <input
+            matInput
+            [matDatepicker]="startDatePicker"
+            [(ngModel)]="filterData.startDate"
+            (keydown)="blockSpecialChars($event)"
+            #startDate="ngModel"
+            name="startDate"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="startDatePicker"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #startDatePicker></mat-datepicker>
+          <mat-error *ngIf="startDate.invalid">
+            Please enter a valid date.
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="mb-2">
+          <mat-label>End Date</mat-label>
+          <input
+            matInput
+            [matDatepicker]="endDatePicker"
+            [(ngModel)]="filterData.endDate"
+            (keydown)="blockSpecialChars($event)"
+            #endDate="ngModel"
+            name="endDate"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="endDatePicker"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #endDatePicker></mat-datepicker>
+
+          <mat-error *ngIf="endDate.invalid">
+            Please enter a valid date.
+          </mat-error>
+        </mat-form-field>
+
+        <div
+          class="button-group d-flex justify-content-center align-items-center gap-3"
+        >
+          <button
+            class="btn btn-outline-dark rounded-0 me-2"
+            (click)="getFilterData()"
+          >
+            Apply
+          </button>
+          <button
+            class="btn btn-outline-dark rounded-0 me-2"
+            (click)="resetFilter()"
+          >
+            Reset
+          </button>
+        </div>
+      </div>
+    </div>
+  </div> -->
+
+  <div class="board gap-2" [ngStyle]="{ height: getHeight() }">
+    <!-- Not Started (To-Do) Lane -->
+    <div
+      class="lane lane-1"
+      cdkDropList
+      #todo="cdkDropList"
+      [cdkDropListData]="toDoList"
+      [cdkDropListConnectedTo]="[inProgress, done, onHold, cancelled]"
+      (cdkDropListDropped)="drop($event)"
+      id="todo"
+    >
+      <div class="heading todo">Not Started</div>
+      <hr />
+      <div class="task-container">
+        <div
+          *ngFor="let item of toDoList; let ii = index"
+          class="task"
+          [ngClass]="{
+            overdueTask: isEndDateExceeded(item),
+            inProgressTask:
+              isStartDateExceeded(item) && !isEndDateExceeded(item),
+            beforeDateTask: !isStartDateExceeded(item),
+          }"
+          cdkDrag
+          [cdkDragData]="item"
+        >
+          <div class="card">
+            <div class="card-body" (click)="viewData(item)">
+              <div>
+                <p class="card-text">{{ item.task }}</p>
+                <span class="card-text task-enddate mt-1"
+                  >End Date : {{ item.endDate | date: "MM/dd/yyyy" }}</span
+                >
+              </div>
+              <p class="task-footer">
+                <i
+                  class="bi bi-pencil fw-bold text-primary"
+                  (click)="onEditClick(item); $event.stopPropagation()"
+                ></i>
+                <i
+                  class="bi bi-trash fw-bold text-danger"
+                  (click)="trash(item.id); $event.stopPropagation()"
+                ></i>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- In Progress Lane -->
+    <div
+      class="lane lane-2"
+      cdkDropList
+      #inProgress="cdkDropList"
+      [cdkDropListData]="inProgressList"
+      [cdkDropListConnectedTo]="[todo, done, onHold, cancelled]"
+      (cdkDropListDropped)="drop($event)"
+      id="inProgress"
+    >
+      <div class="heading doing">In Progress</div>
+      <hr />
+      <div class="task-container">
+        <div
+          *ngFor="let item of inProgressList; let ii = index"
+          class="task"
+          [ngClass]="{
+            overdueTask: isEndDateExceeded(item),
+            inProgressTask:
+              isStartDateExceeded(item) && !isEndDateExceeded(item),
+            beforeDateTask: !isStartDateExceeded(item),
+          }"
+          cdkDrag
+          [cdkDragData]="item"
+        >
+          <div class="card">
+            <div class="card-body" (click)="viewData(item)">
+              <div>
+                <p class="card-text">{{ item.task }}</p>
+                <span class="card-text task-enddate mt-1"
+                  >End Date : {{ item.endDate | date: "MM/dd/yyyy" }}</span
+                >
+              </div>
+              <p class="task-footer">
+                <i
+                  class="bi bi-pencil fw-bold text-primary"
+                  (click)="onEditClick(item); $event.stopPropagation()"
+                ></i>
+                <i
+                  class="bi bi-trash fw-bold text-danger"
+                  (click)="trash(item.id); $event.stopPropagation()"
+                ></i>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- On Hold Lane -->
+    <div
+      class="lane lane-4"
+      cdkDropList
+      #onHold="cdkDropList"
+      [cdkDropListData]="onHoldList"
+      [cdkDropListConnectedTo]="[todo, inProgress, done, cancelled]"
+      (cdkDropListDropped)="drop($event)"
+      id="onHold"
+    >
+      <div class="heading onhold">On Hold</div>
+      <hr />
+      <div class="task-container">
+        <div
+          *ngFor="let item of onHoldList; let ii = index"
+          class="task"
+          [ngClass]="{
+            overdueTask: isEndDateExceeded(item),
+            inProgressTask:
+              isStartDateExceeded(item) && !isEndDateExceeded(item),
+            beforeDateTask: !isStartDateExceeded(item),
+          }"
+          cdkDrag
+          [cdkDragData]="item"
+        >
+          <div class="card">
+            <div class="card-body" (click)="viewData(item)">
+              <div>
+                <p class="card-text">{{ item.task }}</p>
+                <span class="card-text task-enddate mt-1"
+                  >End Date : {{ item.endDate | date: "MM/dd/yyyy" }}</span
+                >
+                <!-- [ngClass]="{'overdue': item.endDate < todayDate}" -->
+              </div>
+              <p class="task-footer">
+                <i
+                  class="bi bi-pencil fw-bold text-primary"
+                  (click)="onEditClick(item); $event.stopPropagation()"
+                ></i>
+                <i
+                  class="bi bi-trash fw-bold text-danger"
+                  (click)="trash(item.id); $event.stopPropagation()"
+                ></i>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Completed (Done) Lane -->
+    <div
+      class="lane lane-3"
+      cdkDropList
+      #done="cdkDropList"
+      [cdkDropListData]="doneList"
+      [cdkDropListConnectedTo]="[todo, inProgress, onHold, cancelled]"
+      (cdkDropListDropped)="drop($event)"
+      id="done"
+    >
+      <div class="heading done">Completed</div>
+      <hr />
+      <div class="task-container">
+        <!-- [ngClass]="{
+          priorityUrgent: item.priority == 'Urgent',
+          priorityHigh: item.priority == 'High',
+          priorityMedium: item.priority == 'Medium',
+          priorityLow: item.priority == 'Low'
+        }" -->
+        <div
+          *ngFor="let item of doneList; let ii = index"
+          class="task"
+          cdkDrag
+          [cdkDragData]="item"
+        >
+          <div class="card">
+            <div class="card-body" (click)="viewData(item)">
+              <div>
+                <p class="card-text">{{ item.task }}</p>
+                <span class="card-text task-enddate mt-1"
+                  >End Date : {{ item.endDate | date: "MM/dd/yyyy" }}</span
+                >
+              </div>
+              <p class="task-footer">
+                <i
+                  class="bi bi-pencil fw-bold text-primary"
+                  (click)="onEditClick(item); $event.stopPropagation()"
+                ></i>
+                <i
+                  class="bi bi-trash fw-bold text-danger"
+                  (click)="trash(item.id); $event.stopPropagation()"
+                ></i>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cancelled Lane -->
+    <div
+      class="lane lane-5"
+      cdkDropList
+      #cancelled="cdkDropList"
+      [cdkDropListData]="cancelledList"
+      [cdkDropListConnectedTo]="[todo, inProgress, done, onHold]"
+      (cdkDropListDropped)="drop($event)"
+      id="cancelled"
+    >
+      <div class="heading cancelled">Cancelled</div>
+      <hr />
+      <div class="task-container">
+        <div
+          *ngFor="let item of cancelledList; let ii = index"
+          class="task"
+          cdkDrag
+          [cdkDragData]="item"
+        >
+          <div class="card">
+            <div class="card-body" (click)="viewData(item)">
+              <div>
+                <p class="card-text">{{ item.task }}</p>
+                <span class="card-text task-enddate mt-1"
+                  >End Date : {{ item.endDate | date: "MM/dd/yyyy" }}</span
+                >
+              </div>
+              <p class="task-footer">
+                <i
+                  class="bi bi-pencil fw-bold text-primary"
+                  (click)="onEditClick(item); $event.stopPropagation()"
+                ></i>
+                <i
+                  class="bi bi-trash fw-bold text-danger"
+                  (click)="trash(item.id); $event.stopPropagation()"
+                ></i>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

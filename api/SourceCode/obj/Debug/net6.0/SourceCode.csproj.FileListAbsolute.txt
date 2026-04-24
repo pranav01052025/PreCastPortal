@@ -1,0 +1,400 @@
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\appsettings.Development.json
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\archinet_header_logo.png
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\archinet_logo.png
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\Archinet_Operational_Guidelines.pdf
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\EL_logo.png
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\Eurolever.png
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\EuroleverText.jpg
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\EuroLever_Image.png
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\footer.png
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\header.jpg
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\header.png
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\Imagenotavailable.png
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\internal-use-only.png
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\iso-seal.png
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\new_ss_logo.jpg
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\reviewed-by-client.png
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\SilverShore_Logo.png
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\SUPERSEDED.png
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Fonts\NotoSans-Regular.ttf
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\Archinet_Logo2711.png
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\Blank.png
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\Commercial.png
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\Currency\Bahrain Dinar.jpg
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\Currency\Dirham.png
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\Currency\Kuwait Dinar.png
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\Currency\Saudi Riyal.png
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\Education.png
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\FloorPlan.jpg
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\HealthCare.png
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\Hospitality.png
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\ProductImage.png
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\ProjectLogo.jpg
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\PublicBuilding.png
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\Residential.png
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\Retail.png
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\ss_logo.jpg
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\UserLogo.png
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\RevitAddIn\Archinet Plug-in for Revit 2021.exe
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\RevitAddIn\Archinet Plug-in for Revit 2022.exe
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\RevitAddIn\Archinet Plug-in for Revit 2023.exe
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\RevitAddIn\Archinet Plug-in for Revit 2024.exe
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\RevitAddIn\Archinet Plug-in for Revit 2025.exe
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\SourceCode.staticwebassets.endpoints.json
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\SourceCode.exe
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\SourceCode.deps.json
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\SourceCode.runtimeconfig.json
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\SourceCode.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\SourceCode.pdb
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\BouncyCastle.Cryptography.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\CsvHelper.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Humanizer.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\itextsharp.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\MailKit.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\System.Net.Http.Formatting.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.EntityFrameworkCore.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.EntityFrameworkCore.Design.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.EntityFrameworkCore.Relational.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.Extensions.Caching.Abstractions.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.Extensions.Caching.Memory.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.Extensions.Configuration.Abstractions.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.Extensions.DependencyInjection.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.Extensions.DependencyModel.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.Extensions.Logging.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.Extensions.Logging.Abstractions.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.Extensions.Options.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.Extensions.PlatformAbstractions.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.Extensions.Primitives.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.IdentityModel.JsonWebTokens.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.IdentityModel.Logging.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.IdentityModel.Protocols.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.IdentityModel.Tokens.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.OpenApi.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.Win32.SystemEvents.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\MimeKit.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Mono.TextTemplating.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Nancy.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\netDxf.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Newtonsoft.Json.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Newtonsoft.Json.Bson.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Npgsql.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Npgsql.EntityFrameworkCore.PostgreSQL.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\SMSGlobal.api.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Swashbuckle.AspNetCore.Swagger.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\System.CodeDom.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\System.Configuration.ConfigurationManager.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\System.Drawing.Common.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\System.Formats.Asn1.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\System.IdentityModel.Tokens.Jwt.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\System.Security.Cryptography.Pkcs.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\System.Security.Cryptography.ProtectedData.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\System.Security.Permissions.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\System.Text.Encodings.Web.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\System.Text.Json.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\System.Windows.Extensions.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\runtimes\win\lib\netcoreapp3.0\Microsoft.Win32.SystemEvents.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\runtimes\unix\lib\netcoreapp3.0\System.Drawing.Common.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\runtimes\win\lib\netcoreapp3.0\System.Drawing.Common.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\runtimes\win\lib\net6.0\System.Security.Cryptography.Pkcs.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\runtimes\win\lib\netstandard2.0\System.Security.Cryptography.ProtectedData.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\runtimes\browser\lib\net6.0\System.Text.Encodings.Web.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\runtimes\win\lib\netcoreapp3.0\System.Windows.Extensions.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\obj\Debug\net6.0\SourceCode.csproj.AssemblyReference.cache
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\obj\Debug\net6.0\rpswa.dswa.cache.json
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\obj\Debug\net6.0\SourceCode.GeneratedMSBuildEditorConfig.editorconfig
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\obj\Debug\net6.0\SourceCode.AssemblyInfoInputs.cache
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\obj\Debug\net6.0\SourceCode.AssemblyInfo.cs
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\obj\Debug\net6.0\SourceCode.csproj.CoreCompileInputs.cache
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\obj\Debug\net6.0\SourceCode.MvcApplicationPartsAssemblyInfo.cs
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\obj\Debug\net6.0\SourceCode.MvcApplicationPartsAssemblyInfo.cache
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\obj\Debug\net6.0\rjimswa.dswa.cache.json
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\obj\Debug\net6.0\rjsmrazor.dswa.cache.json
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\obj\Debug\net6.0\rjsmcshtml.dswa.cache.json
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\obj\Debug\net6.0\scopedcss\bundle\SourceCode.styles.css
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\obj\Debug\net6.0\staticwebassets.build.json
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\obj\Debug\net6.0\staticwebassets.build.json.cache
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\obj\Debug\net6.0\staticwebassets.development.json
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\obj\Debug\net6.0\staticwebassets.build.endpoints.json
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\obj\Debug\net6.0\SourceCode.csproj.Up2Date
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\obj\Debug\net6.0\SourceCode.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\obj\Debug\net6.0\refint\SourceCode.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\obj\Debug\net6.0\SourceCode.pdb
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\obj\Debug\net6.0\SourceCode.genruntimeconfig.cache
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\obj\Debug\net6.0\ref\SourceCode.dll
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\bin\Debug\net6.0\appsettings.json
+D:\SilverShore\Silver_Shore_Build\silvershore\SourceCode\api\SourceCode\obj\Debug\net6.0\staticwebassets.upToDateCheck.txt
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\appsettings.Development.json
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\appsettings.json
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\archinet_header_logo.png
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\archinet_logo.png
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\Archinet_Operational_Guidelines.pdf
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\EL_logo.png
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\Eurolever.png
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\EuroleverText.jpg
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\EuroLever_Image.png
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\footer.png
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\header.jpg
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\header.png
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\Imagenotavailable.png
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\internal-use-only.png
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\iso-seal.png
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\new_ss_logo.jpg
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\reviewed-by-client.png
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\SilverShore_Logo.png
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\SUPERSEDED.png
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Fonts\NotoSans-Regular.ttf
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\Archinet_Logo2711.png
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\Blank.png
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\Commercial.png
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\Currency\Bahrain Dinar.jpg
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\Currency\Dirham.png
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\Currency\Kuwait Dinar.png
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\Currency\Saudi Riyal.png
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\Education.png
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\FloorPlan.jpg
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\HealthCare.png
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\Hospitality.png
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\ProductImage.png
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\ProjectLogo.jpg
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\PublicBuilding.png
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\Residential.png
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\Retail.png
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\ss_logo.jpg
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Assets\Images\UserLogo.png
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\SourceCode.staticwebassets.endpoints.json
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\SourceCode.exe
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\SourceCode.deps.json
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\SourceCode.runtimeconfig.json
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\SourceCode.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\SourceCode.pdb
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\BouncyCastle.Cryptography.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\CsvHelper.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Humanizer.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\itextsharp.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\MailKit.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\System.Net.Http.Formatting.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.EntityFrameworkCore.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.EntityFrameworkCore.Design.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.EntityFrameworkCore.Relational.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.Extensions.Caching.Abstractions.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.Extensions.Caching.Memory.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.Extensions.Configuration.Abstractions.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.Extensions.DependencyInjection.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.Extensions.DependencyModel.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.Extensions.Logging.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.Extensions.Logging.Abstractions.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.Extensions.Options.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.Extensions.PlatformAbstractions.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.Extensions.Primitives.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.IdentityModel.JsonWebTokens.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.IdentityModel.Logging.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.IdentityModel.Protocols.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.IdentityModel.Tokens.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.OpenApi.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Microsoft.Win32.SystemEvents.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\MimeKit.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Mono.TextTemplating.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Nancy.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\netDxf.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Newtonsoft.Json.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Newtonsoft.Json.Bson.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Npgsql.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Npgsql.EntityFrameworkCore.PostgreSQL.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\SMSGlobal.api.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Swashbuckle.AspNetCore.Swagger.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\System.CodeDom.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\System.Configuration.ConfigurationManager.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\System.Drawing.Common.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\System.Formats.Asn1.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\System.IdentityModel.Tokens.Jwt.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\System.Security.Cryptography.Pkcs.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\System.Security.Cryptography.ProtectedData.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\System.Security.Permissions.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\System.Text.Encodings.Web.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\System.Text.Json.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\System.Windows.Extensions.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\runtimes\win\lib\netcoreapp3.0\Microsoft.Win32.SystemEvents.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\runtimes\unix\lib\netcoreapp3.0\System.Drawing.Common.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\runtimes\win\lib\netcoreapp3.0\System.Drawing.Common.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\runtimes\win\lib\net6.0\System.Security.Cryptography.Pkcs.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\runtimes\win\lib\netstandard2.0\System.Security.Cryptography.ProtectedData.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\runtimes\browser\lib\net6.0\System.Text.Encodings.Web.dll
+D:\Shared_Component\SourceCode\api\SourceCode\bin\Debug\net6.0\runtimes\win\lib\netcoreapp3.0\System.Windows.Extensions.dll
+D:\Shared_Component\SourceCode\api\SourceCode\obj\Debug\net6.0\SourceCode.csproj.AssemblyReference.cache
+D:\Shared_Component\SourceCode\api\SourceCode\obj\Debug\net6.0\rpswa.dswa.cache.json
+D:\Shared_Component\SourceCode\api\SourceCode\obj\Debug\net6.0\SourceCode.GeneratedMSBuildEditorConfig.editorconfig
+D:\Shared_Component\SourceCode\api\SourceCode\obj\Debug\net6.0\SourceCode.AssemblyInfoInputs.cache
+D:\Shared_Component\SourceCode\api\SourceCode\obj\Debug\net6.0\SourceCode.AssemblyInfo.cs
+D:\Shared_Component\SourceCode\api\SourceCode\obj\Debug\net6.0\SourceCode.csproj.CoreCompileInputs.cache
+D:\Shared_Component\SourceCode\api\SourceCode\obj\Debug\net6.0\SourceCode.MvcApplicationPartsAssemblyInfo.cs
+D:\Shared_Component\SourceCode\api\SourceCode\obj\Debug\net6.0\SourceCode.MvcApplicationPartsAssemblyInfo.cache
+D:\Shared_Component\SourceCode\api\SourceCode\obj\Debug\net6.0\rjimswa.dswa.cache.json
+D:\Shared_Component\SourceCode\api\SourceCode\obj\Debug\net6.0\rjsmrazor.dswa.cache.json
+D:\Shared_Component\SourceCode\api\SourceCode\obj\Debug\net6.0\rjsmcshtml.dswa.cache.json
+D:\Shared_Component\SourceCode\api\SourceCode\obj\Debug\net6.0\scopedcss\bundle\SourceCode.styles.css
+D:\Shared_Component\SourceCode\api\SourceCode\obj\Debug\net6.0\staticwebassets.build.json
+D:\Shared_Component\SourceCode\api\SourceCode\obj\Debug\net6.0\staticwebassets.build.json.cache
+D:\Shared_Component\SourceCode\api\SourceCode\obj\Debug\net6.0\staticwebassets.development.json
+D:\Shared_Component\SourceCode\api\SourceCode\obj\Debug\net6.0\staticwebassets.build.endpoints.json
+D:\Shared_Component\SourceCode\api\SourceCode\obj\Debug\net6.0\staticwebassets.upToDateCheck.txt
+D:\Shared_Component\SourceCode\api\SourceCode\obj\Debug\net6.0\SourceCode.csproj.Up2Date
+D:\Shared_Component\SourceCode\api\SourceCode\obj\Debug\net6.0\SourceCode.dll
+D:\Shared_Component\SourceCode\api\SourceCode\obj\Debug\net6.0\refint\SourceCode.dll
+D:\Shared_Component\SourceCode\api\SourceCode\obj\Debug\net6.0\SourceCode.pdb
+D:\Shared_Component\SourceCode\api\SourceCode\obj\Debug\net6.0\SourceCode.genruntimeconfig.cache
+D:\Shared_Component\SourceCode\api\SourceCode\obj\Debug\net6.0\ref\SourceCode.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\appsettings.Development.json
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\appsettings.json
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\archinet_header_logo.png
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\archinet_logo.png
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\Archinet_Operational_Guidelines.pdf
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\EL_logo.png
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\Eurolever.png
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\EuroleverText.jpg
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\EuroLever_Image.png
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\footer.png
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\header.jpg
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\header.png
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\Imagenotavailable.png
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\internal-use-only.png
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\iso-seal.png
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\new_ss_logo.jpg
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\reviewed-by-client.png
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\SilverShore_Logo.png
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\CompanyData\SUPERSEDED.png
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\Fonts\NotoSans-Regular.ttf
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\Images\Archinet_Logo2711.png
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\Images\Blank.png
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\Images\Commercial.png
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\Images\Currency\Bahrain Dinar.jpg
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\Images\Currency\Dirham.png
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\Images\Currency\Kuwait Dinar.png
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\Images\Currency\Saudi Riyal.png
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\Images\Education.png
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\Images\FloorPlan.jpg
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\Images\HealthCare.png
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\Images\Hospitality.png
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\Images\ProductImage.png
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\Images\ProjectLogo.jpg
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\Images\PublicBuilding.png
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\Images\Residential.png
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\Images\Retail.png
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\Images\ss_logo.jpg
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Assets\Images\UserLogo.png
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\SourceCode.staticwebassets.endpoints.json
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\SourceCode.exe
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\SourceCode.deps.json
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\SourceCode.runtimeconfig.json
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\SourceCode.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\SourceCode.pdb
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\BouncyCastle.Cryptography.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\CsvHelper.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Humanizer.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\itextsharp.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\MailKit.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\System.Net.Http.Formatting.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Microsoft.EntityFrameworkCore.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Microsoft.EntityFrameworkCore.Design.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Microsoft.EntityFrameworkCore.Relational.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Microsoft.Extensions.Caching.Abstractions.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Microsoft.Extensions.Caching.Memory.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Microsoft.Extensions.Configuration.Abstractions.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Microsoft.Extensions.DependencyInjection.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Microsoft.Extensions.DependencyModel.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Microsoft.Extensions.Logging.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Microsoft.Extensions.Logging.Abstractions.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Microsoft.Extensions.Options.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Microsoft.Extensions.PlatformAbstractions.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Microsoft.Extensions.Primitives.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Microsoft.IdentityModel.JsonWebTokens.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Microsoft.IdentityModel.Logging.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Microsoft.IdentityModel.Protocols.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Microsoft.IdentityModel.Tokens.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Microsoft.OpenApi.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Microsoft.Win32.SystemEvents.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\MimeKit.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Mono.TextTemplating.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Nancy.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\netDxf.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Newtonsoft.Json.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Newtonsoft.Json.Bson.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Npgsql.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Npgsql.EntityFrameworkCore.PostgreSQL.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\SMSGlobal.api.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Swashbuckle.AspNetCore.Swagger.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\System.CodeDom.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\System.Configuration.ConfigurationManager.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\System.Drawing.Common.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\System.Formats.Asn1.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\System.IdentityModel.Tokens.Jwt.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\System.Security.Cryptography.Pkcs.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\System.Security.Cryptography.ProtectedData.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\System.Security.Permissions.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\System.Text.Encodings.Web.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\System.Text.Json.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\System.Windows.Extensions.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\runtimes\win\lib\netcoreapp3.0\Microsoft.Win32.SystemEvents.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\runtimes\unix\lib\netcoreapp3.0\System.Drawing.Common.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\runtimes\win\lib\netcoreapp3.0\System.Drawing.Common.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\runtimes\win\lib\net6.0\System.Security.Cryptography.Pkcs.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\runtimes\win\lib\netstandard2.0\System.Security.Cryptography.ProtectedData.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\runtimes\win\lib\netcoreapp3.0\System.Windows.Extensions.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\obj\Debug\net6.0\SourceCode.csproj.AssemblyReference.cache
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\obj\Debug\net6.0\rpswa.dswa.cache.json
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\obj\Debug\net6.0\SourceCode.GeneratedMSBuildEditorConfig.editorconfig
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\obj\Debug\net6.0\SourceCode.AssemblyInfoInputs.cache
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\obj\Debug\net6.0\SourceCode.AssemblyInfo.cs
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\obj\Debug\net6.0\SourceCode.csproj.CoreCompileInputs.cache
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\obj\Debug\net6.0\SourceCode.MvcApplicationPartsAssemblyInfo.cs
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\obj\Debug\net6.0\SourceCode.MvcApplicationPartsAssemblyInfo.cache
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\obj\Debug\net6.0\rjimswa.dswa.cache.json
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\obj\Debug\net6.0\rjsmrazor.dswa.cache.json
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\obj\Debug\net6.0\rjsmcshtml.dswa.cache.json
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\obj\Debug\net6.0\scopedcss\bundle\SourceCode.styles.css
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\obj\Debug\net6.0\staticwebassets.build.json
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\obj\Debug\net6.0\staticwebassets.build.json.cache
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\obj\Debug\net6.0\staticwebassets.development.json
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\obj\Debug\net6.0\staticwebassets.build.endpoints.json
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\obj\Debug\net6.0\SourceCode.csproj.Up2Date
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\obj\Debug\net6.0\SourceCode.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\obj\Debug\net6.0\refint\SourceCode.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\obj\Debug\net6.0\SourceCode.pdb
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\obj\Debug\net6.0\SourceCode.genruntimeconfig.cache
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\obj\Debug\net6.0\ref\SourceCode.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\obj\Debug\net6.0\staticwebassets.upToDateCheck.txt
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\itext.barcodes.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\itext.bouncy-castle-connector.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\itext.forms.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\itext.io.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\itext.kernel.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\itext.layout.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\itext.pdfa.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\itext.pdfua.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\itext.sign.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\itext.styledxmlparser.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\itext.svg.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\itext.commons.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Microsoft.Bcl.AsyncInterfaces.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\Microsoft.DotNet.PlatformAbstractions.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\System.IO.Pipelines.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\System.Runtime.CompilerServices.Unsafe.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\System.Security.Cryptography.Xml.dll
+D:\PreCast Portal\New Precast Requirement\api\SourceCode\bin\Debug\net6.0\itext.bouncy-castle-adapter.dll

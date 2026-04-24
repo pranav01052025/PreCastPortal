@@ -1,0 +1,45 @@
+*{
+  font-family: "Artifakt Element", sans-serif !important;
+}
+.main_container
+{
+  margin-left: 150px;
+  margin-top: 150px;
+}
+.welcome_icon {
+  width: 90px;
+  height: 90px;
+}
+.welcome_text p{
+  font-size: 8.4099vh;
+  font-weight: 400;
+  line-height: 1.2;
+  position: relative;
+}
+.action_btn button {
+  font-size: 4.2vh;
+  font-weight: 500;
+  /* top: 613px;
+  left: 438px; */
+  width: 33.06vh;
+  height: 76px;
+}
+/* .trademark
+{
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  font-size: 0.8em;
+} */
+.trademark {
+  position: relative;
+}
+
+.trademark::after {
+  content: '®';
+  font-size: 0.6em;
+  position: absolute;
+  top: -0.2em;
+  right: -0.5em;
+
+}

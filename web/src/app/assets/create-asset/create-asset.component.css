@@ -1,0 +1,106 @@
+.preview {
+  max-width: 100px;
+  max-height: 100px;
+}
+
+.thumbnail_container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.main_container {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btn-success {
+  float: right;
+  background-color: #0696d7;
+  border: none;
+  font:
+    14px "Artifakt Element",
+    sans-serif !important;
+  font-weight: 600 !important;
+}
+
+.btn-disabled {
+  float: right;
+  background-color: #eeeeee !important;
+  color: grey !important;
+  cursor: not-allowed !important;
+  font:
+    14px "Artifakt Element",
+    sans-serif !important;
+  font-weight: 600 !important;
+}
+
+.custom-dialog-title {
+  margin-top: -2rem !important;
+  padding-top: 0 !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.mat-dialog-container {
+  padding-top: 0 !important;
+}
+
+.Title {
+  font-size: 24px;
+  font-family: "Artifakt Element", sans-serif !important;
+  color: #3c3c3c !important;
+  font-weight: 400 !important;
+}
+
+.form-label {
+  font-size: 12px !important;
+  font-family: "Artifakt Element", sans-serif !important;
+  color: rgb(102, 102, 102) !important;
+  font-weight: normal !important;
+}
+
+.form-control {
+  font-family: "Artifakt Element", sans-serif !important;
+  color: rgb(102, 102, 102) !important;
+  font-weight: 600 !important;
+  border: 1px solid rgb(192, 192, 192) !important;
+}
+
+.custom_select {
+  color: grey !important;
+  font-size: 14px !important;
+  font-weight: bolder !important;
+  font-family: "Artifakt Element", sans-serif !important;
+  opacity: 1 !important;
+  border: 1px solid rgb(192, 192, 192) !important;
+}
+
+::placeholder {
+  color: grey !important;
+  font-size: 14px !important;
+  font-family: "Artifakt Element", sans-serif !important;
+  font-weight: 600 !important;
+}
+
+mat-dialog-actions {
+  margin-top: 0.2rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+.select-option {
+  font-family: "Artifakt Element", sans-serif !important;
+  color: grey !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  opacity: 1 !important;
+}
+
+.cancel-btn {
+  background-color: transparent !important;
+  border: none !important;
+  color: #006eaf !important;
+  font:
+    14px "Artifakt Element",
+    sans-serif !important;
+  font-weight: 600 !important;
+}

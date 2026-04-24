@@ -1,0 +1,286 @@
+<div mat-dialog-title class="d-flex flex-row justify-content-between mt-4 border-1 align-items-center">
+  <app-loader></app-loader>
+  <span class="fs-5" style="flex-grow: 1; text-align: center;">Add Contact</span>
+  <span mat-dialog-close style="float: right;"><mat-icon>close</mat-icon></span>
+</div>
+
+<div mat-dialog-content class="dialog-content">
+    <form [formGroup]="contactForm"  class="contact-details-form mt-2">
+        <div class="row mb-2 mt-2">
+            <div class="col-md">
+                <mat-form-field class="full-width" appearance="outline" [color]="'primary'">
+                    <mat-label>Contact Name</mat-label>
+                    <input matInput formControlName="contactName" maxlength="100" appNoWhiteSpace
+                        placeholder="Enter Contact Name" required>
+                    <mat-hint align="end">{{contactForm.get('contactName')?.value.length}}/100</mat-hint>
+                    <mat-error class="text-nowrap" *ngIf="contactForm.get('contactName')?.hasError('required')">
+                        Contact Name is required.
+                    </mat-error>
+                    <mat-error *ngIf="contactForm.get('contactName')?.hasError('whitespace')">
+                        Contact Name cannot have leading or trailing spaces.
+                    </mat-error>
+                </mat-form-field>
+            </div>
+
+            <div class="col-md">
+                <!-- <mat-form-field class="full-width" appearance="outline" [color]="'primary'">
+                    <mat-label>Job Title</mat-label>
+                    <mat-select formControlName="jobTitle" >
+                        <mat-option *ngFor="let jobtitle of jobTitleOptions"
+                            [value]="jobtitle.jobTitleName">
+                            {{ jobtitle.jobTitleName }}
+                            </mat-option>
+                            <mat-error *ngIf="contactForm.get('jobTitle')?.hasError('required')">
+                                Job Title is required.
+                            </mat-error>
+                    </mat-select>
+                </mat-form-field> -->
+                <mat-form-field class="full-width" appearance="outline" [color]="'primary'">
+                  <mat-label>Job Title</mat-label>
+                  <input matInput formControlName="jobTitle" maxlength="100"
+                  placeholder="Enter Job Title" >
+                  <mat-hint align="end">{{contactForm.get('jobTitle')?.value.length}}/100</mat-hint>
+              </mat-form-field>
+            </div>
+
+            <!-- <div class="col-md-2">
+                <div class="mt-2">
+                    <button class="btn btn-outline-dark rounded-0 me-2" type="button" (click)="openNewJobTitleDialog()">
+                        Add JobTitle
+                    </button>
+                </div>
+            </div> -->
+        </div>
+
+        <div class="row mb-2 mt-2">
+            <div class="col-md">
+                <mat-form-field class="full-width" appearance="outline" [color]="'primary'">
+                    <mat-label>Address</mat-label>
+                    <textarea matInput formControlName="address" [rows]="1" maxlength="250"
+                        placeholder="Enter Address" ></textarea>
+                    <mat-hint align="end">{{contactForm.get('address')?.value.length}}/250</mat-hint>
+                    <mat-error *ngIf="contactForm.get('address')?.hasError('whitespace')">
+                        Address cannot have leading or trailing spaces.
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+
+        <div class="row mb-2 mt-2">
+            <div class="col-md">
+                <!-- <mat-form-field color="primary" appearance="outline" class="full-width">
+                    <mat-label>Country</mat-label>
+                    <input (input)="filterCountries()" formControlName="country" [(ngModel)]="searchCountryInput"
+                        matInput placeholder="Search Country"
+                        [matAutocomplete]="autoCompleteCountry">
+                    <mat-error *ngIf="contactForm.get('country')?.hasError('required')">
+                        Country is required.
+                    </mat-error>
+                    <mat-error *ngIf="contactForm.get('country')?.hasError('whitespace')">
+                        Country name cannot have leading or trailing spaces.
+                    </mat-error>
+                </mat-form-field>
+                <mat-autocomplete #autoCompleteCountry="matAutocomplete" (click)="$event.stopPropagation()">
+                    <mat-option *ngFor="let country of filteredCountries" [value]="country.countryName"
+                        (click)="selectCountry(country.countryName, country.countryMobileCode)">
+                        {{ country.countryName }}
+                    </mat-option>
+                </mat-autocomplete> -->
+
+                <mat-form-field class="full-width" appearance="outline">
+                  <mat-label>Country</mat-label>
+                  <input (input)="filterCountries()" type="text" matInput formControlName="country" [matAutocomplete]="CountryAutocomplete" >
+                  <mat-autocomplete #CountryAutocomplete="matAutocomplete">
+                    <mat-option (onSelectionChange)="selectCountry(country.countryName, country.countryMobileCode)" *ngFor="let country of filteredCountries" [value]="country.countryName">
+                      {{ country.countryName }}
+                    </mat-option>
+                  </mat-autocomplete>
+
+                </mat-form-field>
+
+            </div>
+            <div class="col-md">
+                <mat-form-field color="primary" appearance="outline" class="full-width">
+                    <mat-label>City</mat-label>
+                    <input (input)="filterCities()" formControlName="city" [(ngModel)]="searchCityInput" matInput
+                        placeholder="Search City" [matAutocomplete]="autoCompleteCity">
+                    <mat-error *ngIf="contactForm.get('city')?.hasError('required')">
+                        City is required.
+                    </mat-error>
+                    <mat-error *ngIf="contactForm.get('city')?.hasError('whitespace')">
+                        City name cannot have leading or trailing spaces.
+                    </mat-error>
+                </mat-form-field>
+                <mat-autocomplete #autoCompleteCity="matAutocomplete" (click)="$event.stopPropagation()">
+                    <mat-option *ngFor="let city of filteredCities" [value]="city" >
+                        {{ city }}
+                    </mat-option>
+                </mat-autocomplete>
+            </div>
+        </div>
+        <div class="row mb-2 mt-2">
+            <div class="col-md-2">
+                <mat-form-field color="primary" appearance="outline" class="full-width">
+                    <mat-label>Country Code Contact No.1</mat-label>
+                    <input (input)="filterContactNoCode1()" formControlName="contactNoCode1" [(ngModel)]="searchContactNoCode1"
+                        matInput placeholder="Country Code 1" >
+                        <!-- [matAutocomplete]="autoCompleteContactNo1"> -->
+                    <mat-error *ngIf="contactForm.get('contactNoCode1')?.hasError('whitespace')">
+                        No leading & trailing space.
+                    </mat-error>
+                    <mat-error *ngIf="contactForm.get('contactNoCode1')?.hasError('pattern')">
+                        Enter country code with '+' symbol.
+                    </mat-error>
+                </mat-form-field>
+                <mat-autocomplete #autoCompleteContactNo1="matAutocomplete" (click)="$event.stopPropagation()">
+                    <mat-option *ngFor="let contactNoCode of filteredContactNoCode1" [value]="contactNoCode.countryMobileCode"
+                        (click)="selectContactNoCode1(contactNoCode.countryMobileCode)">
+                        {{ contactNoCode.countryMobileCode }}
+                    </mat-option>
+                </mat-autocomplete>
+            </div>
+            <div class="col-md">
+                <mat-form-field class="full-width" appearance="outline" [color]="'primary'">
+                    <mat-label>Contact Number 1</mat-label>
+                    <input matInput formControlName="contactNumber1" maxlength="15"
+                        [placeholder]="selectedCountry ? '' : 'Enter Contact Number 1'" >
+                    <mat-hint align="end">{{ contactForm.get('contactNumber1')?.value.length }} / 15</mat-hint>
+                    <mat-error *ngIf="contactForm.get('contactNumber1')?.hasError('pattern')">
+                        Invalid Contact Number format.
+                    </mat-error>
+                </mat-form-field>
+            </div>
+
+            <div class="col-md-2">
+                <mat-form-field color="primary" appearance="outline" class="full-width">
+                    <mat-label>Country Code Contact No.2</mat-label>
+                    <input (input)="filterContactNoCode2()" formControlName="contactNoCode2" [(ngModel)]="searchContactNoCode2"
+                        matInput placeholder="Country Code" >
+                    <mat-error *ngIf="contactForm.get('contactNoCode2')?.hasError('whitespace')">
+                        No leading & trailing space.
+                    </mat-error>
+                    <mat-error *ngIf="contactForm.get('contactNoCode2')?.hasError('pattern')">
+                        Enter country code with '+' symbol.
+                    </mat-error>
+                </mat-form-field>
+                <mat-autocomplete #autoCompleteContactNo2="matAutocomplete" (click)="$event.stopPropagation()">
+                    <mat-option *ngFor="let contactNoCode of filteredContactNoCode2" [value]="contactNoCode.countryMobileCode"
+                        (click)="selectContactNoCode2(contactNoCode.countryMobileCode)">
+                        {{ contactNoCode.countryMobileCode }}
+                    </mat-option>
+                </mat-autocomplete>
+            </div>
+            <div class="col-md">
+                <mat-form-field class="full-width" appearance="outline" [color]="'primary'">
+                    <mat-label>Contact Number 2</mat-label>
+                    <input matInput formControlName="contactNumber2" maxlength="15"
+                        [placeholder]="selectedCountry ? '' : 'Enter Contact Number 2'" >
+                    <mat-hint align="end">{{ contactForm.get('contactNumber2')?.value.length }} / 15</mat-hint>
+                    <mat-error *ngIf="contactForm.get('contactNumber2')?.hasError('pattern')">
+                        Invalid Contact Number format.
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+
+        <div class="row mb-2 mt-2">
+            <div class="col-md-2">
+                <mat-form-field color="primary" appearance="outline" class="full-width">
+                    <mat-label>Country Code Landline Number 1</mat-label>
+                    <input (input)="filterLandLineNoCode1()" formControlName="landLineCode1" [(ngModel)]="searchLandLineNoCode1"
+                        matInput placeholder="Country Code" >
+                        <!-- [matAutocomplete]="autoCompleteLLNo1"> -->
+                    <mat-error *ngIf="contactForm.get('landLineCode1')?.hasError('whitespace')">
+                        No leading & trailing space.
+                    </mat-error>
+                    <mat-error *ngIf="contactForm.get('landLineCode1')?.hasError('pattern')">
+                        Enter country code with '+' symbol.
+                    </mat-error>
+                </mat-form-field>
+                <mat-autocomplete #autoCompleteLLNo1="matAutocomplete" (click)="$event.stopPropagation()">
+                    <mat-option *ngFor="let contactNoCode of filteredLandLineNoCode1" [value]="contactNoCode.countryMobileCode"
+                        (click)="selectLandLineNoCode1(contactNoCode.countryMobileCode)">
+                        {{ contactNoCode.countryMobileCode }}
+                    </mat-option>
+                </mat-autocomplete>
+            </div>
+            <div class="col-md">
+                <mat-form-field class="full-width" appearance="outline" [color]="'primary'">
+                    <mat-label>Landline Number 1</mat-label>
+                    <input matInput formControlName="landLineNumber1" maxlength="15"
+                        placeholder="Enter Landline Number 1" >
+                    <mat-hint align="end">{{contactForm.get('landLineNumber1')?.value.length}}/15</mat-hint>
+                    <mat-error *ngIf="contactForm.get('landLineNumber1')?.hasError('pattern')">Invalid Landline
+                        Number
+                        format.</mat-error>
+                </mat-form-field>
+            </div>
+            <div class="col-md-2">
+                <mat-form-field color="primary" appearance="outline" class="full-width">
+                    <mat-label>Country Code Landline Number 2</mat-label>
+                    <input (input)="filterLandLineNoCode2()" formControlName="landLineCode2" [(ngModel)]="searchLandLineNoCode2"
+                        matInput placeholder="Country Code" >
+                        <!-- [matAutocomplete]="autoCompleteLLNo2"> -->
+                    <mat-error *ngIf="contactForm.get('landLineCode2')?.hasError('whitespace')">
+                        No leading & trailing space.
+                    </mat-error>
+                    <mat-error *ngIf="contactForm.get('landLineCode2')?.hasError('pattern')">
+                        Enter country code with '+' symbol.
+                    </mat-error>
+                </mat-form-field>
+                <mat-autocomplete #autoCompleteLLNo2="matAutocomplete" (click)="$event.stopPropagation()">
+                    <mat-option *ngFor="let contactNoCode of filteredLandLineNoCode2" [value]="contactNoCode.countryMobileCode"
+                        (click)="selectLandLineNoCode2(contactNoCode.countryMobileCode)">
+                        {{ contactNoCode.countryMobileCode }}
+                    </mat-option>
+                </mat-autocomplete>
+            </div>
+            <div class="col-md">
+                <mat-form-field class="full-width" appearance="outline" [color]="'primary'">
+                    <mat-label>Landline Number 2</mat-label>
+                    <input matInput formControlName="landLineNumber2" maxlength="15"
+                        placeholder="Enter Landline Number 2" >
+                    <mat-hint align="end">{{contactForm.get('landLineNumber2')?.value.length}}/15</mat-hint>
+                    <mat-error *ngIf="contactForm.get('landLineNumber2')?.hasError('pattern')">Invalid Landline
+                        Number
+                        format.</mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+
+        <div class="row mb-2 mt-2">
+            <div class="col-md">
+                <mat-form-field class="full-width" appearance="outline" [color]="'primary'">
+                    <mat-label>Zip Code</mat-label>
+                    <input matInput formControlName="zipCode" maxlength="10"
+                        placeholder="Enter Zip Code" >
+                    <mat-hint align="end">{{contactForm.get('zipCode')?.value.length}}/10</mat-hint>
+                    <mat-error *ngIf="contactForm.get('zipCode')?.hasError('pattern')">
+                        Invalid Zip Code format.
+                    </mat-error>
+                </mat-form-field>
+            </div>
+
+            <div class="col-md">
+                <mat-form-field class="full-width" appearance="outline" [color]="'primary'">
+                    <mat-label>Email Address</mat-label>
+                    <input matInput formControlName="emailAddress" maxlength="100"
+                        placeholder="Enter Email Address" >
+                    <mat-hint align="end">{{contactForm.get('emailAddress')?.value.length}}/100</mat-hint>
+                    <mat-error *ngIf="contactForm.get('emailAddress')?.hasError('pattern')">
+                        Invalid Email Address format.
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <button class="btn btn-outline-dark rounded-0 me-2" type="button" (click)="clearForm()">Reset</button>
+            &nbsp;
+            <button  class="btn btn-outline-dark rounded-0 me-2" type="button" (click)="onSubmit()" [disabled]="contactForm.invalid">Save</button>
+        </div>
+    </form>
+    <div>
+        <h3 class="text-center text-success"> {{ message }} </h3>
+    </div>
+</div>

@@ -1,0 +1,21 @@
+<div class="container-fluid">
+  <div class="row mb-2">
+    <div class="project-title-container">
+      <img [src]="cardImg + projectId" class="img-fluid" alt="..." />
+      <div class="project-title">
+        <h2 style="line-height: 0.4">{{ projectName }}<span class="ms-2" *ngIf="RetailFlag">(Retail)</span></h2>
+        <h3>{{ projectId }}</h3>
+      </div>
+    </div>
+  </div>
+
+  <div class="container-fluid tab-container">
+    <mat-tab-group [selectedIndex]="selectedTabIndex" (selectedTabChange)="onTabChange($event)">
+      <mat-tab label="Project Details">
+        <ng-template matTabContent>
+          <app-projectdetails></app-projectdetails>
+        </ng-template>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+</div>

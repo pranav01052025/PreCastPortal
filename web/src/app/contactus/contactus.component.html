@@ -1,0 +1,127 @@
+<div class="login_container">
+  <app-loader></app-loader>
+
+  <nav class="navbar navbar-expand-lg custom_navbar p-5">
+    <div class="container-fluid">
+      <a class="navbar-brand" [routerLink]="['/landing']" routerLinkActive="router-link-active">
+       <img src="../../assets/img/landingpage/old/neilsoft.png" alt="neilsoft Logo" class="logo_name" />
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarSupportedContent">
+        <ul class="navbar-nav " role="button">
+          <li class="nav-item ms-4">
+            <a class="nav-link active fs-5" [routerLink]="['/about']">About Neilsoft</a>
+          </li>
+          <li class="nav-item Contact_text_field ms-4" (click)="openWhatsApp()">
+            <img src="../../../../assets/img/landingpage/whasapp.svg" height="20" width="20" />
+            <a class="nav-link fs-5 ms-1">{{ contactDetails.phoneNumber }}</a>
+          </li>
+          <li class="nav-item Contact_text_field ms-4" (click)="openMail()">
+
+            <img src="../../../../assets/img/landingpage/email.svg" height="30" width="20" />
+            <a class="nav-link fs-5 ms-1 mb-1">{{ contactDetails.email }}</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-3">
+    <h1 class="fs-1 text-center mb-4">Contact Us</h1>
+    <form class="mt-5" [formGroup]="ContactUsForm" (ngSubmit)="submit()">
+      <div class="col">
+        <div class="form-group mb-4">
+          <label for="firstName" class="form-label">First Name*</label>
+          <input type="text" class="form-control" id="firstName" formControlName="firstName" maxlength="100"
+            [ngClass]="{ 'is-invalid': submitted && f['firstName'].errors }" noWhiteSpace>
+          <div *ngIf="submitted && f['firstName'].errors" class="invalid-feedback">
+            <div *ngIf="f['firstName'].errors['required']">First Name is required</div>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="form-group mb-4">
+          <label for="lastName" class="form-label">Last Name*</label>
+          <input type="text" class="form-control" id="lastName" formControlName="lastName"
+            [ngClass]="{ 'is-invalid': submitted && f['lastName'].errors }" maxlength="100" noWhiteSpace>
+          <div *ngIf="submitted && f['lastName'].errors" class="invalid-feedback">
+            <div *ngIf="f['lastName'].errors['required']">Last Name is required</div>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="form-group mb-4">
+          <label for="company" class="form-label">Company*</label>
+          <input type="text" class="form-control" id="company" formControlName="company"
+            [ngClass]="{ 'is-invalid': submitted && f['company'].errors }" maxlength="100" noWhiteSpace>
+          <div *ngIf="submitted && f['company'].errors" class="invalid-feedback">
+            <div *ngIf="f['company'].errors['required']">Company Name is required</div>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="form-group mb-4">
+          <label for="workEmail" class="form-label">Work Email*</label>
+          <input type="text" class="form-control" id="workEmail" formControlName="workEmail"
+            [ngClass]="{ 'is-invalid': submitted && f['workEmail'].errors }" maxlength="100" noWhiteSpace>
+          <div *ngIf="submitted && f['workEmail'].errors" class="invalid-feedback">
+            <div *ngIf="f['workEmail'].errors['required']">Email is required</div>
+            <div *ngIf="f['workEmail'].errors['email']">Invalid email format</div>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="form-group mb-4">
+          <label for="phoneNo" class="form-label">Phone No</label>
+          <input type="text" class="form-control" id="phoneNo" formControlName="phoneNo"
+            [ngClass]="{ 'is-invalid': submitted && f['phoneNo'].errors }" maxlength="20" noWhiteSpace>
+          <div *ngIf="submitted && f['phoneNo'].errors" class="invalid-feedback">
+            <div *ngIf="f['phoneNo'].errors['pattern']">Invalid format</div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <div class="form-group mb-4">
+            <label for="message" class="form-label">Message*</label>
+            <textarea type="text" rows="3" class="form-control" id="message" formControlName="message"
+              [ngClass]="{ 'is-invalid': submitted && f['message'].errors }" noWhiteSpace></textarea>
+            <div *ngIf="submitted && f['message'].errors" class="invalid-feedback">
+              <div *ngIf="f['message'].errors['required']">Message is required</div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+      <p>
+        Eurolever needs the contact information you provide to contact you about out products and services.You may
+        unsubscribe from these communication at any time.For information on how to unsubscribe and our commitment to
+        protecting your privacy,go to our privacy policy.
+      </p>
+      <div class="container-fluid text-center mt-5">
+        <button type="submit" class="btn btn-success rounded-0 me-2">Submit</button>
+
+      </div>
+    </form>
+  </div>
+
+  <footer>
+    <nav class="navbar container mt-4">
+      <span>{{contactDetails.rightsReservedLine}}</span>
+      <ul class="nav justify-content-end " role="button">
+        <li class="nav-item">
+          <a class="nav-link text-dark"
+            [routerLink]="['/termsconditions']">{{contactDetails.termsConditionsBtnLabel}}</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-dark" [routerLink]="['/privacypolicy']">{{contactDetails.privacyPolicyBtnLabel}}</a>
+        </li>
+      </ul>
+    </nav>
+  </footer>
+</div>

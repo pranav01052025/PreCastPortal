@@ -1,0 +1,130 @@
+<mat-toolbar style="background: #fff !important; justify-content: space-between">
+  <div class="d-flex justify-content-center">
+    <button mat-icon-button (click)="isExpanded = !isExpanded" style="margin-top:32px">
+      <mat-icon>menu</mat-icon>
+    </button>
+    <div class="logo-container mt-2">
+      <img src="assets/img/landingpage/old/neilsoft.png" class="logo_name" />
+      <span class="trademark-img">&#174;</span>
+    </div>
+
+
+  </div>
+  <div class="toolbar_items">
+    <div style="
+        float: right;
+        border-left: 1px solid #000;
+        font-size: smaller;
+        cursor: pointer;
+        font-family: Artifakt Element, sans-serif !important;
+      " [matMenuTriggerFor]="menu">
+      <div class="img_name d-flex align-items-center" style="line-height: 0.5px; margin-left: 1rem; margin-right: 1rem">
+        <div class="me-2">
+          <img [src]="profileImg" alt="profileImg" width="30px" height="30px" />
+        </div>
+
+        <div class="d-flex flex-column">
+          <span class="profile_name mb-3">{{ firstName }} {{ lastName }}</span><br />
+          <span style="font-size: small"> ( {{ roleName }} )</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <mat-menu #menu="matMenu">
+    <button mat-menu-item (click)="goToUserProfileModal()">
+      <mat-icon>person</mat-icon>
+      <span style="font-family: Artifakt Element, sans-serif !important">Profile</span>
+    </button>
+    <button mat-menu-item (click)="goToChangePasswordModal()">
+      <mat-icon>lock</mat-icon>
+      <span style="font-family: Artifakt Element, sans-serif !important">Change Password</span>
+    </button>
+    <hr />
+    <button mat-menu-item (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      <span style="font-family: Artifakt Element, sans-serif !important">Logout</span>
+    </button>
+  </mat-menu>
+</mat-toolbar>
+<mat-sidenav-container class="example-container" autosize>
+  <mat-sidenav #sidenav class="example-sidenav" mode="side" opened="true" (mouseenter)="mouseenter()"
+    (mouseleave)="mouseleave()">
+    <mat-nav-list>
+      <mat-list-item (click)="showSubmenu = !showSubmenu" [routerLink]="['/home/dashboard']"
+        routerLinkActive="router-link-active">
+        <img mat-list-icon src="../../assets/img/sidenav/home.svg" />
+        <span class="ms-3 full-width" *ngIf="isExpanded || isShowing">Home</span>
+      </mat-list-item>
+
+      <mat-list-item (click)="DisableEnterpriseSearch()" [routerLink]="['/home/projectbook']"
+        routerLinkActive="router-link-active">
+        <img mat-list-icon src="../../assets/img/sidenav/project_book.svg" />
+        <span class="ms-3 full-width" *ngIf="isExpanded || isShowing">Project Book</span>
+      </mat-list-item>
+
+      <mat-list-item *ngIf="userRole === 'Admin'" (click)="showSubmenu = !showSubmenu"
+        [routerLink]="['/home/registeruser']" routerLinkActive="router-link-active">
+        <img mat-list-icon src="../../assets/img/sidenav/user_approval.svg" *ngIf="!isUserDataEmpty" />
+        <!-- <img mat-list-icon src="../../assets/img/sidenav/user_approval_red.png" *ngIf="isUserDataEmpty"> -->
+        <span class="ms-3 full-width" *ngIf="isExpanded || isShowing">User Approval</span>
+      </mat-list-item>
+
+      <mat-list-item *ngIf="userRole === 'Admin'" (click)="showSubmenu = !showSubmenu"
+        [routerLink]="['/home/alluserslist']" routerLinkActive="router-link-active">
+        <img src="../../assets/img/sidenav/active_users.svg" />
+        <span class="ms-3 full-width" *ngIf="isExpanded || isShowing">Active Users</span>
+      </mat-list-item>
+
+      <mat-list-item (click)="showSubmenu = !showSubmenu" [routerLink]="['/home/rejectedusers']"
+        *ngIf="userRole === 'Admin'" routerLinkActive="router-link-active">
+        <img src="../../assets/img/sidenav/active_users.svg" />
+        <span class="ms-3 full-width" *ngIf="isExpanded || isShowing">Rejected Users</span>
+      </mat-list-item>
+
+      <mat-list-item *ngIf="userRole === 'Admin' || userRole === 'Lead'" (click)="showSubmenu = !showSubmenu"
+        [routerLink]="['/home/allprojectslist']" routerLinkActive="router-link-active" class="matlistdata">
+        <img mat-list-icon src="../../assets/img/sidenav/prohect_approved.png" *ngIf="!isProjectDataEmpty" />
+        <img mat-list-icon src="../../assets/img/sidenav/project_approval_RED.svg" *ngIf="isProjectDataEmpty" />
+        <span class="ms-3 full-width" *ngIf="isExpanded || isShowing">Project Approval</span>
+      </mat-list-item>
+
+         <mat-list-item *ngIf="userRole === 'Admin' || userRole === 'Lead'" (click)="showSubmenu = !showSubmenu"
+        [routerLink]="['/home/task-management']" routerLinkActive="router-link-active" class="matlistdata">
+        <!-- <img mat-list-icon src="../../assets/img/sidenav/prohect_approved.png" *ngIf="!isProjectDataEmpty" /> -->
+        <img mat-list-icon src="../../assets/img/sidenav/task.png"  />
+        <span class="ms-3 full-width" *ngIf="isExpanded || isShowing">Task Management</span>
+      </mat-list-item>
+
+       <mat-list-item *ngIf="userRole === 'Admin' || userRole === 'Lead'" (click)="showSubmenu = !showSubmenu"
+        [routerLink]="['/home/assetidentification']" routerLinkActive="router-link-active" class="matlistdata">
+        <!-- <img mat-list-icon src="../../assets/img/sidenav/prohect_approved.png" *ngIf="!isProjectDataEmpty" /> -->
+        <img mat-list-icon src="../../assets/img/sidenav/assets.png"  />
+        <span class="ms-3 full-width" *ngIf="isExpanded || isShowing">Asset Identification</span>
+      </mat-list-item>
+
+    
+
+       <mat-list-item *ngIf="userRole === 'Admin' || userRole === 'Lead'" (click)="showSubmenu = !showSubmenu"
+        [routerLink]="['/home/defect-Management']" routerLinkActive="router-link-active" class="matlistdata">
+        <img mat-list-icon src="../../assets/img/sidenav/defects.png" *ngIf="!isProjectDataEmpty" />
+        <!-- <img mat-list-icon src="../../assets/img/sidenav/prohect_approved.png" *ngIf="isProjectDataEmpty" /> -->
+        <span class="ms-3 full-width" *ngIf="isExpanded || isShowing">Defect Management</span>
+      </mat-list-item>
+
+         <mat-list-item (click)="DisableEnterpriseSearch()" [routerLink]="['/home/checklist']"
+        routerLinkActive="router-link-active">
+        <img mat-list-icon src="../../assets/img/sidenav/checklist.png"/>
+        <span class="ms-3 full-width" *ngIf="isExpanded || isShowing">Checklist</span>
+      </mat-list-item>
+
+      <div id="version">
+        <span class="ms-3 version_text" *ngIf="isExpanded || isShowing">Version {{ versionNum }}</span>
+      </div>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="mb-5">
+    <router-outlet></router-outlet>
+  </mat-sidenav-content>
+</mat-sidenav-container>

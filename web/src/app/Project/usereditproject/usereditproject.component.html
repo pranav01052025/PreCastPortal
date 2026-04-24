@@ -1,0 +1,134 @@
+<div class="container-fluid">
+  <!-- <app-loader></app-loader> -->
+  <app-pdfloader *ngIf="isConverting" [isVisible]="isConverting"></app-pdfloader>
+  <div mat-dialog-title class="d-flex flex-row justify-content-between mt-4 border-1">
+    <span  class="fs-5 ">
+      Update Project</span>
+      <span mat-dialog-close style="float: right;"><mat-icon>close</mat-icon></span>
+  </div>
+
+  <mat-dialog-content>
+    <form [formGroup]="projectDetailForm" (ngSubmit)="submit()">
+
+
+
+    <div class="d-flex flex-column align-items-center text-center mb-4">
+      <div class="row justify-content-center">
+        <div id="avatar-container">
+          <img id="avatar-photo" #avatarImg class="avatar-photo"
+            [src]="photo && photo !== '' ? photo : 'https://icon-library.net/images/no-image-available-icon/no-image-available-icon-6.jpg'"
+            (mouseenter)="showAddPhotoOverlay=true">
+          <div *ngIf="showAddPhotoOverlay" id="add-photo-overlay"
+            (mouseleave)="showAddPhotoOverlay=false">
+            <button id="add-avatar-photo-button" class="center-positon-absolute btn"
+              (click)="openFileInput(fileInput)">
+              <i class="bi bi-camera"></i>
+            </button>
+            <div id="remove-avatar-photo-button" *ngIf="photo && photo !== ''" (click)="removePhoto()">
+              <i class="bi bi-x"></i>
+            </div>
+          </div>
+          <input #fileInput type="file" (change)="addPhoto($event)" name="avatar" accept=".png, .jpg, .jpeg,.bmp"
+            style="display:none;" [ngClass]="{ 'is-invalid': submitted && f['imageUpload'].errors }">
+          <div *ngIf="submitted && f['imageUpload']?.errors?.['required']" class="invalid-feedback mt-2">
+            Thumbnail image is required
+          </div>
+
+          <div *ngIf="fileSizeError" class="text-danger">File size should not exceed 50 MB</div>
+        </div>
+      </div>
+    </div>
+
+      <div class="row">
+        <div class="col">
+          <div class="form-group mb-4">
+            <label for="projectName" class="form-label">Project Name *</label>
+            <input type="text" class="form-control" id="projectName"
+              placeholder="Please enter project name here" formControlName="projectName" [(ngModel)]="projectName" [ngClass]="{ 'is-invalid': submitted && f['projectName'].errors }" maxlength="250">
+              <div *ngIf="submitted && f['projectName'].errors" class="invalid-feedback">
+                <div *ngIf="f['projectName'].errors['required'] || f['projectName'].errors['whitespace']">Project Name is required
+                </div>
+              </div>
+          </div>
+        </div>
+       
+      </div>
+      <div class="row">
+        <div class="col">
+          <div class="form-group mb-4">
+            <label for="buildupArea" class="form-label"> Project Description</label>
+            <textarea type="text" rows="3" formControlName="projectDescription" class="form-control"
+              id="  project Description " placeholder="Please Enter Project Description Here" [(ngModel)]="projectDescription"></textarea>
+          </div>
+        </div>
+
+      </div>
+      <div class="row">
+        <div class="col">
+          <div class="form-group mb-4">
+            <label for="Country" class="form-label">Country *</label><br>
+            <ng-select class="custom_select" formControlName="country" [virtualScroll]="true"
+              (change)="getCityList($event)" [(ngModel)]="country" [appendTo]="'body'" [ngClass]="{ 'is-invalid': submitted && f['country'].errors }">
+              <ng-option value="" disabled selected>Select Country</ng-option>
+              <ng-option *ngFor="let countryList of countryList"
+                [value]="countryList.countryName">{{countryList.countryName}}</ng-option>
+            </ng-select>
+            <div *ngIf="submitted && f['country'].errors" class="invalid-feedback">
+              <div *ngIf="f['country'].errors['required']">Country Name is required
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="form-group mb-4">
+            <label for="city" class="form-label">City *</label><br>
+            <ng-select class="custom_select" formControlName="city" [virtualScroll]="true" [(ngModel)]="city" [appendTo]="'body'" [ngClass]="{ 'is-invalid': submitted && f['city'].errors }">
+              <ng-option value="" disabled selected>Select City</ng-option>
+              <ng-option *ngFor="let cityList of cityList" [value]="cityList">{{cityList}}</ng-option>
+            </ng-select>
+            <div *ngIf="submitted && f['city'].errors" class="invalid-feedback">
+              <div *ngIf="f['city'].errors['required']">City Name is required
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col">
+          <div class="form-group mb-4">
+            <label for="noOfBuilding" class="form-label">Project Stage *</label><br>
+            <ng-select class="custom_select" formControlName="projectStage" [virtualScroll]="true" [(ngModel)]="projectStage" [appendTo]="'body'" [ngClass]="{ 'is-invalid': submitted && f['projectStage'].errors }">
+              <ng-option value="" disabled selected>Select Project Stage</ng-option>
+              <ng-option *ngFor="let projectstageList of projectstagelist" [value]="projectstageList">
+                {{projectstageList}}</ng-option>
+            </ng-select>
+            <div *ngIf="submitted && f['projectStage'].errors" class="invalid-feedback">
+              <div *ngIf="f['projectStage'].errors['required']">Project Stage is required
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="form-group mb-4">
+            <label for="noOfBuilding" class="form-label">Building Type *</label><br>
+            <ng-select class="custom_select" formControlName="buildingType" [virtualScroll]="true" [(ngModel)]="buildingType" [appendTo]="'body'" [ngClass]="{ 'is-invalid': submitted && f['buildingType'].errors }">
+              <ng-option value="" disabled selected>Select Building Type</ng-option>
+              <ng-option *ngFor="let buildingtypelist of buildingtypelist" [value]="buildingtypelist">
+                {{buildingtypelist}}</ng-option>
+            </ng-select>
+            <div *ngIf="submitted && f['buildingType'].errors" class="invalid-feedback">
+              <div *ngIf="f['buildingType'].errors['required']">Building Type is required
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </mat-dialog-content>
+  <mat-dialog-actions >
+      <button type="submit" class=" btn btn-info rounded-0 me-2" data-bs-dismiss="modal" (click)="submit()"  >Update Project</button>
+
+     
+
+  </mat-dialog-actions>
+</div>

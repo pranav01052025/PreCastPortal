@@ -1,0 +1,123 @@
+<div class="login_container">
+  <app-loader></app-loader>
+
+  <nav class="navbar navbar-expand-lg p-xxl-5 p-xl-5 p-lg-5 p-md-0 p-sm-0">
+    <div class="container-fluid">
+      <a class="navbar-brand" [routerLink]="['/landing']" routerLinkActive="router-link-active">
+        <img src="../../assets/img/landingpage/old/neilsoft.png" alt="neilsoft Logo" class="logo_name" />
+      </a>
+      <button class="navbar-toggler" (click)="toggleMenu()">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div [class.show]="isMenuOpen" class="navbar-collapse justify-content-end" id="navbarSupportedContent">
+        <ul class="navbar-nav" role="button">
+          <li class="nav-item ms-4">
+            <a class="nav-link active fs-5" [routerLink]="['/about']">About Neilsoft</a>
+          </li>
+          <li class="nav-item Contact_text_field ms-4" (click)="openWhatsApp()">
+            <img src="../../../../assets/img/landingpage/whasapp.svg" height="20" width="20" />
+            <a class="nav-link fs-5 ms-1">{{ contactDetails.phoneNumber }}</a>
+          </li>
+          <li class="nav-item Contact_text_field ms-4" (click)="openMail()">
+
+            <img src="../../../../assets/img/landingpage/email.svg" height="30" width="20" />
+            <a class="nav-link fs-5 ms-1 mb-1">{{ contactDetails.email }}</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid main-container">
+    <div class="row">
+      <div class="col mb-4 image_container ">
+        
+        <img src="../../assets/img/landingpage/old/loginimg.png" alt="neilsoft Logo" class="loginimg" />
+
+      </div>
+      <div class="col mb-4 form_container">
+        <div class="form_data">
+          <form autocomplete="off" [formGroup]="loginForm" (ngSubmit)="submit()">
+            <div class="signIn_text_container mb-3">
+              <span class="fs-2">Sign In</span>
+              <span class="fs-6">I don't have an account?&nbsp;&nbsp;<a style="cursor: pointer;"
+                  (click)="signup()"><u>Register</u> </a></span>
+            </div>
+            <div class="mb-4">
+              <input type="email" id="email" class="signin_form_control" formControlName="email"
+                [ngClass]="{ 'is-invalid': submitted && f['email'].errors }" placeholder="Email">
+              <div *ngIf="submitted && f['email'].errors" class="invalid-feedback">
+                <div *ngIf="f['email'].errors['required']">Email is required</div>
+                <div *ngIf="f['email'].errors['email']">Invalid email format</div>
+              </div>
+            </div>
+            <div class="input-group mb-1 form-group">
+              <input maxlength="15" [type]="showPassword ? 'text' : 'password'" id="password"
+                class="signin_form_control_password" formControlName="password"
+                [ngClass]="{ 'is-invalid': submitted && f['password'].errors }" placeholder="Password">
+              <span class="input-group-text custom">
+                <i class="bx" [ngClass]="showPassword ? 'bx-show' : 'bx-hide'" (click)="showPassword = !showPassword"
+                  style="cursor: pointer;">
+                </i>
+              </span>
+              <div *ngIf="submitted && f['password'].errors" class="invalid-feedback">
+                <div *ngIf="f['password'].errors['required']">Password is required</div>
+                <div *ngIf="f['password'].errors['minlength']">Password should be at least 8 characters long</div>
+                <div *ngIf="f['password'].errors['pattern']">Password should contain at least one uppercase letter, one
+                  lowercase letter,
+                  one symbol, and one number</div>
+              </div>
+            </div>
+            <!-- <div class="Action_container mt-4 mb-2">
+              <button type="submit" class="btn btn-success rounded-0 SignIn_btn me-2 ">Sign in <i
+                  class="bi bi-arrow-right"></i></button>
+              <div class="rememberme_text fs-4">
+                <input type="checkbox" id="exampleCheck1" class="me-1" (click)="checkboxClicked($event)">
+                <label class="fs-5  fw-lighter">Remember Me</label>
+              </div>
+            </div>
+            <div class="mb-3">
+              <span><a class=" fs-6" routerLink="/forgotpassword">Forgot password?</a></span>
+            </div> -->
+
+            <!-- Remember + Forgot in one row -->
+<div class="remember-forgot-container mt-3">
+  <div class="rememberme_text">
+    <input type="checkbox" id="exampleCheck1" class="me-1" (click)="checkboxClicked($event)">
+    <label class="fs-6 fw-lighter">Remember Me</label>
+  </div>
+
+  <div>
+    <a class="fs-6" routerLink="/forgotpassword">Forgot password?</a>
+  </div>
+</div>
+
+<!-- Sign in button aligned right -->
+<div class="signin-btn-container mt-4">
+  <button type="submit" class="btn btn-success rounded-0 SignIn_btn">
+    Sign in 
+  </button>
+</div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <nav class="navbar container">
+      <span>{{contactDetails.rightsReservedLine}}</span>
+      <ul class="nav d-flex justify-content-end" role="button">
+        <li class="nav-item">
+          <a class="nav-link text-dark"
+            [routerLink]="['/termsconditions']">{{contactDetails.termsConditionsBtnLabel}}</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-dark" [routerLink]="['/privacypolicy']">{{contactDetails.privacyPolicyBtnLabel}}</a>
+        </li>
+      </ul>
+    </nav>
+  </footer>
+
+
+</div>

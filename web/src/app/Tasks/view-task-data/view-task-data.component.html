@@ -1,0 +1,72 @@
+<div class="main-container">
+  <div class="task-container">
+    <div class="task-header">
+      <div class="task-left">
+        <h1 class="task-title">{{ data.selectedRow.task }}</h1>
+        <div class="project-name">{{ data.selectedRow.projectName }}</div>
+      </div>
+      <div class="task-id">Task ID: {{ data.selectedRow.id }}</div>
+    </div>
+
+    <div class="task-details">
+      <div class="task-section d-flex gap-5">
+        <div class="start-date">
+          <h2>Start Date</h2>
+          <p>{{ data.selectedRow.startDate | date: "MM/dd/yyyy" }}</p>
+        </div>
+        <div class="end-date">
+          <h2>End Date</h2>
+          <p>{{ data.selectedRow.endDate | date: "MM/dd/yyyy" }}</p>
+        </div>
+        <div class="end-date">
+          <h2>
+            <span *ngIf="isOverdue()" class="overdue-badge m-0 px-3 py-1"
+              >Overdue</span
+            >
+          </h2>
+        </div>
+      </div>
+
+      <div class="task-section d-flex gap-5">
+        <div class="task-section">
+          <h2>Assigned To</h2>
+          <p>{{ data.selectedRow.userName }}</p>
+        </div>
+        <div class="priority">
+          <h2>Priority</h2>
+          <span
+            class="priority-badge"
+            [ngClass]="{
+              high: data.selectedRow.priority === 'High',
+              medium: data.selectedRow.priority === 'Medium',
+              low: data.selectedRow.priority === 'Low',
+              urgent: data.selectedRow.priority === 'Urgent',
+            }"
+          >
+            {{ data.selectedRow.priority }}
+          </span>
+        </div>
+        <div class="status">
+          <h2>Status</h2>
+          <span
+            class="status-badge"
+            [ngClass]="{
+              'not-started': data.selectedRow.status === 'Not started',
+              'in-progress': data.selectedRow.status === 'In progress',
+              'on-hold': data.selectedRow.status === 'On hold',
+              completed: data.selectedRow.status === 'Completed',
+              cancelled: data.selectedRow.status === 'Cancelled',
+            }"
+          >
+            {{ data.selectedRow.status }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="task-section description">
+      <h2>Description</h2>
+      <p>{{ data.selectedRow.taskDescription }}</p>
+    </div>
+  </div>
+</div>

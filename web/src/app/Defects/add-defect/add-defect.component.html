@@ -1,0 +1,254 @@
+<div class="main_container">
+  <!-- HEADER -->
+  <div mat-dialog-title class="custom-dialog-title">
+    <div class="row align-items-center">
+      <div class="col-6">
+        <span class="Title">
+          {{isEditMode ? 'Edit Defect' :'Create Defect'}}
+        </span>
+      </div>
+      <div class="col-6 text-end">
+        <span mat-dialog-close class="close-btn">
+          <mat-icon>close</mat-icon>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <mat-dialog-content class="dialog-content">
+    <form [formGroup]="form">
+
+      <!-- ROW 1 -->
+      <div class="row mt-3">
+
+        <!-- Title -->
+        <div class="col-md-6">
+          <div class="form-group mb-3">
+            <label class="form-label">
+              Defect Title <span class="text-danger">*</span>
+            </label>
+            <input class="form-control" formControlName="title" placeholder="Enter title">
+            <mat-error *ngIf="form.get('title')?.touched && form.get('title')?.hasError('required')">
+              Title is required
+            </mat-error>
+          </div>
+        </div>
+
+        <!-- Severity -->
+        <div class="col-md-6">
+          <div class="form-group mb-3">
+            <label class="form-label">
+              Severity <span class="text-danger">*</span>
+            </label>
+            <input type="text" class="form-control" formControlName="severity" [matAutocomplete]="autoSeverity"
+              (focus)="showAllSeverity()" placeholder="Select Severity">
+            <mat-autocomplete #autoSeverity="matAutocomplete">
+              <mat-option *ngFor="let s of filteredSeverityList | async" [value]="s">
+                {{ s }}
+              </mat-option>
+            </mat-autocomplete>
+            <mat-error *ngIf="form.get('severity')?.touched && form.get('severity')?.hasError('required')">
+              Severity is required
+            </mat-error>
+
+            <mat-error
+              *ngIf="form.get('severity')?.touched && form.get('severity')?.hasError('invalidAutocompleteString')">
+              Please select a valid severity from the list
+            </mat-error>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ROW 2 -->
+      <div class="row">
+
+        <!-- Status -->
+        <div class="col-md-6">
+          <div class="form-group mb-3">
+            <label class="form-label">
+              Status <span class="text-danger">*</span>
+            </label>
+            <input type="text" class="form-control" formControlName="status" [matAutocomplete]="autoStatus"
+              (focus)="showAllStatus()" placeholder="Select Status">
+            <mat-autocomplete #autoStatus="matAutocomplete">
+              <mat-option *ngFor="let s of filteredStatusList | async" [value]="s">
+                {{ s }}
+              </mat-option>
+            </mat-autocomplete>
+
+            <mat-error *ngIf="form.get('status')?.touched && form.get('status')?.hasError('required')">
+              Status is required
+            </mat-error>
+
+            <mat-error *ngIf="form.get('status')?.touched && form.get('status')?.hasError('invalidAutocompleteString')">
+              Please select a valid status from the list
+            </mat-error>
+          </div>
+        </div>
+
+        <!-- Assigned To -->
+        <div class="col-md-6">
+          <div class="form-group mb-3">
+            <label class="form-label">
+              Assigned To <span class="text-danger">*</span>
+            </label>
+            <input type="text" class="form-control" formControlName="assignedTo" [matAutocomplete]="autoUser"
+              (focus)="showAllUsers()" placeholder="Select User">
+            <mat-autocomplete #autoUser="matAutocomplete" [displayWith]="displayUser">
+              <mat-option *ngFor="let user of filteredUsers | async" [value]="user.fullName">
+                {{ user.fullName }}
+              </mat-option>
+            </mat-autocomplete>
+
+            <mat-error *ngIf="form.get('assignedTo')?.touched && form.get('assignedTo')?.invalid">
+              Please select a valid user.
+            </mat-error>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="form-group">
+          <label class="form-label">Asset Name <span class="text-danger">*</span></label>
+          <mat-form-field class="w-100 compact-field" appearance="outline">
+            <input matInput placeholder="Search Asset" formControlName="assetId" [matAutocomplete]="autoAsset"
+              (focus)="assetTrigger.openPanel()" #assetTrigger="matAutocompleteTrigger">
+
+            <mat-autocomplete #autoAsset="matAutocomplete" [displayWith]="displayAsset">
+              <mat-option *ngFor="let asset of filteredAssets | async" [value]="asset.assetId">
+                {{ asset.assetName }}
+              </mat-option>
+            </mat-autocomplete>
+            <mat-error *ngIf="form.get('assetId')?.touched && form.get('assetId')?.hasError('required')">
+              Asset is required
+            </mat-error>
+
+            <mat-error *ngIf="form.get('assetId')?.touched && form.get('assetId')?.hasError('invalidAsset')">
+              Please select a valid asset from the list
+            </mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+
+
+
+      <div class="row">
+        <div class="form-group">
+          <label class="form-label">Project Name <span class="text-danger">*</span></label>
+
+          <mat-form-field class="w-100 compact-field" appearance="outline">
+            <input matInput placeholder="Search Project" formControlName="projectId" [matAutocomplete]="autoProject"
+              (focus)="projectTrigger.openPanel()" (blur)="form.get('projectId')?.markAsTouched()"
+              #projectTrigger="matAutocompleteTrigger">
+
+            <mat-autocomplete #autoProject="matAutocomplete" [displayWith]="displayProject">
+              <mat-option *ngFor="let p of filteredProjects | async" [value]="p.projectId">
+                {{ p.projectName }}
+              </mat-option>
+            </mat-autocomplete>
+            <!-- Required -->
+            <mat-error
+              *ngIf="form.get('projectId')?.hasError('required') && (form.get('projectId')?.touched || form.get('projectId')?.dirty)">
+              Project is required
+            </mat-error>
+
+            <!-- Invalid selection -->
+            <mat-error
+              *ngIf="form.get('projectId')?.hasError('invalidProject') && (form.get('projectId')?.touched || form.get('projectId')?.dirty)">
+              Please select a valid project from the list
+            </mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+      <!-- ROW 5 -->
+      <div class="row">
+        <div class="col-md-12">
+          <div class="form-group mb-3">
+            <label class="form-label">
+              Description
+            </label>
+            <textarea class="form-control" rows="3" formControlName="DefectDescription"
+              placeholder="Enter description"></textarea>
+          </div>
+        </div>
+      </div>
+      <!-- File Upload -->
+      <div class="row">
+        <div class="col-md-12">
+          <div class="form-group mb-3">
+            <label class="form-label p-3">Attach File</label>
+            <input #fileInput type="file" multiple (change)="onFilesSelect($event)" class="file-input" /><br />
+            <span class="text-info fs-6">(Maximum allowed file size is <strong>25 MB</strong>Total)</span>
+            <div class="mt-1">
+              <span *ngIf="selectedFiles.length > 0">
+                {{ selectedFiles.length }} file(s) selected
+              </span>
+              <span *ngIf="selectedFiles.length === 0"></span>
+            </div>
+            <div *ngIf="selectedFiles.length > 0" class="mt-3">
+              <strong>Selected Files:</strong>
+              <table class="table table-bordered mt-2">
+                <thead>
+                  <tr>
+                    <th>File Name</th>
+                    <th>Size (KB)</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let file of selectedFiles; let i = index">
+                    <td>{{ file.name }}</td>
+                    <td>{{ (file.size / 1024) | number:'1.0-2' }}</td>
+                    <td>
+                      <button mat-icon-button color="warn" (click)="removeSelectedFile(i)">
+                        <mat-icon>delete</mat-icon>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <table class="table table-bordered mt-3" *ngIf="attachmentsList.length > 0">
+              <thead>
+                <tr>
+                  <th>File Name</th>
+                  <th>Date</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let file of attachmentsList">
+                  <td>
+                    <a [href]="baseUrl + file.filePath" target="_blank">
+                      {{ file.fileName }}
+                    </a>
+                  </td>
+                  <td>{{ file.date | date:'dd/MM/yyyy hh:mm a' }}</td>
+                  <td>
+                    <button mat-icon-button color="warn" (click)="deleteAttachment(file)">
+                      <mat-icon>delete</mat-icon>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions class="dialog-actions">
+    <div class="container-fluid d-flex justify-content-end">
+      <button class="btn cancel-btn me-2" (click)="close()">Cancel</button>
+      <button class="btn btn-success" (click)="submit()">
+        {{isEditMode ? 'Edit Defect' :'Create Defect'}}
+      </button>
+    </div>
+  </mat-dialog-actions>
+
+</div>

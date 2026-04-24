@@ -1,0 +1,377 @@
+<app-loader></app-loader>
+<div class="main_container">
+
+  <div>
+    <div class="top_Action_container container-fluid">
+
+      <span>
+        <button type="button" class="btn btn-outline-dark rounded-0 fs-2 me-2 bi-plus"
+          (click)="openCreaterNewProjectDialog()" *ngIf="userRole !== 'User'">
+          Create New Project
+        </button>
+      </span>
+      <div class="search-data" *ngIf="userRole !== 'Admin' && userRole !== 'Lead' && userRole !== 'User'">
+        <span *ngIf="!isEnterpriseSearchOpen">
+          <label for="search" class="form-label">Search Project</label>
+          <input class="form-control" type="text" placeholder="Search" aria-label="Search"
+            (keyup)="FilterProject($event)">
+        </span>
+
+        <span>
+          <button type="button" class="btn btn-outline-dark rounded-0 fs-5 ms-2 me-2"
+            (click)="toggleEnterpriseSearch()">
+            {{isEnterpriseSearchOpen ? 'Project Book' : ' Global Search'}}
+          </button>
+        </span>
+      </div>
+      <div class="form-check fs-4 d-flex align-items-center"
+        *ngIf="!isEnterpriseSearchOpen && userRole !== 'Admin' && userRole !== 'Lead' && userRole !== 'User'">
+        <input class="form-check-input me-2" type="checkbox" (change)="toggleArchivedProjects()"
+          [checked]="showIsArchive">
+        <label class="form-check-label" for="flexCheckDefault">
+          Archived Projects
+        </label>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="userRole !== 'Admin' && userRole !== 'Lead' && userRole !== 'User' && !isEnterpriseSearchOpen">
+    <div class="container-fluid ">
+      <hr>
+      <div *ngIf="showIsArchive">
+        <div class="row mb-2 ">
+          <div class="col">
+            <div>
+              <h2><b>Archive Projects</b></h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="row" *ngIf="!isArchivedProjectAvailable">
+          <span class="mt-5 fs-5 "> No project is archived yet...!</span>
+        </div>
+
+        <div *ngIf="isArchivedProjectAvailable">
+          <div class="row">
+            <div class="col-md-3 mb-4" *ngFor="let project of displayedArchivedCards ; let i = index;">
+              <div class="card custom_card zoomIn  " (click)="projectDetails(project)">
+                <img [src]="cardImg+project.projectId" class="img-fluid" alt="...">
+                <div class="card-body card_body_custom">
+                  <span class="project_name_text">{{project.projectName}}</span>
+                  <div class="wrapper">
+                    <ol class="c-timeline">
+                      <li class="c-timeline__item">
+                        <div class="c-timeline__content">
+                          <h3 class="c-timeline__title">{{project.activityLogsByProjectInArchive[0].activity}}</h3>
+                          <h5 class="c-timeline__desc">{{project.activityLogsByProjectInArchive[0].createdOn |
+                            date:'dd.MM.yyyy'}}</h5>
+                        </div>
+                      </li>
+                      <li class="c-timeline__item">
+                        <div class="c-timeline__content">
+                          <h3 class="c-timeline__title">{{project.activityLogsByProjectInArchive[1].activity}}</h3>
+                          <h5 class="c-timeline__desc">{{project.activityLogsByProjectInArchive[1].createdOn |
+                            date:'dd.MM.yyyy'}}</h5>
+                        </div>
+                      </li>
+                      <li class="c-timeline__item">
+                        <div class="c-timeline__content">
+                          <h3 class="c-timeline__title">{{project.activityLogsByProjectInArchive[2].activity}}</h3>
+                          <h5 class="c-timeline__desc">{{project.activityLogsByProjectInArchive[2].createdOn |
+                            date:'dd.MM.yyyy'}}</h5>
+                        </div>
+                      </li>
+                      <li class="c-timeline__item">
+                      </li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-12 text-center">
+              <button class="btn btn-outline-dark rounded-0" (click)="loadMoreArchive()"
+                [disabled]="loadBtnArchiveFlag">Load More</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="!showIsArchive">
+        <div class="row mb-2 ">
+          <div class="col">
+            <div>
+              <h2><b>All Projects</b></h2>
+            </div>
+          </div>
+
+          <div class="row" *ngIf="!isProjectAvailable">
+            <span class="mt-5 fs-5 "> No projects are available...!</span>
+          </div>
+
+          <div *ngIf="isProjectAvailable">
+            <div class="row ">
+              <div class="col-md-3 mb-4 " *ngFor="let project of displayedCards ; let i = index;">
+                <div class="card custom_card zoomIn" (click)="projectDetails(project)">
+                  <img [src]="cardImg+project.projectId" class="img-fluid" alt="...">
+
+
+                  <div class="card-body card_body_custom">
+                    <span *ngIf="!project.isApproved" class="ribon"> <b> Not Approved </b></span>
+                    <span *ngIf="(project.isApproved && !project.doorScheduleFlag)" class="box Waiting_ribon"> <b>
+                        Awaiting Upload... </b></span>
+
+                    <div class="d-flex">
+                      <span class="project_name_text me-4">{{project.projectName}}</span>
+                    </div>
+
+                    <div class="wrapper">
+                      <ol class="c-timeline">
+                        <li class="c-timeline__item">
+                          <div class="c-timeline__content">
+                            <h3 class="c-timeline__title">{{project.activityLogsByProject[0].activity}}</h3>
+                            <h5 class="c-timeline__desc">{{project.activityLogsByProject[0].createdOn |
+                              date:'dd.MM.yyyy'}}</h5>
+                          </div>
+                        </li>
+                        <li class="c-timeline__item">
+                          <div class="c-timeline__content">
+                            <h3 class="c-timeline__title">{{project.activityLogsByProject[1].activity}}</h3>
+                            <h5 class="c-timeline__desc">{{project.activityLogsByProject[1].createdOn |
+                              date:'dd.MM.yyyy'}}</h5>
+                          </div>
+                        </li>
+                        <li class="c-timeline__item">
+                          <div class="c-timeline__content">
+                            <h3 class="c-timeline__title">{{project.activityLogsByProject[2].activity}}</h3>
+                            <h5 class="c-timeline__desc">{{project.activityLogsByProject[2].createdOn |
+                              date:'dd.MM.yyyy'}}</h5>
+                          </div>
+                        </li>
+                        <li class="c-timeline__item">
+                        </li>
+                      </ol>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-12 text-center">
+                <button class="btn btn-outline-dark rounded-0" (click)="loadMore()" [disabled]="loadBtnFlag">Load
+                  More</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="userRole == 'Admin' || userRole == 'Lead' || userRole == 'User'|| isEnterpriseSearchOpen">
+    <div class="container-fluid ">
+      <hr>
+      <div class="col-md-3">
+        <div class="form-group mb-4">
+          <span class=" fs-4 bi bi-list" (click)="toggleEnterpriseSearchFilter()"><b> Global Search </b></span>
+        </div>
+      </div>
+      <div *ngIf="isEnterpriseSearchFilter">
+        <div class="row">
+          <div class="col-md-3">
+            <div class="form-group mb-2">
+              <label for="projectnowise" class="form-label"><b>Project Number</b></label>
+
+              <input class="form-control" type="text" id="projectnumber" [(ngModel)]="SelectedProjectNumber"
+                placeholder="Enter Project Number">
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="form-group mb-2">
+              <label for="projectwise" class="form-label"><b>Project Name</b></label>
+              <input class="form-control" type="text" id="project" [(ngModel)]="SelectedProject"
+                placeholder="Enter Project Name">
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="form-group mb-2 ">
+              <label for="productwise" class="form-label"><b>Country</b></label>
+              <ng-select class="custom_select" [virtualScroll]="true" [(ngModel)]="SelectedCountry"
+                (change)="getCityList()">
+                <ng-option value="" disabled selected>Select Country</ng-option>
+                <ng-option *ngFor="let country of countryList"
+                  [value]="country.countryName">{{country.countryName}}</ng-option>
+              </ng-select>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="form-group mb-2 ">
+              <label for="Project Active Status" class="form-label"><b>Project Active Status</b></label>
+
+              <ng-select class="custom_select" [virtualScroll]="true" [(ngModel)]="SelectedProjectStatus"
+                [readonly]="userRole !== 'Admin' && userRole !== 'Lead' && userRole !== 'User'">
+
+                <ng-option value="" selected>All</ng-option>
+                <ng-option value="Active">Active Projects</ng-option>
+                <ng-option value="Archive">Archive Projects</ng-option>
+              </ng-select>
+            </div>
+          </div>
+
+        </div>
+        <div class="form-check form-switch mt-2 mb-2">
+          <label class="form-check-label" for="flexSwitchCheckChecked1">Advanced Search</label>
+          <input class="form-check-input" type="checkbox" (change)="showOptionalSearch($event);" role="switch"
+            id="flexSwitchCheckChecked1" [(ngModel)]="isShowOptionalSearch">
+        </div>
+        <div *ngIf="isShowOptionalSearch">
+          <div class="row mt-1">
+
+            <!-- <div class="col-md-3">
+              <div class="form-group mb-2">
+                <label for="quotationnowise" class="form-label"><b>Quotation Number</b></label>
+                <input class="form-control" type="text" id="quotationnumber" [(ngModel)]="SelectedQuotationNumber"
+                  placeholder="Enter Quotation Number">
+              </div>
+            </div> -->
+            <div class="col-md-3">
+              <div class="form-group mb-2">
+                <label for="fromdate" class="form-label"><b>From Date</b></label>
+                <input type="date" class="form-control" [(ngModel)]="SelectedfromDate" id="requiredDate"
+                  (change)="onFromDateChange()" [max]="SelectedtoDate" />
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="form-group mb-2">
+                <label for="todate" class="form-label"><b>To Date</b></label>
+                <input type="date" class="form-control small-label" [(ngModel)]="SelectedtoDate"
+                  [min]="SelectedfromDate" (change)="onToDateChange()" />
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="form-group mb-2 ">
+                <label for="productwise" class="form-label"><b>City</b></label>
+                <ng-select class="custom_select" [virtualScroll]="true" [(ngModel)]="SelectedCity">
+                  <ng-option value="" disabled selected>Select City</ng-option>
+                  <ng-option *ngFor="let city of cityList" [value]="city">{{city}}</ng-option>
+                </ng-select>
+              </div>
+            </div>
+          </div>
+          <div class="row mb-1">
+            <div class="col-md-3">
+              <div class="form-group mb-4 ">
+                <label for="companywise" class="form-label"><b>Company</b></label>
+                <ng-select class="custom_select" [virtualScroll]="true" [(ngModel)]="SelectedCompany"
+                  [readonly]="userRole != 'Admin' && userRole != 'Lead' && userRole != 'User'">
+                  <ng-option value="" disabled selected>Select Company</ng-option>
+                  <ng-option *ngFor="let CompanyList of companyList"
+                    [value]="CompanyList.companyId">{{CompanyList.companyName}}</ng-option>
+                </ng-select>
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="form-group mb-4">
+                <label class="form-label">
+                  <b>Construction Project</b>
+                </label>
+                <ng-select class="custom_select" [items]="constructionProjectList" [searchable]="true"
+                  [clearable]="true" [addTag]="false" [markFirst]="false" [selectOnTab]="false"
+                  placeholder="Select Construction Project" [(ngModel)]="SelectedConstructionProject"
+                  (search)="onSearch($event)" (blur)="onProjectBlur()">
+                </ng-select>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col">
+            <button type="button" class="btn btn-outline-dark rounded-0 me-2" (click)="getAllFiltersData(true)">
+              Apply
+            </button>
+            <button type="button" class="btn btn-outline-dark rounded-0 me-2" (click)="ResetData()">
+              Reset
+            </button>
+            <button class="btn btn-outline-success rounded-0  me-2" (click)="exportExcel()">Export To
+              Excel</button>
+            <button type="button" class="btn btn-outline-success rounded-0 text-nowrap"
+              (click)="exportPdf('Project_List.pdf')">
+              Export To Pdf
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="card shadow mb-4 mt-4">
+        <div class="card-header">
+          <b>Project Info</b>
+        </div>
+        <div class="table-responsive custom_table ">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th (click)="sort('constructionProject')">Construction Project<i class="bi-arrow-down-up"
+                    [ngClass]="{'bi-sort-up': sortKey === 'constructionProject' && sortReverse, 'bi-sort-down': sortKey === 'constructionProject' && !sortReverse}"></i>
+                </th>
+                <th (click)="sort('projectName')">Project Name<i class="bi-arrow-down-up"
+                    [ngClass]="{'bi-sort-up': sortKey === 'projectName' && sortReverse, 'bi-sort-down': sortKey === 'projectName' && !sortReverse}"></i>
+                </th>
+                <!-- <th (click)="sort('latestQuotationNo')">Latest Quotation No <i class="bi-arrow-down-up"
+                    [ngClass]="{'bi-sort-up': sortKey === 'latestQuotationNo' && sortReverse, 'bi-sort-down': sortKey === 'latestQuotationNo' && !sortReverse}"></i>
+                </th> -->
+                <!-- <th (click)="sort('doorCount')">Door Count <i class="bi-arrow-down-up"
+                    [ngClass]="{'bi-sort-up': sortKey === 'doorCount' && sortReverse, 'bi-sort-down': sortKey === 'doorCount' && !sortReverse}"></i>
+                </th>
+                <th (click)="sort('projectValue')"> Project Value <i class="bi-arrow-down-up"
+                    [ngClass]="{'bi-sort-up': sortKey === 'projectValue' && sortReverse, 'bi-sort-down': sortKey === 'projectValue' && !sortReverse}"></i>
+                </th> -->
+                <th (click)="sort('projectStatus')"> Project Status <i class="bi-arrow-down-up"
+                    [ngClass]="{'bi-sort-up': sortKey === 'projectStatus' && sortReverse, 'bi-sort-down': sortKey === 'projectStatus' && !sortReverse}"></i>
+                </th>
+                <th (click)="sort('companyName')">Company <i class="bi-arrow-down-up"
+                    [ngClass]="{'bi-sort-up': sortKey === 'companyName' && sortReverse, 'bi-sort-down': sortKey === 'companyName' && !sortReverse}"></i>
+                </th>
+                <th (click)="sort('projectOwner')">Project Owner <i class="bi-arrow-down-up"
+                    [ngClass]="{'bi-sort-up': sortKey === 'projectOwner' && sortReverse, 'bi-sort-down': sortKey === 'projectOwner' && !sortReverse}"></i>
+                </th>
+                <th (click)="sort('contactEmail')">Project Owner Email<i class="bi-arrow-down-up"
+                    [ngClass]="{'bi-sort-up': sortKey === 'contactEmail' && sortReverse, 'bi-sort-down': sortKey === 'contactEmail' && !sortReverse}"></i>
+                </th>
+                <th (click)="sort('contactMobile')">Project Owner Mobile <i class="bi-arrow-down-up"
+                    [ngClass]="{'bi-sort-up': sortKey === 'contactMobile' && sortReverse, 'bi-sort-down': sortKey === 'contactMobile' && !sortReverse}"></i>
+                </th>
+                <th (click)="sort('createdDate')">Created Date <i class="bi-arrow-down-up"
+                    [ngClass]="{'bi-sort-up': sortKey === 'createdDate' && sortReverse, 'bi-sort-down': sortKey === 'createdDate' && !sortReverse}"></i>
+                </th>
+                <th (click)="sort('lastModifiedDate')">Last Modified Date <i class="bi-arrow-down-up"
+                    [ngClass]="{'bi-sort-up': sortKey === 'lastModifiedDate' && sortReverse, 'bi-sort-down': sortKey === 'lastModifiedDate' && !sortReverse}"></i>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                *ngFor="let allProjectfilterData of AllProjectFilterData | paginate: { totalItems: totalRecords, itemsPerPage: itemsPerPage, currentPage:pages,} ">
+                <td>{{ allProjectfilterData.constructionProject ? allProjectfilterData.constructionProject : '-' }}</td>
+                <td (click)="projectDetailsdata(allProjectfilterData)" class="tableData"><a
+                    class="project-link">{{allProjectfilterData.projectName}}</a></td>
+                <!-- <td>{{allProjectfilterData.latestQuotationNo ? allProjectfilterData.latestQuotationNo : '-'}}</td> -->
+                <!-- <td class="text-end">{{allProjectfilterData.doorCount}}</td>
+                <td class="text-end">{{allProjectfilterData.projectValue | number:'1.2-2' }}</td> -->
+                <td>{{allProjectfilterData.projectStatus}}</td>
+                <td>{{capitalizeWords(allProjectfilterData.companyName)}}</td>
+                <td>{{capitalizeWords(allProjectfilterData.projectOwner)}}</td>
+                <td>{{capitalizeWords(allProjectfilterData.contactEmail)}}</td>
+                <td>{{capitalizeWords(allProjectfilterData.contactMobile)}}</td>
+                <td>{{allProjectfilterData.createdDate | date:'dd-MM-yyyy hh:mm a'}}</td>
+                <td>{{allProjectfilterData.lastModifiedDate| date:'dd-MM-yyyy hh:mm a'}}</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="row mt-2">
+            <pagination-controls (pageChange)="loadPaginationData($event)"></pagination-controls>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

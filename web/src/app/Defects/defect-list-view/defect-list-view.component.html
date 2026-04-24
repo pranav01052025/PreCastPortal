@@ -1,0 +1,275 @@
+<app-loader></app-loader>
+<div class="main_container">
+  <div class="top_Action_container container-fluid">
+    <!-- ================= TOP BAR ================= -->
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <button
+        class="btn btn-outline-dark rounded-0 fs-4 me-2 bi-plus"
+        (click)="openCreateDefectModal()"
+      >
+        Create Defect
+      </button>
+    </div>
+  </div>
+  <hr />
+
+  <!-- ================= GLOBAL SEARCH HEADER  ================= -->
+  <div class="card mb-3">
+    <div class="card-body">
+      <div class="mb-3">
+        <h5
+          class="global-search-header mb-3 fw-bold fs-4"
+          (click)="toggleAdvancedSearch()"
+        >
+          <i class="bi bi-list me-2"></i>
+          Global Search
+        </h5>
+        <!-- ================= FILTER PANEL  ================= -->
+        <div *ngIf="isAdvancedSearchOpen">
+          <div class="row g-3">
+            <div class="col-md-3">
+              <label class="fw-semibold">Project Name</label>
+              <input
+                class="form-control"
+                placeholder="Enter Project Name"
+                [(ngModel)]="SelectedProject"
+              />
+            </div>
+
+            <div class="col-md-3">
+              <label class="fw-semibold">Severity</label>
+
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="SelectedSeverity"
+                [matAutocomplete]="autoSeverity"
+                (input)="filterSeverity(SelectedSeverity)"
+                placeholder="Select Severity"
+              />
+
+              <mat-autocomplete #autoSeverity="matAutocomplete">
+                <mat-option *ngFor="let s of filteredSeverityList" [value]="s">
+                  {{ s }}
+                </mat-option>
+              </mat-autocomplete>
+            </div>
+
+            <div class="col-md-3">
+              <label class="fw-semibold">Status</label>
+
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="SelectedStatus"
+                [matAutocomplete]="autoStatus"
+                (input)="filterStatus(SelectedStatus)"
+                placeholder="Select Status"
+              />
+
+              <mat-autocomplete #autoStatus="matAutocomplete">
+                <mat-option *ngFor="let s of filteredStatusList" [value]="s">
+                  {{ s }}
+                </mat-option>
+              </mat-autocomplete>
+            </div>
+
+            <div class="col-md-3">
+              <label class="fw-semibold">Assigned To</label>
+
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="SelectedUser"
+                [matAutocomplete]="autoUser"
+                (input)="filterUsersList(SelectedUser)"
+                (focus)="filterUsersList('')"
+                placeholder="Select Assigned To"
+              />
+
+              <mat-autocomplete #autoUser="matAutocomplete">
+                <mat-option
+                  *ngFor="let user of filteredUsersList"
+                  [value]="user.fullName"
+                >
+                  {{ user.fullName }}
+                </mat-option>
+              </mat-autocomplete>
+            </div>
+          </div>
+
+          <!-- ================= ACTION BUTTONS ================= -->
+          <div class="mt-3">
+            <button
+              type="button"
+              class="btn btn-outline-dark rounded-0 me-2"
+              (click)="applyFilters()"
+            >
+              Apply
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-outline-dark rounded-0 me-2"
+              (click)="resetFilters()"
+            >
+              Reset
+            </button>
+            <button
+              class="btn btn-outline-dark rounded-0 me-2"
+              (click)="exportExcel()"
+            >
+              Export To Excel
+            </button>
+            <button
+              class="btn btn-outline-dark rounded-0 me-2"
+              (click)="exportPdf()"
+            >
+              Export To PDF
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TABLE ================= -->
+  <div class="card shadow">
+    <div class="card-header">
+      <b>Defect Info</b>
+    </div>
+
+    <div class="table-responsive p-3">
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th (click)="sort('defectTitle')">
+              Defect Title
+              <i
+                class="bi-arrow-down-up"
+                [ngClass]="{
+                  'bi-sort-up': sortKey === 'defectTitle' && sortReverse,
+                  'bi-sort-down': sortKey === 'defectTitle' && !sortReverse,
+                }"
+              ></i>
+            </th>
+            <th (click)="sort('projectName')">
+              Project Name
+              <i
+                class="bi-arrow-down-up"
+                [ngClass]="{
+                  'bi-sort-up': sortKey === 'projectName' && sortReverse,
+                  'bi-sort-down': sortKey === 'projectName' && !sortReverse,
+                }"
+              ></i>
+            </th>
+            <th (click)="sort('description')">
+              Description
+              <i
+                class="bi-arrow-down-up"
+                [ngClass]="{
+                  'bi-sort-up': sortKey === 'description' && sortReverse,
+                  'bi-sort-down': sortKey === 'description' && !sortReverse,
+                }"
+              ></i>
+            </th>
+            <th (click)="sort('severity')">
+              Severity
+              <i
+                class="bi-arrow-down-up"
+                [ngClass]="{
+                  'bi-sort-up': sortKey === 'severity' && sortReverse,
+                  'bi-sort-down': sortKey === 'severity' && !sortReverse,
+                }"
+              ></i>
+            </th>
+            <th (click)="sort('status')">
+              Status
+              <i
+                class="bi-arrow-down-up"
+                [ngClass]="{
+                  'bi-sort-up': sortKey === 'status' && sortReverse,
+                  'bi-sort-down': sortKey === 'status' && !sortReverse,
+                }"
+              ></i>
+            </th>
+            <th (click)="sort('assignedTo')">
+              Assigned To
+              <i
+                class="bi-arrow-down-up"
+                [ngClass]="{
+                  'bi-sort-up': sortKey === 'assignedTo' && sortReverse,
+                  'bi-sort-down': sortKey === 'assignedTo' && !sortReverse,
+                }"
+              ></i>
+            </th>
+            <th (click)="sort('recStartDate')">
+              Created Date
+              <i
+                class="bi-arrow-down-up"
+                [ngClass]="{
+                  'bi-sort-up': sortKey === 'recStartDate' && sortReverse,
+                  'bi-sort-down': sortKey === 'recStartDate' && !sortReverse,
+                }"
+              ></i>
+            </th>
+
+            <!-- <th>Action</th> -->
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr
+            *ngFor="
+              let d of defects
+                | paginate: { itemsPerPage: pageSize, currentPage: page }
+            "
+          >
+            <td>{{ d.defectTitle }}</td>
+            <td>
+              <span
+                class="text-primary fw-semibold cursor-pointer"
+                style="cursor: pointer"
+                (click)="openDefectFromProject(d)"
+              >
+                {{ d.projectName || "-" }}
+              </span>
+            </td>
+            <td>{{ d.defectDescription }}</td>
+            <td>
+              <span class="badge" [ngClass]="getSeverityClass(d.severity)">
+                {{ d.severity }}
+              </span>
+            </td>
+
+            <td>
+              <span class="badge" [ngClass]="getStatusClass(d.status)">
+                {{ d.status }}
+              </span>
+            </td>
+
+            <td>{{ d.assignedTo || "-" }}</td>
+            <td>{{ d.recStartDate }}</td>
+            <td>
+              <!-- <button class="btn btn-sm btn-outline-primary me-2"
+                      (click)="editDefect(d)">
+                Edit
+              </button> -->
+
+              <!-- <button class="btn btn-sm btn-outline-danger"
+                      (click)="confirmDelete(d)">
+                Delete
+              </button> -->
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="mt-3">
+        <pagination-controls (pageChange)="page = $event">
+        </pagination-controls>
+      </div>
+    </div>
+
+    <!-- ================= PAGINATION ================= -->
+  </div>
+</div>

@@ -1,0 +1,188 @@
+* {
+  font-family: "Artifakt Element", sans-serif !important;
+}
+
+.login_container {
+  overflow: auto;
+  height: 100vh;
+}
+.logo_name {
+    width: 100px;
+    height: 100px;
+}
+.navbar-brand {
+  position: relative;
+}
+
+.trademark-img {
+  position: absolute;
+  top: -8px;
+  right: -12px;
+  font-size: 0.9em;
+}
+
+.Contact_text_field {
+  display: flex;
+  align-items: center;
+}
+
+.main_body_container {
+  padding-left: 4rem;
+  padding-right: 4rem;
+}
+
+.img-fluid {
+  width: 100%;
+}
+.img-container iframe {
+  height: 70vh;
+  object-fit: cover;
+}
+
+.main_text_container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.text_container {
+  display: flex;
+  flex-direction: column;
+  /* align-items: start; */
+  padding-bottom: 0rem !important;
+}
+
+.text_container_subText {
+  font-size: 9.312169312169312vh;
+  line-height: 1.2;
+  text-wrap: nowrap;
+}
+
+.btn_container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding-top: 1rem !important;
+}
+
+
+.enter_btn {
+  font-size: 1.5rem!important;             
+  padding: 0.4rem 1.8rem;        
+  cursor: pointer !important;
+  background-color: #0696d7;
+  display: flex;               
+  justify-content: center;    
+  align-items: center;         
+  text-align: center;
+}
+.bi-arrow-right {
+  margin-left: 2rem;
+}
+
+.trademark {
+  position: relative;
+}
+
+.trademark::after {
+  content: "®";
+  font-size: 0.7em;
+  position: absolute;
+  top: -0.4em;
+  right: -0.7em;
+}
+
+footer {
+  font-size: 12px;
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 1rem;
+  }
+
+  .navbar-brand img {
+    width: 150px;
+  }
+  ul {
+    margin-top: 2vh;
+  }
+  .container {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+
+  .main_body_container {
+    padding: 1rem;
+    flex-direction: column;
+    text-align: center;
+    height: auto;
+  }
+
+  .main_text_container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .text_container {
+    padding: 2rem !important;
+    margin-top: 0;
+  }
+
+  .text_container_subText {
+    font-size: 6vh;
+    text-wrap: wrap;
+  }
+
+  .btn_container {
+    padding: 1rem !important;
+    align-items: start;
+    justify-content: start;
+  }
+
+  .enter_btn {
+    font-size: 2.5vh;
+    padding-left: 1.5rem;
+    padding-right: 0.5rem;
+  }
+
+  .Contact_text_field {
+    margin-bottom: 1rem;
+  }
+
+  .navbar-toggler {
+    margin-top: 0.5rem;
+  }
+
+  .trademark-img {
+    top: -5px;
+    right: -8px;
+    font-size: 0.7em;
+  }
+  footer {
+    margin-top: 10px;
+  }
+  .img-container iframe {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+}
+@media (max-width: 992px) {
+  .navbar-collapse {
+    position: relative;
+    left: 0;
+    width: 100%;
+    display: none;
+  }
+
+  .navbar-collapse.show {
+    display: block;
+  }
+}

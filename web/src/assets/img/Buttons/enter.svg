@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297" height="80" viewBox="0 0 297 80">
+  <g id="Group_2394" data-name="Group 2394" transform="translate(-615 -701)">
+    <g id="Group_2392" data-name="Group 2392" transform="translate(371 -84)">
+      <path id="Path_9100" data-name="Path 9100" d="M0,0H297V80H0Z" transform="translate(244 785)" fill="#20874e"/>
+      <text id="Enter" transform="translate(244 807)" fill="#fff" font-size="36" font-family="'AllianceNo\.2-Regular', 'Alliance No\.2'"><tspan x="-45.009" y="29">Enter</tspan></text>
+    </g>
+    <g id="Group_2391" data-name="Group 2391" transform="translate(811.43 762.212) rotate(-90)">
+      <path id="Path_17" data-name="Path 17" d="M21.212,71.449a2.6,2.6,0,0,0,1.536-.629L41.726,52.958a2.236,2.236,0,0,0,.087-3.157,2.3,2.3,0,0,0-3.157-.087L23.445,64.052V2.233a2.233,2.233,0,1,0-4.466,0V64.052L3.768,49.713A2.338,2.338,0,0,0,.611,49.8,2.236,2.236,0,0,0,.7,52.958L19.677,70.82a1.983,1.983,0,0,0,1.535.629Z" transform="translate(0 0)" fill="#fff"/>
+    </g>
+  </g>
+</svg>

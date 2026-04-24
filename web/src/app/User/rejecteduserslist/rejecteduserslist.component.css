@@ -1,0 +1,83 @@
+/* Dorpdown or Text  */
+.custom-dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  display: block; 
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-top: none;
+  width: 100%;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.dropdown-menu li {
+  padding: 5px;
+  cursor: pointer;
+}
+
+.dropdown-menu li:hover {
+  background-color: #f2f2f2;
+}
+
+
+
+.ng-select.custom_select {
+  border-radius: 0;
+  width: 100%;
+}
+
+
+.action_btn {
+  margin: 0%;
+  border: none;
+  cursor: pointer !important;
+  font-size:medium
+}
+
+/* table style */
+.table-hover{
+  overflow-x: auto;
+  max-width: 110rem;
+  -webkit-overflow-scrolling: touch;
+
+table {
+  width: 110%;
+  border-collapse: collapse;
+ }
+th, td {
+  padding: 8px;
+  text-align: left;
+  border: 1px solid #ddd;
+}
+th, td {
+  min-width: 12rem;
+  width: 10rem;
+}
+th:last-child, td:last-child {
+  min-width: 120px;
+}
+.rowData{
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+}
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 10px;
+}
+
+.fs-3 {
+  font-size: 1.5rem;
+}

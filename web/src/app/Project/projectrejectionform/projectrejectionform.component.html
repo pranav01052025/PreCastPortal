@@ -1,0 +1,28 @@
+
+<div class="main_container">
+    <app-loader></app-loader>
+    <div mat-dialog-title class="d-flex flex-row justify-content-between mt-4 ">
+      <span  class="fs-5 ">
+        Project Details</span>
+        <span mat-dialog-close style="float: right;"><mat-icon>close</mat-icon></span>
+    </div>
+    <mat-dialog-content >
+      <form [formGroup]="signupForm">
+        <div class="mb-3">
+          <label for="message-text" class="col-form-label">Reject Reason*</label>
+          <textarea class="form-control" rows="4" formControlName="Message" [ngClass]="{ 'is-invalid': submitted && f['Message'].errors }"></textarea>
+          <div *ngIf="submitted && f['Message'].errors" class="invalid-feedback">
+            <div *ngIf="f['Message'].errors['required'] || f['Message'].errors['whitespace'] ">Reject Reason is required</div>
+  
+          </div>
+        </div>
+      </form>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+      <div class="container-fluid">
+        <button type="submit" class=" btn btn-danger rounded-0 action_btn me-2" (click)="onReject()">Reject</button>
+     
+      </div>
+    </mat-dialog-actions>
+  </div>
+  

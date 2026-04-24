@@ -1,0 +1,386 @@
+<div class="div">
+    <app-loader></app-loader>
+    <div mat-dialog-title class="d-flex flex-row justify-content-between mt-4 border-1">
+        <span class="fs-5 ">
+           Company Details</span>
+        <span mat-dialog-close style="float: right;"><mat-icon>close</mat-icon></span>
+    </div>
+    <div mat-dialog-content class="dialog-content">
+        <form [formGroup]="CompanyForm"  class="company-details-form mt-3">
+            <div class="row mb-2 mt-2">
+                <div class="col-md">
+                    <mat-form-field class="full-width" appearance="outline" [color]="'primary'">
+                        <mat-label>Company Name</mat-label>
+                        <input matInput formControlName="companyName" maxlength="100" appNoWhiteSpace required>
+                        <mat-hint align="end">{{CompanyForm.get('companyName')?.value.length}}/100</mat-hint>
+                        <mat-error *ngIf="CompanyForm.get('companyName')?.hasError('required')">Company Name is
+                            required.</mat-error>
+                        <mat-error *ngIf="CompanyForm.get('companyName')?.hasError('whitespace')">Company Name cannot have leading or trailing spaces.</mat-error>
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <div class="row mb-2 mt-2">
+                <div class="col-md" style="flex: 2;">
+                    <mat-form-field class="full-width" appearance="outline" [color]="'primary'">
+                        <mat-label>Description</mat-label>
+                        <textarea matInput formControlName="description" maxlength="250" [rows]="1"
+                            placeholder="Enter Description"></textarea>
+                        <mat-hint align="end">{{CompanyForm.get('description')?.value.length}}/250</mat-hint>
+                        <mat-error *ngIf="CompanyForm.get('description')?.hasError('required')">Description is
+                            required.</mat-error>
+                        <mat-error *ngIf="CompanyForm.get('description')?.hasError('whitespace')">
+                            Description cannot have leading or trailing spaces.
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div class="col-md" style="flex: 2;">
+                    <mat-form-field class="full-width" appearance="outline" [color]="'primary'">
+                        <mat-label>Address</mat-label>
+                        <textarea matInput formControlName="address" maxlength="250" [rows]="1"
+                            placeholder="Enter Address"></textarea>
+                        <mat-hint align="end">{{CompanyForm.get('address')?.value.length}}/250</mat-hint>
+                        <mat-error *ngIf="CompanyForm.get('address')?.hasError('required')">Address is
+                            required.</mat-error>
+                        <mat-error *ngIf="CompanyForm.get('address')?.hasError('whitespace')">
+                            Description cannot have leading or trailing spaces.
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <div class="row mb-2 mt-2">
+                <div class="col-md">
+                    <mat-form-field class="full-width" appearance="outline" [color]="'primary'">
+                        <mat-label>Industry</mat-label>
+                        <input matInput formControlName="industry" maxlength="100"
+                        placeholder="Enter Industry" >
+                        <mat-hint align="end">{{CompanyForm.get('industry')?.value.length}}/100</mat-hint>
+                        <!-- <mat-select formControlName="industry" >
+                            <mat-option *ngFor="let industry of IndustryOptions" [value]="industry.industryName">{{
+                                industry.industryName }}</mat-option>
+                        </mat-select>
+                        <mat-error *ngIf="CompanyForm.get('industry')?.hasError('required')">Industry is
+                            required.</mat-error> -->
+                    </mat-form-field>
+                </div>
+
+                <div class="col-md">
+                    <mat-form-field class="full-width" appearance="outline" [color]="'primary'">
+                        <mat-label>Owner</mat-label>
+                        <input matInput formControlName="owner" maxlength="100"
+                            placeholder="Enter Owner">
+                        <mat-hint align="end">{{CompanyForm.get('owner')?.value.length}}/100</mat-hint>
+                        <mat-error *ngIf="CompanyForm.get('owner')?.hasError('required')">Owner is required.</mat-error>
+                        <mat-error *ngIf="CompanyForm.get('owner')?.hasError('pattern')">Owner Name should not start
+                            with a number or special character.
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <div class="row mb-2 mt-2">
+                <div class="col-md">
+                    <!-- <mat-form-field color="primary" appearance="outline" class="full-width">
+                        <mat-label>Country</mat-label>
+                        <input (input)="filterCountries()" formControlName="country" [(ngModel)]="searchCountryInput"
+                            matInput placeholder="Search Country" appNoWhiteSpace
+                            [matAutocomplete]="autoCompleteCountry">
+
+                        <mat-error *ngIf="CompanyForm.get('country')?.hasError('whitespace')">
+                            Country name cannot have leading or trailing spaces.
+                        </mat-error>
+                    </mat-form-field>
+                    <mat-autocomplete #autoCompleteCountry="matAutocomplete" (click)="$event.stopPropagation()">
+                        <mat-option *ngFor="let country of filteredCountries" [value]="country.countryName"
+                            (click)="selectCountry(country.countryName, country.countryMobileCode)">
+                            {{ country.countryName }}
+                        </mat-option>
+                    </mat-autocomplete> -->
+
+                    <mat-form-field class="full-width" appearance="outline" >
+                      <mat-label>Country</mat-label>
+                      <input (input)="filterCountries()" type="text" matInput formControlName="country" [matAutocomplete]="CountryAutocomplete" [(ngModel)]="searchCountryInput" >
+                      <mat-autocomplete #CountryAutocomplete="matAutocomplete">
+                        <mat-option (onSelectionChange)="selectCountry(country.countryName, country.countryMobileCode)" *ngFor="let country of filteredCountries" [value]="country.countryName">
+                          {{ country.countryName }}
+                        </mat-option>
+                      </mat-autocomplete>
+
+                    </mat-form-field>
+                  </div>
+
+                <div class="col-md">
+                    <mat-form-field color="primary" appearance="outline" class="full-width">
+                        <mat-label>City</mat-label>
+                        <input (input)="filterCities()" formControlName="city" [(ngModel)]="searchCityInput" matInput
+                            placeholder="Search City" appNoWhiteSpace [matAutocomplete]="autoCompleteCity">
+                        <!-- <mat-error *ngIf="CompanyForm.get('city')?.hasError('required')">
+                            City is required.
+                        </mat-error> -->
+                        <mat-error *ngIf="CompanyForm.get('city')?.hasError('whitespace')">
+                            City name cannot have leading or trailing spaces.
+                        </mat-error>
+                    </mat-form-field>
+                    <mat-autocomplete #autoCompleteCity="matAutocomplete" (click)="$event.stopPropagation()">
+                        <mat-option *ngFor="let city of filteredCities" [value]="city">
+                            {{ city }}
+                        </mat-option>
+                    </mat-autocomplete>
+                </div>
+            </div>
+            <div class="row mb-2 mt-2">
+                <div class="col-md-2">
+                    <mat-form-field color="primary" appearance="outline" class="full-width">
+                        <mat-label>Country Code Contact Number 1</mat-label>
+                        <input (input)="filterContactNoCode1()" formControlName="contactNoCode1"
+                            [(ngModel)]="searchContactNoCode1" matInput placeholder="Country Code 1">
+                            <!-- [matAutocomplete]="autoCompleteContactNo1" -->
+                        <mat-error *ngIf="CompanyForm.get('contactNoCode1')?.hasError('required')">
+                            Field is required.
+                        </mat-error>
+                        <mat-error *ngIf="CompanyForm.get('contactNoCode1')?.hasError('whitespace')">
+                            No leading & trailing space.
+                        </mat-error>
+                        <mat-error *ngIf="CompanyForm.get('contactNoCode1')?.hasError('pattern')">
+                            Enter country code with '+' symbol.
+                        </mat-error>
+                    </mat-form-field>
+                    <mat-autocomplete #autoCompleteContactNo1="matAutocomplete" (click)="$event.stopPropagation()">
+                        <mat-option *ngFor="let contactNoCode of filteredContactNoCode1"
+                            [value]="contactNoCode.countryMobileCode"
+                            (click)="selectContactNoCode1(contactNoCode.countryMobileCode)">
+                            {{ contactNoCode.countryMobileCode }}
+                        </mat-option>
+                    </mat-autocomplete>
+                </div>
+
+                <div class="col-md">
+                    <mat-form-field class="full-width" appearance="outline" [color]="'primary'">
+                        <mat-label>Contact Number 1</mat-label>
+                        <input matInput formControlName="contactNumber1" maxlength="15"
+                            [placeholder]="selectedCountry ? '' : 'Enter Contact Number 1'">
+                        <mat-hint align="end">{{ CompanyForm.get('contactNumber1')?.value.length }} / 15</mat-hint>
+                        <mat-error *ngIf="CompanyForm.get('contactNumber1')?.hasError('required')">
+                            Field is required.
+                        </mat-error>
+                        <mat-error *ngIf="CompanyForm.get('contactNumber1')?.hasError('pattern')">
+                            Invalid Contact Number format.
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div class="col-md-2">
+                    <mat-form-field color="primary" appearance="outline" class="full-width">
+                        <mat-label>Country Code Contact Number 1</mat-label>
+                        <input (input)="filterContactNoCode2()" formControlName="contactNoCode2"
+                            [(ngModel)]="searchContactNoCode2" matInput placeholder="Country Code 2">
+                             <!-- [matAutocomplete]="autoCompleteContactNo2" -->
+                        <mat-error *ngIf="CompanyForm.get('contactNoCode2')?.hasError('required')">
+                            Field is required.
+                        </mat-error>
+                        <mat-error *ngIf="CompanyForm.get('contactNoCode2')?.hasError('whitespace')">
+                            No leading & trailing space.
+                        </mat-error>
+                        <mat-error *ngIf="CompanyForm.get('contactNoCode2')?.hasError('pattern')">
+                            Enter country code with '+' symbol.
+                        </mat-error>
+                    </mat-form-field>
+                    <mat-autocomplete #autoCompleteContactNo2="matAutocomplete" (click)="$event.stopPropagation()">
+                        <mat-option *ngFor="let contactNoCode of filteredContactNoCode2"
+                            [value]="contactNoCode.countryMobileCode"
+                            (click)="selectContactNoCode2(contactNoCode.countryMobileCode)">
+                            {{ contactNoCode.countryMobileCode }}
+                        </mat-option>
+                    </mat-autocomplete>
+                </div>
+                <div class="col-md">
+                    <mat-form-field class="full-width" appearance="outline" [color]="'primary'">
+                        <mat-label>Contact Number 2</mat-label>
+                        <input matInput formControlName="contactNumber2" maxlength="15"
+                            [placeholder]="selectedCountry ? '' : 'Enter Contact Number 2'">
+                        <mat-hint align="end">{{CompanyForm.get('contactNumber2')?.value.length}}/15</mat-hint>
+                        <mat-error *ngIf="CompanyForm.get('contactNumber2')?.hasError('required')">Field is
+                            required.</mat-error>
+                        <mat-error *ngIf="CompanyForm.get('contactNumber2')?.hasError('pattern')">Invalid Contact Number
+                            format.</mat-error>
+
+                    </mat-form-field>
+                </div>
+
+            </div>
+
+            <div class="row mb-2 mt-2">
+                <div class="col-md-2">
+                    <mat-form-field color="primary" appearance="outline" class="full-width">
+                        <mat-label>Country Code Landline Number 1</mat-label>
+                        <input (input)="filterLandLineNoCode1()" formControlName="landLineCode1"
+                            [(ngModel)]="searchLandLineNoCode1" matInput placeholder="Country Code" >
+                             <!-- [matAutocomplete]="autoCompleteLLNo1"> -->
+                        <mat-error *ngIf="CompanyForm.get('landLineCode1')?.hasError('required')">
+                            Field is required.
+                        </mat-error>
+                        <mat-error *ngIf="CompanyForm.get('landLineCode1')?.hasError('whitespace')">
+                            No leading & trailing space.
+                        </mat-error>
+                        <mat-error *ngIf="CompanyForm.get('landLineCode1')?.hasError('pattern')">
+                            Enter country code with '+' symbol.
+                        </mat-error>
+                    </mat-form-field>
+                    <mat-autocomplete #autoCompleteLLNo1="matAutocomplete" (click)="$event.stopPropagation()">
+                        <mat-option *ngFor="let contactNoCode of filteredLandLineNoCode1"
+                            [value]="contactNoCode.countryMobileCode"
+                            (click)="selectLandLineNoCode1(contactNoCode.countryMobileCode)">
+                            {{ contactNoCode.countryMobileCode }}
+                        </mat-option>
+                    </mat-autocomplete>
+                </div>
+                <div class="col-md">
+                    <mat-form-field class="full-width" appearance="outline" [color]="'primary'">
+                        <mat-label>Landline Number 1</mat-label>
+                        <input matInput formControlName="landLineNumber1" maxlength="15"
+                            placeholder="Enter Landline Number 1">
+                        <mat-hint align="end">{{CompanyForm.get('landLineNumber1')?.value.length}}/15</mat-hint>
+                        <mat-error *ngIf="CompanyForm.get('landLineNumber1')?.hasError('required')">Field is
+                            required.</mat-error>
+                        <mat-error *ngIf="CompanyForm.get('landLineNumber1')?.hasError('pattern')">Invalid Landline
+                            Number
+                            format.</mat-error>
+                    </mat-form-field>
+                </div>
+                <div class="col-md-2">
+                    <mat-form-field color="primary" appearance="outline" class="full-width">
+                        <mat-label>Country Code Landline Number 2</mat-label>
+                        <input (input)="filterLandLineNoCode2()" formControlName="landLineCode2" [(ngModel)]="searchLandLineNoCode2"
+                            matInput placeholder="Country Code">
+                            <!-- [matAutocomplete]="autoCompleteLLNo2"> -->
+                        <mat-error *ngIf="CompanyForm.get('landLineCode2')?.hasError('required')">
+                            Field is required.
+                        </mat-error>
+                        <mat-error *ngIf="CompanyForm.get('landLineCode2')?.hasError('whitespace')">
+                            No leading & trailing space.
+                        </mat-error>
+                        <mat-error *ngIf="CompanyForm.get('landLineCode2')?.hasError('pattern')">
+                            Enter country code with '+' symbol.
+                        </mat-error>
+                    </mat-form-field>
+                    <mat-autocomplete #autoCompleteLLNo2="matAutocomplete" (click)="$event.stopPropagation()">
+                        <mat-option *ngFor="let contactNoCode of filteredLandLineNoCode2" [value]="contactNoCode.countryMobileCode"
+                            (click)="selectLandLineNoCode2(contactNoCode.countryMobileCode)">
+                            {{ contactNoCode.countryMobileCode }}
+                        </mat-option>
+                    </mat-autocomplete>
+                </div>
+                <div class="col-md">
+                    <mat-form-field class="full-width" appearance="outline" [color]="'primary'">
+                        <mat-label>Landline Number 2</mat-label>
+                        <input matInput formControlName="landLineNumber2" maxlength="15"
+                            placeholder="Enter Landline Number 2">
+                        <mat-hint align="end">{{CompanyForm.get('landLineNumber2')?.value.length}}/15</mat-hint>
+                        <mat-error *ngIf="CompanyForm.get('landLineNumber2')?.hasError('required')">Field is
+                            required.</mat-error>
+                        <mat-error *ngIf="CompanyForm.get('landLineNumber2')?.hasError('pattern')">Invalid Landline
+                            Number
+                            format.</mat-error>
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="row mb-2 mt-2">
+                <div class="col-md">
+                    <mat-form-field class="full-width" appearance="outline" [color]="'primary'">
+                        <mat-label>Zip Code</mat-label>
+                        <input matInput formControlName="zipCode" maxlength="10"
+                            placeholder="Enter Zip Code">
+                        <mat-hint align="end">{{CompanyForm.get('zipCode')?.value.length}}/10</mat-hint>
+                        <mat-error *ngIf="CompanyForm.get('zipCode')?.hasError('required')">Zip Code is
+                            required.</mat-error>
+                        <mat-error *ngIf="CompanyForm.get('zipCode')?.hasError('pattern')">Invalid Zip Code
+                            format.</mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div class="col-md">
+                    <mat-form-field class="full-width" appearance="outline" color="primary">
+                        <mat-label>Website URL</mat-label>
+                        <input matInput formControlName="webSiteURL" maxlength="100"
+                            placeholder="Enter Website URL">
+                        <mat-hint align="end">{{CompanyForm.get('webSiteURL')?.value?.length || 0}}/100</mat-hint>
+                        <mat-error *ngIf="CompanyForm.get('webSiteURL')?.hasError('required')">
+                            Website URL is required.
+                        </mat-error>
+                        <mat-error *ngIf="CompanyForm.get('webSiteURL')?.hasError('pattern')">
+                            Please enter a valid URL (e.g., https://example.com).
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <div class="row mb-2 mt-2">
+                <div class="col-md">
+                    <mat-form-field class="full-width" appearance="outline" [color]="'primary'">
+                        <mat-label>Currency</mat-label>
+                        <mat-select formControlName="currency">
+                            <mat-option *ngFor="let currency of currencyOptions" [value]="currency.currencyType">{{
+                                currency.currencyType
+                                }}</mat-option>
+                        </mat-select>
+                        <mat-error *ngIf="CompanyForm.get('currency')?.hasError('required')">Currency is
+                            required.</mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div class="col-md">
+                    <mat-form-field class="full-width" appearance="outline" [color]="'primary'">
+                        <mat-label>Government Agency</mat-label>
+                        <mat-select formControlName="governmentAgency">
+                            <mat-option *ngFor="let agency of agencyOptions" [value]="agency">{{ agency }}</mat-option>
+                        </mat-select>
+                        <mat-error *ngIf="CompanyForm.get('governmentAgency')?.hasError('required')">Government Agency
+                            is
+                            required.</mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div class="col-md">
+                    <mat-form-field class="full-width" appearance="outline" [color]="'primary'">
+                        <mat-label>Annual Revenue</mat-label>
+                        <input matInput type="number" formControlName="annualRevenue" placeholder="Enter Annual Revenue">
+                        <mat-error *ngIf="CompanyForm.get('annualRevenue')?.hasError('required')">Annual Revenue is
+                            required.</mat-error>
+                        <mat-error *ngIf="CompanyForm.get('annualRevenue')?.hasError('min')">Annual Revenue must be a
+                            positive
+                            number.</mat-error>
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <div class="row mb-2 mt-2">
+                <div class="col-md">
+                    <mat-form-field class="full-width" appearance="outline" [color]="'primary'">
+                        <mat-label>Note for Competitor</mat-label>
+                        <textarea matInput formControlName="noteForCompetitor" [rows]="1" maxlength="250"
+                            placeholder="Enter Note for Competitor"></textarea>
+                        <mat-hint align="end">{{CompanyForm.get('noteForCompetitor')?.value.length}}/250</mat-hint>
+                        <mat-error *ngIf="CompanyForm.get('noteForCompetitor')?.hasError('required')">Note for
+                            Competitor
+                            is
+                            required.</mat-error>
+                        <mat-error *ngIf="CompanyForm.get('noteForCompetitor')?.hasError('whitespace')">
+                            noteForCompetitor name cannot have leading or trailing spaces.
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <button class="btn btn-outline-dark rounded-0 me-2" type="button" (click)="clearForm()">Reset</button>
+                &nbsp;
+                <button class="btn btn-outline-dark rounded-0 me-2" type="button" (click)="onSubmit()" [disabled]="CompanyForm.invalid">Save</button>
+            </div>
+        </form>
+    </div>
+    <div>
+        <h3 class="text-center text-success"> {{ message }} </h3>
+    </div>
+</div>

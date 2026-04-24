@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="322.209" height="76" viewBox="0 0 322.209 76">
+  <g id="Group_2482" data-name="Group 2482" transform="translate(-1386 -736)">
+    <g id="Rectangle_748" data-name="Rectangle 748" transform="translate(1386 736)" fill="#fff" stroke="#707070" stroke-width="1">
+      <rect width="322.209" height="76" stroke="none"/>
+      <rect x="0.5" y="0.5" width="321.209" height="75" fill="none"/>
+    </g>
+    <g id="Rectangle_749" data-name="Rectangle 749" transform="translate(1393 743)" fill="#fff" stroke="#707070" stroke-width="1" stroke-dasharray="3">
+      <rect width="308.209" height="62" stroke="none"/>
+      <rect x="0.5" y="0.5" width="307.209" height="61" fill="none"/>
+    </g>
+    <g id="Group_2104" data-name="Group 2104" transform="translate(1485.909 757.957)">
+      <text id="Drag_Drop" data-name="Drag &amp; Drop" transform="translate(0 8.293)" font-size="13" font-family="Hauora-Regular, Hauora"><tspan x="0" y="14">Drag &amp; Drop</tspan></text>
+      <g id="Group_2098" data-name="Group 2098" transform="translate(95.202)">
+        <path id="Path_1293" data-name="Path 1293" d="M172.688,42H156.843a.634.634,0,0,0-.451.188l-8.432,8.431a.634.634,0,0,0-.188.451v7.317h-.43a2.2,2.2,0,0,0-2.2,2.2v5.827a2.2,2.2,0,0,0,2.2,2.2h.43V74.49a3,3,0,0,0,2.993,2.993h21.922a3,3,0,0,0,2.993-2.993v-29.5A3,3,0,0,0,172.687,42Zm-16.479,2.175v4.537a1.722,1.722,0,0,1-1.72,1.72h-4.541Zm-8.865,23.153a.923.923,0,0,1-.922-.922V60.582a.923.923,0,0,1,.922-.922H161.38a.923.923,0,0,1,.922.922v5.827a.923.923,0,0,1-.922.922H147.344Zm27.064,7.158a1.722,1.722,0,0,1-1.72,1.72H150.77a1.722,1.722,0,0,1-1.719-1.72V68.6h12.33a2.2,2.2,0,0,0,2.2-2.2V60.582a2.2,2.2,0,0,0-2.2-2.2h-12.33V51.7h5.439a3,3,0,0,0,2.993-2.993V43.272h15.206a1.722,1.722,0,0,1,1.72,1.72Z" transform="translate(-145.147 -42)"/>
+      </g>
+      <path id="noun-cursor-4993305" d="M112.658,41.94a.6.6,0,0,0-.573.786l6.37,19.11a.6.6,0,0,0,1.134.008l3.187-9.187,9.183-3.188a.6.6,0,0,0-.009-1.128l-19.106-6.371a.6.6,0,0,0-.185-.031Z" transform="translate(-3.93 -23.198)" stroke="#fff" stroke-width="1" fill-rule="evenodd"/>
+    </g>
+  </g>
+</svg>
